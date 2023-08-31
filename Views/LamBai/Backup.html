@@ -1,0 +1,132 @@
+﻿<script>
+    function drop_@Model.Id(ev) {//ev is event
+        ev.preventDefault();
+        var elDrag;
+        var elDrop;
+        var goiTuEvent = ev.dataOptions == undefined;//gọi từ event kéo thả
+        if (goiTuEvent) {
+            elDrag = $("#" + ev.dataTransfer.getData("text"));
+            elDrop = $("#" + ev.currentTarget.id);
+        }
+        else {//gọi từ phục hồi bài làm sẽ được bổ sung thêm một số thông số để sử dụng Func
+            elDrag = $("div[value='" + ev.dataOptions.drag + "']");
+            elDrop = $("div[value='" + ev.dataOptions.drop + "']");
+            ev.dataOptions["me"] = "#" + elDrag.attr("id");
+            ev.dataOptions["myLocate"] = "#" + elDrag.parent().attr("id");
+            ev.dataOptions["anotherTarget"] = "#" + elDrop.next().first().children().attr("id");
+            ev.dataOptions["anotherLocal"] = "#" + elDrop.next().attr("id");
+        }
+        //Xử lý bỏ class connected trước khi đổi qua option mới
+        if ($(elDrag).data('connectwith') != undefined) {
+            var oldOpt = $("#" + $(elDrag).data('connectwith'));
+            oldOpt.removeClass("connected");
+            removeBackground(oldOpt);
+        }
+        $(elDrag).attr('data-connectwith', elDrop.attr('id'));
+
+        elDrag.addClass("connected");
+        elDrop.addClass("connected");
+        //Gán background cho options
+        setBackgound(elDrag);
+        setBackgound(elDrop);
+        //elDrop.find('svg').find('.background_fill').attr('fill', 'url(#myFill_hover)');
+        //elDrag.find('svg').find('.background_fill').attr('fill', 'url(#myFill_hover)');
+        elDrag.off('mouseout');//Tắt để không bị đổi về màu trắng
+
+        changePosition(ev);
+        ganCauTraLoi_@Model.Id(ev.dataOptions == undefined);//ev.dataOptions có dữ liệu thì không lưu tức là có dữ liệu là false
+
+    }
+    function changePosition_@Model.Id(ev) {
+        var me;
+        var myLocate;
+        var anotherTarget;
+        var anotherLocate;
+        if (ev.dataOptions == undefined) {
+            me = ev.dataTransfer.getData("me");
+            myLocate = ev.dataTransfer.getData("myLocate");
+            anotherTarget = "#" + ev.currentTarget.nextElementSibling.firstElementChild.id;
+            anotherLocate = "#" + ev.currentTarget.nextElementSibling.id;
+        }
+        else {
+            me = ev.dataOptions["me"];
+            myLocate = ev.dataOptions["myLocate"];
+            anotherTarget = ev.dataOptions["anotherTarget"];
+            anotherLocate = ev.dataOptions["anotherLocal"];
+        }
+        $(anotherTarget).appendTo(myLocate);
+        $(me).appendTo(anotherLocate);
+        if (me != anotherTarget) {
+            $(anotherTarget).removeClass("connected");
+            removeBackground(anotherTarget);
+        }
+    }//changePosition
+    function huyCauTraLoi(el) {
+        var quizID = $(el).data("quizid");
+        var answers = $("#TraLoiCuaHocSinh_" + quizID).val().split('ß');
+        Array.from(answers).forEach(function (vs, index) {
+            if (vs.includes(el.innerText)) {
+                var s = answers[index] + "ß";
+                var s1 = answers[index].split('╥')[0];
+                var elA = $('.traloi_' + quizID + '.cot-a span:contains("' + s1 + '")').parent().parent().parent();
+                //Remove hilight
+                removeBackground(el);
+                $(el).on("mouseout", function () {
+                    removeBackground(el);
+                });
+                removeBackground(elA);
+                elA.removeClass("connected");
+                $("#TraLoiCuaHocSinh_" + quizID).val($("#TraLoiCuaHocSinh_" + quizID).val().replace(s, ""));
+                $("#TraLoiCuaHocSinh_" + quizID).val($("#TraLoiCuaHocSinh_" + quizID).val().replace(answers[index], ""));
+                if ($("#TraLoiCuaHocSinh_" + quizID).val() == "") $("#TraLoiCuaHocSinh_" + quizID).val("@@@@Chưa trả lời");
+                $("#frm_" + quizID).trigger("submit");
+                return false;//break;
+            }
+
+        });
+    }
+function ganCauTraLoi_bak_@Model.Id (eldrag, eldrop) {
+                    var answers = $("#TraLoiCuaHocSinh_@Model.Id").val();
+                    var as=answers.split('ß');
+                    var replace = false;
+                    var replaced = "";
+                    Array.from(as).forEach(function (e, i) {
+                        //Di chuyển câu trả lời cột b đổi chỗ nhau
+                        if (e.includes(eldrop.text().trim())) {
+                            replaced = e.split('╥')[1];//Lưu giữ element để bỏ các hiệu ứng hilight
+                            var strToReplace = e + "ß";
+                            var strWith = eldrop.text().trim() + "╥" + eldrag.text().trim() + "ß";
+                            answers = answers.replace(strToReplace, strWith);
+                            replace = true;
+                            return true;
+                        }
+                        //Di chuyển câu trả lời cột b đổi qua câu cột a khác
+                        else if (e.includes(eldrag.text().trim())) {
+                            replaced = e.split('╥')[0];
+                            var strToReplace = e + "ß";
+                            var strWith = eldrop.text().trim() + "╥" + eldrag.text().trim() + "ß";
+                            answers = answers.replace(strToReplace, strWith);
+                            replace = true;
+                            return true;
+                        }
+                    });
+                    if (replace != true) {
+                        answerOfDragDrop_@Model.Id= $("#TraLoiCuaHocSinh_@Model.Id").val() + eldrop.text().trim() + "╥" + eldrag.text().trim() + "ß";
+                    }
+                    else {
+                        answerOfDragDrop_@Model.Id= answers;
+                        var elB = $('.traloi_' + @Model.Id + '.cot-b span:contains("' + replaced + '")').parent().parent().parent();
+                        var elA=$('.traloi_' + @Model.Id + '.cot-a span:contains("' + replaced + '")').parent().parent().parent();
+                        if (elB.length == 0) {
+                            elA.removeClass("connected");
+                            removeBackground(elA);
+                        }
+                        else
+                        $(elB).on("mouseout", function () {
+                            removeBackground(elB);
+                        });
+                    }
+                    $("#TraLoiCuaHocSinh_@Model.Id").val(answerOfDragDrop_@Model.Id);
+                    $("#frm_@Model.Id").trigger("submit");
+                }
+</script>

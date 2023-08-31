@@ -1,0 +1,30 @@
+﻿
+@using TracNghiemHocSinh.Controllers;
+@{
+    HtmlEditorToolbar htmlEditorToolbar = HtmlEditorToolbar.CreateStandardToolbar1();
+    HtmlEditorToolbar htmlEditorToolbar2 = HtmlEditorToolbar.CreateStandardToolbar2();
+    htmlEditorToolbar.Items.Insert(16, new ToolbarInsertYouTubeVideoDialogButton());
+}
+@Html.DevExpress().HtmlEditor(settings =>
+{
+    settings.SettingsHtmlEditing.AllowYouTubeVideoIFrames = true;
+    settings.SettingsHtmlEditing.AllowIFrames = true;
+    settings.Settings.SettingsHtmlView.ShowLineNumbers = true;
+    settings.Styles.DesignViewArea.Font.Size = 14;
+    settings.Styles.DesignViewArea.Font.Name = "Tahoma";
+
+    settings.Name = "NoiDung";
+    settings.CallbackRouteValues = new { Controller = "QTBaiHoc", Action = "HtmlEditorPartial" };
+    settings.Width = System.Web.UI.WebControls.Unit.Percentage(100);
+    settings.ToolbarMode = HtmlEditorToolbarMode.Menu;
+
+    settings.SettingsDialogs.InsertImageDialog.SettingsImageUpload.UploadCallbackRouteValues = new { Controller = "QTBaiHoc", Action = "HtmlEditorPartialImageUpload" };
+    settings.SettingsDialogs.InsertImageDialog.SettingsImageUpload.UploadFolder = TracNghiemHocSinh.Areas.QuanTri.Controllers.BaiHocControllerHtmlEditorSettings.ImageUploadDirectory;
+    settings.SettingsDialogs.InsertImageDialog.SettingsImageUpload.ValidationSettings.Assign(TracNghiemHocSinh.Areas.QuanTri.Controllers.BaiHocControllerHtmlEditorSettings.ImageUploadValidationSettings);
+    settings.SettingsDialogs.InsertImageDialog.SettingsImageSelector.Assign(TracNghiemHocSinh.Areas.QuanTri.Controllers.BaiHocControllerHtmlEditorSettings.ImageSelectorSettings);
+    settings.SettingsDialogs.InsertImageDialog.SettingsImageSelector.EditingSettings.AllowCreate = true;
+
+    settings.Toolbars.Add(htmlEditorToolbar);
+    settings.Toolbars.Add(htmlEditorToolbar2);
+
+}).GetHtml()

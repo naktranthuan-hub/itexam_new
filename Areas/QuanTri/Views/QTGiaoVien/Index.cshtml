@@ -1,0 +1,51 @@
+﻿
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Areas/QuanTri/Views/Shared/_LayoutForIFrame.cshtml";
+}
+
+@(Html.DevExtreme().DataGrid<TracNghiemHocSinh.Controllers.APIQTGiaoVienViewModel>()
+            .DataSource(ds => ds.WebApi()
+                .Area("QuanTri")
+                .RouteName("APIQTGiaoVienApi")
+                .LoadAction("Get")
+                .InsertAction("Post")
+                .UpdateAction("Put")
+                .DeleteAction("Delete")
+                .LoadParams(new {matruong = AuthHelper.GetLoggedInUserInfo().MaTruong })
+                .Key("TenTaiKhoan"))
+            .Scrolling(s => s.Mode(GridScrollingMode.Virtual).ShowScrollbar(ShowScrollbarMode.OnScroll))
+            .FilterRow(f => f.Visible(true))
+            .HeaderFilter(h => h.Visible(false))
+            .RemoteOperations(true)
+            .ShowRowLines(true)
+            .Selection(s=>s.ShowCheckBoxesMode(GridSelectionShowCheckBoxesMode.OnClick).Mode(SelectionMode.Single))
+            .Columns(columns => {
+                columns.AddFor(m => m.TenHienThi).Width("25%").Caption("Họ tên giáo viên");
+                columns.AddFor(m => m.TenTaiKhoan).Width("15%").Caption("Tên tài khoản");
+                columns.AddFor(m => m.MatKhau).Width("15%").CssClass("notify").Caption("Mật khẩu");
+                columns.AddFor(m => m.Email).Width("15%").Caption("Email");
+                columns.AddFor(m => m.RoleType)
+                    .Lookup(l=>l.DataSource(ds=>ds.WebApi()
+                                    .Area("QuanTri")
+                                    .RouteName("APIQTGiaoVienApi")
+                                    .LoadAction("getRoleType")
+                                    .Key("Value"))
+                                .DisplayExpr("Text").ValueExpr("Value"))
+                    .Caption("Loại tài khoản");
+            })
+            .Editing(e => e.AllowUpdating(true).AllowAdding(true).AllowDeleting(true).StartEditAction(GridStartEditAction.DblClick).Mode(GridEditMode.Batch))
+//.OnInitNewRow("function(e){e.data={MaKyKT:0};}")
+)
+@(Html.DevExtreme().Tooltip()
+                                            .Target("#dx-col-3")
+                                            .ShowEvent("mouseenter")
+                                            .HideEvent("mouseleave")
+                                            .ContentTemplate("Để đổi mật khẩu! Hãy xóa hết nội dung và nhập mật khẩu mới.")
+)
+<style>
+    .notify.dx-datagrid-action::after {
+        content: "*";
+        color: red;
+    }
+</style>

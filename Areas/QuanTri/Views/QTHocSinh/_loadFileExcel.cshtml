@@ -1,0 +1,21 @@
+﻿@model List<TracNghiemHocSinh.LoadFileExcelModel>
+@(Html.DevExtreme().DataGrid<TracNghiemHocSinh.LoadFileExcelModel>().ID("gridFileExcel")
+    .DataSource(Model, new[] {"Id"})
+    .Columns(columns => {
+
+        columns.AddFor(m => m.Id).CssClass("d-none");
+
+        columns.AddFor(m => m.STTTrongLop);
+
+        columns.AddFor(m => m.HoTen);
+
+        columns.AddFor(m => m.Lop);
+
+        columns.AddFor(m => m.MatKhau);
+
+        columns.AddFor(m => m.Email);
+    })
+    .Scrolling(s=>s.RowRenderingMode(GridRowRenderingMode.Virtual).Mode(GridScrollingMode.Virtual))
+    .Paging(p=>p.Enabled(false))
+    .FilterRow(f=>f.Visible(true))
+)

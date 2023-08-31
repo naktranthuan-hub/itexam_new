@@ -1,0 +1,230 @@
+﻿
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Areas/QuanTri/Views/Shared/_LayoutForIFrame.cshtml";
+}
+@section head_scripts{
+
+    <script src="~/Scripts/sweetalert2.all.min.js"></script>
+    <link href="~/Content/sweetalert2.min.css" rel="stylesheet" />
+
+}
+@(Html.DevExtreme().DataGrid<TracNghiemHocSinh.Controllers.APIQTKyKTViewModel>()
+            .ID("gridKyKT")
+            .Grouping(g=>g.ExpandMode(GridGroupingExpandMode.RowClick).AutoExpandAll(true))
+            .GroupPanel(g=>g.Visible(false))
+            .DataSource(ds => ds.WebApi()
+                .Area("QuanTri")
+                .RouteName("APIQTKyKTApi")
+                .LoadAction("Get")
+                .InsertAction("Post")
+                .UpdateAction("Put")
+                .DeleteAction("Delete")
+                .LoadParams(new {matruong = AuthHelper.GetLoggedInUserInfo().MaTruong })
+                .Key("MaKyKT"))
+            .RowAlternationEnabled(true)
+            .Scrolling(s => s.Mode(GridScrollingMode.Standard).ShowScrollbar(ShowScrollbarMode.OnScroll))
+            .FilterRow(f => f.Visible(true))
+            .HeaderFilter(h => h.Visible(false))
+            .RemoteOperations(true)
+            .ShowRowLines(true)
+
+            .Selection(s=>s.ShowCheckBoxesMode(GridSelectionShowCheckBoxesMode.OnClick).Mode(SelectionMode.Single))
+            .Columns(columns => {
+                columns.AddFor(m => m.HocKy).Caption("Học kỳ").GroupIndex(1).Visible(false);
+                columns.AddFor(m => m.OnTap_KiemTra).Caption("Loại").GroupIndex(0).Visible(false);
+                columns.AddFor(m => m.MaKyKT).Width("3%").Caption("Id").SortOrder(SortOrder.Asc).SortIndex(1);
+                columns.AddFor(m => m.OrderNo).Width("3%").Caption("No.").SortOrder(SortOrder.Asc).SortIndex(0);
+                columns.AddFor(m => m.TenKyKT).Width("20%").Caption("Tên");
+                columns.AddFor(m => m.KhoiLop).Width("7%").Caption("Khối")
+                                                            //.Lookup(l=>l.DataSource(d=>d.WebApi()
+                                                            //                        .Area("QuanTri")
+                                                            //                        .RouteName("APIQTLopApi")
+                                                            //                        .LoadAction("GetKhoi")
+                                                            //                        .LoadParams(new { matruong = AuthHelper.GetLoggedInUserInfo().MaTruong })
+                                                            //                        .Key("Value"))
+                                                            //.DisplayExpr("Text").ValueExpr("Value"))
+                                                            .Lookup(l=>l.DataSource(d => d.WebApi()
+                                                                            .RouteName("APIQTLopApi")
+                                                                            .LoadAction("GetKhoiForAddLop")
+                                                                            .LoadParams(new { matruong = AuthHelper.GetLoggedInUserInfo().MaTruong })
+                                                                            .Key("Value"))
+                                                                            .DisplayExpr("Text")
+                                                                            .ValueExpr("Value"))
+                                                            .CellTemplate(new JS("cellTemplate"))
+                                                            .AllowSorting(false).AllowFiltering(false)
+                                                            .EditCellTemplate(new TemplateName("tempKhoi"));
+                columns.AddFor(m => m.TongSoCauHoi).Width("8%").Caption("Tổng số câu hỏi");
+                columns.AddFor(m => m.LuaChonPhanLoaiCauHoi).Width("7%").AllowSorting(false).AllowFiltering(false).Caption("Phân loại").EditCellTemplate(new TemplateName("tempPhanLoai")).CellTemplate(
+                                                            @<text>
+                                                            <% if (data.LuaChonPhanLoaiCauHoi == "1:0,2:0,3:0,4:0,5:0,6:0") {%>
+                                                                   <span style="color:red">Lỗi phân loại</span>
+                                                            <% } else {%>
+                                                                   <span style="color:blue">DbClick to edit</span>
+                                                            <% } %>
+                                                            </text>);
+                columns.AddFor(m => m.HeSo).Width("5%").Caption("Hệ số");
+                columns.AddFor(m => m.MatMa).Width("7%").Caption("Mật mã");
+                columns.AddFor(m => m.ThoiGianLamBai).Width("10%").Caption("Thời gian làm bài (giây)");
+                columns.AddFor(m => m.TronTL).Width("10%").Caption("Trộn câu trả lời");
+                columns.AddFor(m => m.ChoPhepKT).Caption("Cho phép kiểm tra").Width("5%");
+                columns.AddFor(m => m.HienThiDiem).Caption("Báo điểm");
+                columns.AddFor(m => m.Show).Caption("Bảng điểm");
+            })
+            .Editing(e => e.AllowUpdating(true).AllowAdding(true).StartEditAction(GridStartEditAction.DblClick).Mode(GridEditMode.Batch))
+            //.OnInitNewRow("function(e){e.data={MaKyKT:0,KhoiLop:['6','7','8','9']};}")
+            .OnInitNewRow("onNewRow")
+            .OnCellClick("onCellClicked")
+
+)
+@using (Html.DevExtreme().NamedTemplate("tempKhoi"))
+{
+    @(Html.DevExtreme().TagBox()
+        .Width("300px")
+        //.DataSource(d=>d.WebApi()
+        //        .Area("QuanTri")
+        //        .RouteName("APIQTLopApi")
+        //        .LoadAction("GetKhoi")
+        //        .LoadParams(new { matruong = AuthHelper.GetLoggedInUserInfo().MaTruong })
+        //        .Key("Value")
+        //)
+        .DataSource(d => d.WebApi()
+                    .RouteName("APIQTLopApi")
+                    .LoadAction("GetKhoiForAddLop")
+                    .LoadParams(new { matruong = AuthHelper.GetLoggedInUserInfo().MaTruong })
+                    .Key("Value"))
+                    .DisplayExpr("Text")
+                    .ValueExpr("Value")
+        .ApplyValueMode(EditorApplyValueMode.UseButtons)
+        //.Option("applyButtonText", "OK")
+        .ShowSelectionControls(true)
+        .OnValueChanged("function(e) { setValue(e.value); }")
+        .OnSelectionChanged("function(e) { component.updateDimensions(); }")
+        .Value(new JS("value"))
+        .Opened(true)
+        .Multiline(false)
+    )
+}
+@using (Html.DevExtreme().NamedTemplate("tempPhanLoai"))
+{
+    <script>
+        var lstSoLuong;
+        $.ajax({
+            url: '@Url.Action("_popupPhanLoai")',
+            data: { maKyKT: maKyKT },
+            beforeSend: function () {
+                Swal.fire({
+                    html: '<div class="loading"></div> Đang lấy dữ liệu...',
+                    allowOutsideClick: false,
+                    showConfirmButton: false,
+                });
+            },
+            success: function (html) {
+                Swal.close();
+                var myDataGrid = $("#gridKyKT").dxDataGrid("instance");
+                // Display the partial view in a SweetAlert2 dialog
+                Swal.fire({
+                    title: 'Nhập phân loại câu hỏi <br/><h6 style="color:blue">Tick vào loại câu hỏi phía trước và cho biết tổng số câu hỏi theo loại đó</h6>',
+                    html: html,
+                    showCancelButton: true,
+                    confirmButtonText: `Đồng ý`,
+                    cancelButtonText: `Hủy`,
+                    allowOutsideClick: false,
+                    //didOpen: () => {
+
+                    //    console.log('Swal is opened!',lstSoLuong);
+                    //}
+                }).then((result) => {
+                    console.log('a');
+                    if (result.isConfirmed) {
+                        lstSoLuong = $("input[type='number']");
+                        var phanLoai = (lstSoLuong || []).map((idx, e) => {
+                            var isChecked = $('#' + e.dataset['forcheckbox']).is(':checked');
+                            var ds = e.dataset['dataset'];
+                            var colon = ds.indexOf(':') + 1;
+
+                            if (isChecked) {
+                                ds = ds.substr(0, colon) + e.value;
+                            }
+                            else {
+                                ds = ds.substr(0, colon) + '0';
+                            }
+                            e.dataset['dataset'] = ds;
+                            return e.dataset['dataset'];
+                        }).get().join(",");
+                        if (phanLoai != rowData) {
+                            myDataGrid.closeEditCell();
+                            myDataGrid.cellValue(rowIndex, "LuaChonPhanLoaiCauHoi", phanLoai);
+                            Swal.fire({
+                                icon: 'success',
+                                toast: true,
+                                position: 'top-end',
+                                showConfirmButton: false,
+                                title: 'Gán dữ liệu thành công',
+                                timer: 1000,
+                            });
+                        }
+                        else {
+                            myDataGrid.cancelEditData();
+                            Swal.fire({
+                                icon: 'info',
+                                toast: true,
+                                position: 'top-end',
+                                showConfirmButton: false,
+                                title: 'Dữ liệu không có thay đổi',
+                                timer: 1000,
+                            });
+                        }
+                    }
+                    else {
+                        myDataGrid.cancelEditData();
+                        Swal.fire({
+                            icon: 'error',
+                            toast: true,
+                            position: 'top-end',
+                            showConfirmButton: false,
+                            title: 'Hủy bỏ gán dữ liệu mới',
+                            timer: 1000,
+                        });
+                    }
+                });
+            }
+        });
+    </script>
+}
+<script>
+    var khoilop = [{ value: '6', text: 'Khối 6'}, { value: '7', text: 'Khối 7' }, { value: '8', text: 'Khối 8' }, { value: '9', text: 'Khối 9' }];
+    //var khoilop = ['6', '7', '8', '9'];
+    var phanLoaiCauHoi = [{ value: @((short)QuizType.MotLuaChon), text: "Một lựa chọn" }, { value: @((short)QuizType.NhieuLuaChon), text: "Nhiều lựa chọn" },{ value: @((short)QuizType.GhepNoi), text: "Ghép nối" }, { value: @((short)QuizType.TuLuan), text: "Tự luận" }];
+    /*var grid = $("#gridKyKT").dxDataGrid("instance");*/
+    function onNewRow(e) {
+        e.data = {
+            MaKyKT: 0,
+            //KhoiLop: ['6', '7', '8', '9']
+        };
+    }
+    let maKyKT,rowIndex,rowData;
+    function onCellClicked(e) {
+        if (e.rowType=="data") {
+            maKyKT = e.data.MaKyKT;
+            rowIndex = e.rowIndex;
+            rowData = e.data.LuaChonPhanLoaiCauHoi;
+        }
+    }
+    function calculateFilterExpression(filterValue, selectedFilterOperation, target) {
+        if (target === "search" && typeof (filterValue) === "string[]") {
+            return [this.dataField, "contains", filterValue]
+        }
+        return function (data) {
+            console.log('a');
+            return (data.KhoiLop || []).indexOf(filterValue) !== -1
+        }
+    }
+    function cellTemplate(container, options) {
+        var noBreakSpace = "\u00A0",
+            text = (options.value || []).map(element => {
+                return options.column.lookup.calculateCellValue(element);
+            }).join(", ");
+        container.text(text || noBreakSpace).attr("title", text);
+    }
+</script>

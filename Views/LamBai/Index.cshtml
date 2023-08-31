@@ -1,0 +1,357 @@
+﻿@model List<TracNghiemHocSinh.Controllers.CauHoiViewModel>
+@section body{
+    <script src="~/Scripts/sweetalert2.all.min.js"></script>
+    <link href="~/Content/sweetalert2.min.css" rel="stylesheet" />
+    <link href="~/Content/AdminLTE/plugins/toastr/toastr.min.css" rel="stylesheet" />
+    <script src="~/Content/AdminLTE/plugins/toastr/toastr.min.js"></script>
+    @*<script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>*@
+    <script src="~/Content/AdminLTE/plugins/jquery-ui/jquery-ui.min.js"></script>
+    <link rel="stylesheet" href="https://code.jquery.com/ui/1.12.1/themes/smoothness/jquery-ui.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.62.2/codemirror.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/6.65.7/theme/mdn-like.min.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.62.2/codemirror.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.62.2/mode/pascal/pascal.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/6.65.7/addon/display/fullscreen.min.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/6.65.7/addon/display/fullscreen.min.js"></script>
+}
+
+@{
+    ViewBag.Title = "Bài làm";
+    int makkt = int.Parse(HttpContext.Current.Request.Params.GetValues("makykt").First().Decrypt());
+    //object chitietbailam = HttpContext.Current.Session["chitietbangdiem"];
+}
+<div style="margin-top:120px;"></div>
+<div class="bailam">
+    <div class="noidung">
+        <div class="text-uppercase text-xl-center text-gardient"><b>@AuthHelper.GetLoggedInUserInfo().tenKyKT</b></div>
+        <!-- Controls -->
+        <button class="carousel-control-prev d-none" id="btnPrev"
+                type="button"
+                data-target="#slideChiTietCauHoi"
+                data-slide="prev">
+        </button>
+        <button class="carousel-control-next d-none" id="btnNext"
+                type="button"
+                data-target="#slideChiTietCauHoi"
+                data-slide="next">
+        </button>
+        <!-- Controls -->
+        <!--Lấy nội dung câu hỏi-->
+        <div id="slideChiTietCauHoi" class="carousel" data-interval="false" data-wrap="false" data-bs-ride="carousel">
+            <div class="carousel-inner" style="margin:5px;">
+                @foreach (TracNghiemHocSinh.Controllers.CauHoiViewModel quiz in Model)
+                {
+                    <div class="carousel-item item" data-Id="@quiz.Id">
+                        @{
+                            Html.RenderAction("partNoiDung1CauHoi", "LamBai", quiz);
+                        }
+                    </div>
+                }
+            </div>
+        </div>
+        <!--Kết thúc phần nội dung câu hỏi-->
+    </div>
+    <div class="gradient-border-2 sttcauhoi">
+        <div class="btnsttcauhoi">
+            <div class="text-uppercase text-center text-gardient">
+                <b>phần thứ tự câu hỏi</b>
+            </div>
+            <div class="text-uppercase text-center text-gardient">
+                #<span id="mabangdiem">@AuthHelper.GetLoggedInUserInfo().mabangdiem</span>
+            </div>
+            <!--Lấy nội dung của các nút chuyển câu hỏi-->
+            <div class="wrapper" style="margin:5px;">
+                @{
+                    Html.RenderAction("partSttCauHoi", "LamBai");
+                }
+            </div>
+            <!--Kết thúc phần các nút chuyển câu hỏi-->
+        </div>
+    </div>
+</div>
+@{Html.RenderAction("popThongBaoNopBai", "LamBai"); }
+<!-- The Modal -->
+<div id="imgZoom" class="modal show fade" data-backdrop="static" data-keyboard="false">
+
+    <!-- The Close Button -->
+    <span class="close">&times;</span>
+
+    <!-- Modal Content (The Image) -->
+    <img class="modal-content" id="img01">
+
+    <!-- Modal Caption (Image Text) -->
+    <div id="caption"></div>
+</div>
+
+<svg>
+    <defs>
+        <linearGradient id="myFill" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#e4e4e3"></stop>
+            <stop offset="80%" stop-color="#fff"></stop>
+        </linearGradient>
+        <linearGradient id="myFill_hover" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" style="stop-color:#00d2ff;stop-opacity:0.5" />
+            <stop offset="100%" style="stop-color:#3a47d5;stop-opacity:0.8" />
+        </linearGradient>
+    </defs>
+</svg>
+<!-- The Modal Thông báo xác nhận nộp bài -->
+
+<script>
+    //==================================================Xử lý câu hỏi ghép nối==============================
+    const allowSave = false;
+
+    $('.cot-b').mouseover(function () {
+        setBackgound(this);
+    });
+    $('.cot-b').mouseout(function () {
+        removeBackground(this);
+    });
+    $('.cot-b').dblclick(function () {
+        var elCotB = $(this);
+        var elCotA = $(elCotB.data('connectwith'));
+
+        if (elCotB.hasClass("connected")) {
+            elCotB.removeClass("connected");
+            elCotA.removeClass("connected");
+
+            removeBackground(elCotA);
+            removeBackground(elCotB);
+            $(elCotA).on("mouseout", function () {
+                removeBackground(elCotA);
+            });
+            $(elCotB).on("mouseout", function () {
+                removeBackground(elCotB);
+            });
+        }
+        var funcName = "huyCauTraLoi_" + elCotB.data('quizid');
+        var func = window[funcName];
+        func(elCotB);
+    })
+    function setBackgound(el) {
+        $(el).find('svg').find('.background_fill').attr('fill', 'url(#myFill_hover)');
+    }
+    function removeBackground(el) {
+        $(el).find('svg').find('.background_fill').attr('fill', 'url(#myFill)');
+    }
+    //==================================================Kết thúc câu hỏi ghép nối===========================
+
+//Xử lý sau khi chấm điểm, để báo câu đúng sai cho học sinh nắm bắt
+//hàm cần dùng 3 hàm con là setTraLoiDung, setTraLoiSai, removeTraLoi
+    @* Hàm xử lý sau chấm điểm được sử dụng ở file partSTTCauHoi.cshtml *@
+    function XL_SauChamDiem(elements, dung_sai, dapan, quizType, idCh=0) {
+        var das;
+        if (quizType ==@((short)QuizType.SapXep)) das = dapan.split('ß');
+        else das = dapan.split('╥');
+
+        if (quizType ==@((short)QuizType.GhepNoi)) {
+            if (dung_sai == true) {
+                elements.addClass("traloidung");
+            } else {
+                elements.addClass("traloisai");
+            }
+        }
+        else if (quizType ==@((short)QuizType.SapXep))
+        {
+            Array.from(elements).forEach(function (el, index) {
+                if ($(el).text().trim() == das[index]) {
+                    el = el.firstElementChild.children;
+                    setTraLoiDung(el, dung_sai);
+                }
+                else {
+                    el = el.firstElementChild.children;
+                    setTraLoiSai(el);
+                }
+            });
+        }
+        else if (quizType == @((short)QuizType.DragWord)) {
+            var strDung = dapan.split('ß');
+            Array.from(elements).forEach(function (elVal, idx) {
+                if (elVal.dataset.answer == strDung[idx])
+                    $(`#traloi${idx + 1}-${idCh}`).addClass("green");
+                else
+                    $(`#traloi${idx + 1}-${idCh}`).addClass("red");
+            });
+        } else {
+            Array.from(elements).forEach(function (el) {
+                if (dung_sai == false) {
+                    if (das.includes(el.value)) setTraLoiDung(el, dung_sai);
+                    else if (el.checked == true) setTraLoiSai(el);
+                    else removeTraLoi(el);
+                }
+                else {
+                    if (das.includes(el.value)) setTraLoiDung(el, dung_sai);
+                    else removeTraLoi(el);
+                }
+            });
+        }
+    }
+    function setTraLoiSai(el) {
+        $(el).next("*").addClass("traloisai");
+        $(el).addClass("traloisai");
+    }
+    function setTraLoiDung(el, d_s) {
+        if (d_s == false && (el.checked==false || el.checked==undefined)) {
+            $(el).parent().attr("style", "background-color:#b4ffd7");
+        }
+        $(el).next("*").addClass("traloidung");
+        $(el).addClass("traloidung");
+    }
+    function removeTraLoi(el) {
+        $(el).next("*").removeClass("traloisai");
+        $(el).next("*").removeClass("traloidung");
+    }
+
+    $(document).ready(function () {
+        console.log(@ViewBag.thoigianchay);
+        $('main').attr("class", "container-fuild");
+        $('#slideChiTietCauHoi').find('.item').first().addClass('active');
+        //$('#slideChiTietCauHoi').carousel(1); $('#slideChiTietCauHoi').carousel(0);
+        @{
+//dùng dòng code set active vì đã bỏ vào foreach nên không thể gán theo kiểu bình thường được
+//Có thêm dòng carousel(1) rồi carousel(0) là vì muốn nó chạy code
+//XL_phucHoiBaiLam(el)
+        }
+        //$("#btnQuayLai").addClass("disabled");
+        //$(".alert").hide();
+        $(this).find('svg').find('.background_fill').attr('fill', 'url(#myFill)');
+    });
+
+    var modal = document.getElementById("imgZoom");
+    function batDauTinhGio() {
+        batdautinhgio = true;
+        $("#loading").hide();
+    }
+    function phongtohinh(img) {
+        var modalImg = document.getElementById("img01");
+        var captionText = document.getElementById("caption");
+        modal.style.display = "block";
+        modalImg.src = img.src;
+        captionText.innerHTML = img.alt;
+    }
+
+//Phục hồi bài làm để phục hồi lại bài làm của học sinh từ cơ sở dữ liệu
+//Cần xử lý từng loại câu hỏi khác nhau
+//Dùng hàm GetChiTietBangDiemAjax để get toàn bộ nội dung trong bảng chi tiết bảng điểm
+//từ đó đưa ra những xử lý phù hợp
+
+    function phuchoibailam() {
+        $.ajax({
+            method: "GET",
+            async: false,
+            //beforeSend: function () { $("#loading").modal('show');},
+            url: "@Url.Action("GetChiTietBangDiemAjax", "LamBai")",
+        })
+            .done(function (rs) {
+                var i = 0;
+                if (rs) {
+                    var khoaDoiTraLoi = (thoigianconlai <= 0 || !allow_lambai);
+                    rs.forEach(function (item) {
+                        //getViewInstance().getDataSource()._items[i++].DapAnHocSinhChon = item.DapAnHocSinhChon;
+                        i++;
+                        btn = $("#btnSTT" + (i));
+                        if (item.DapAnHocSinhChon != '@@@@Chưa trả lời') {
+                            //Phục hồi phần số thứ tự câu hỏi
+                            $(btn).addClass("traloi");
+                            XL_phucHoiBaiLam(item);
+                        }
+                        else if(khoaDoiTraLoi){
+                            $(btn).addClass("chuatraloi");
+                        }
+
+                    });
+                }
+                $("#noidungthongbao").html("Đã lấy dữ liệu thành công!");
+                $("#btnCloseLoading").removeAttr("hidden");
+            });
+        //Xử lý chọn lại btn 1
+        btn = $("#btnSTT1");
+    }
+
+//Nếu muốn xử lý trước khi chuyển qua slide mới thì dùng on('slide.bs.carousel')
+//Còn đây là xử lý sau khi đã chuyển slide thành công
+
+    $('#slideChiTietCauHoi').on('slide.bs.carousel', function (item) {
+       //XL_phucHoiBaiLam(item.relatedTarget);
+    })
+
+    function XL_phucHoiBaiLam(item) {
+        $("#TraLoiCuaHocSinh_" + item.MaCauHoi).val(item.DapAnHocSinhChon);
+        if (item.QuizType ==@QuizType.MotLuaChon.ToInt16()) {
+            $("input:radio[name='luachon-" + item.MaCauHoi + "'][value='" + item.DapAnHocSinhChon + "']").attr('checked', true);
+            $("input:radio[name='luachon-" + item.MaCauHoi + "'][value='" + item.DapAnHocSinhChon + "']").parent().addClass("checked");
+        }
+        else if (item.QuizType ==@QuizType.NhieuLuaChon.ToInt16()) {
+            var luachons = Array.from(item.DapAnHocSinhChon.split('╥'));
+            $.each(luachons, function (i, v) {
+                $("input:checkbox[name='luachon-" + item.MaCauHoi + "'][value='" + v + "']").attr('checked', true);
+                $("input:checkbox[name='luachon-" + item.MaCauHoi + "'][value='" + v + "']").parent().addClass("checked");
+            });
+        }
+        else if (item.QuizType ==@QuizType.GhepNoi.ToInt16()) {
+            var luachons = Array.from(item.DapAnHocSinhChon.split('ß'));
+            $.each(luachons, function (i, v) {
+                var values = v.split('╥');
+                var funcName = "drop_" + item.MaCauHoi;
+                var func = window[funcName];
+
+                //ev.initEvent('dragstart');
+                const _dataTransfer = new DataTransfer;
+                var me = $("div[value='" + values[1] + "']").attr("id");
+                _dataTransfer.setData("text",me );
+                _dataTransfer.setData("me", me);
+                _dataTransfer.setData("myLocate","#"+ $("#" + me).parent().attr("id"));
+                _dataTransfer.setData("drop", $("div[value='" + values[0] + "']").attr("id"));
+                _dataTransfer.setData("currentTarget", values[0]);
+                var ev = new DragEvent("drop", {dataTransfer:_dataTransfer});
+                //ev.dataTransfer = _dataTransfer;
+                func(ev);
+            });
+        }
+    }
+
+    // Get the <span> element that closes the modal
+    var span = document.getElementsByClassName("close")[0];
+
+    // When the user clicks on <span> (x), close the modal
+    span.onclick = function () {
+        modal.style.display = "none";
+    }
+
+//Sự kiện này dùng để xử lý khi học sinh refresh web lúc đã nộp bài thì không thể làm bài tiếp hoặc nộp bài lần nữa
+//nếu không có sự kiện này thì học sinh sẽ có thể nộp bài lần nữa nếu refresh web khi đã nộp bài
+//Khi load xong trang web cần kiểm tra xem bài làm đã lock hay chưa (học sinh đã nộp bài) để xử lý các btn
+//nếu học sinh đã nộp bài thì không cho nộp bài nữa bằng cách set event onclick của btnNopBai thành null
+//đồng thời gọi hàm hết thời gian làm bài để thực hiện thêm một số sự cố tiếp theo
+//gọi hàm phục hồi bài làm để xử lý cho học sinh xem bài làm theo từng câu như lúc làm bài
+
+    var allow_lambai = true;
+    $(document).ready(function () {
+
+        $.ajax({
+            method: "GET",
+            url: "@Url.Action("GetLockLamBai", "LamBai")",
+        })
+            .done(function (rs) {//đã khóa bài làm của học sinh do đã nộp hoặc hết thời gian
+                if (rs == "True") {
+
+                    $("#btnNopBai").addClass("disabled");
+                    $("#btnNopBai").attr('onclick', null);
+                    allow_lambai = false;
+                    hetthoigian();
+                }
+            });
+        //$("#loading").modal('show');
+        //$("#noidungthongbao").html("Đã lấy dữ liệu thành công!");
+        //$("#btnCloseLoading").removeAttr("hidden");
+        phuchoibailam();
+        $('#loader').hide();
+        //Đổi tiêu đề button vào thi
+        $(".vaothi a").text("Danh sách kỳ thi");
+    })
+    function onClick_DangNhap(){
+        window.location.href = "/dskythi";
+    }
+    //Xử lý ở view index
+</script>

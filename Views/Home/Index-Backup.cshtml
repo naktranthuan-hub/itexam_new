@@ -1,0 +1,119 @@
+﻿@section customScript{
+    <script src="~/Scripts/dx.custom_index.js"></script>
+}
+@*<script src="~/Scripts/LeftMenuHome.js"></script>*@
+<div class="home-container">
+    <div class="modal-content leftPanel_Closed" id="left-panel">
+        <h4 class="text-xl-center">Đầu mục</h4>
+        <button class="btn modal-content left-panel-closebutton "
+                style="position: absolute;right: -25px;top: -3px;max-width: 20px;max-height: 20px;line-height: 10px;padding: 0px 5px 5px 3px;color:red;background-color:var(--success)"
+                onclick="trigger_leftpanel()">
+            x
+        </button>
+        <div id="simple-treeview"></div>
+    </div>
+
+    <div class="text-content" id="TextContent">
+        @Html.Raw(File.ReadAllText(Server.MapPath(@"~/App_Data/homepage.html")))
+    </div>
+</div>
+<script>
+    var products = [
+        {
+            id: "1",
+            text: "Tài khoản",
+            expanded: true,
+            items: [{
+                id: "1_1",
+                text: "Đăng nhập",
+                navUrl: "#dangnhap"
+            }, {
+                id: "1_2",
+                text: "Điều chỉnh thông tin",
+                navUrl: "#dieuchinhthongtin"
+            }, {
+                id: "1_3",
+                text: "Đổi email",
+                navUrl: "#doiemail"
+            }, {
+                id: "1_4",
+                text: "Đổi mật khẩu",
+                navUrl: "#doimatkhau"
+            }, {
+                id: "1_5",
+                text: "Quên mật khẩu",
+                navUrl: "#quenmatkhau"
+            }]
+        },
+        {
+            id: "2",
+            text: "Kỳ kiểm tra",
+            navUrl: "#kykiemtra",
+            expanded: true,
+            items: [
+                {
+                    id: "2_1",
+                    text: "Làm bài",
+                    navUrl: "#lambai"
+                },
+                {
+                    id: "2_2",
+                    text: "Xem lại bài làm",
+                    navUrl: "#xembailam"
+                },
+                {
+                    id: "2_3",
+                    text: "Mật khẩu kỳ kiểm tra",
+                    navUrl: "#matkhaukt"
+                }]
+        },
+        {
+            id: "3",
+            text: "Liên hệ",
+            navUrl: "#lienhe"
+        }
+    ];
+    function trigger_leftpanel() {
+        var leftPanel = document.getElementById("left-panel");
+        if ($(leftPanel).hasClass("leftPanel_Closed")) {
+            $(leftPanel).removeClass("leftPanel_Closed");
+            $(leftPanel).get()[0].style.left = "10px";
+            $(leftPanel).get()[0].style.animationName = "open";
+        }
+        else {
+            $(leftPanel).addClass("leftPanel_Closed");
+            $(leftPanel).get()[0].style.animationName = "close";
+            $(leftPanel).get()[0].style.left = "-250px";
+
+        }
+    }
+    function Close_leftPanel() {
+        var leftPanel = document.getElementById("left-panel");
+        $(leftPanel).addClass("leftPanel_Closed");
+        $(leftPanel).get()[0].style.animationName = "close";
+        $(leftPanel).get()[0].style.left = "-250px";
+    }
+    $(function () {
+        $("#simple-treeview").dxTreeView({
+            items: products,
+            width: 240,
+            onItemClick: function (e) {
+                var item = e.itemData;
+                //location.href = location.origin+  item.navUrl;
+                $('html, body').animate({
+                    scrollTop: ($(item.navUrl).offset().top - 70)
+                }, 1000);
+            }
+        }).dxTreeView("instance");
+
+    });
+    function CuonToi(divName) {
+        $('html, body').animate({
+            scrollTop: ($(divName).offset().top - 70)
+        }, 1000);
+        e.preventDefault();
+    }
+</script>
+@{
+    Html.RenderPartial("_SignalR_client");
+}

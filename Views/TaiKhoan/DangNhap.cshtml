@@ -1,0 +1,30 @@
+﻿<!--Không sử dụng View này nữa vì popup đăng nhập đã thay thế 25/03/2023 Thuận-->
+@using TracNghiemHocSinh.Models
+@{
+    ViewBag.Title = "Đăng nhập";
+}
+@section customScript{
+    <script src="~/Scripts/dx.custom_index.js"></script>
+}
+@{
+    Html.RenderAction("initPopupDangNhap", "TaiKhoan");
+}
+<script>
+    $(function () {
+        var popup = getPopupInstance();
+        popup.option("position", "center");
+        popup.show();
+        $("#btnHuy").click(function () { window.location.href = "../" });
+        var saimatkhau = $("#saimatkhau");
+        if (getSaiMK() == true) {
+            saimatkhau.removeAttr("hidden");
+        }
+    })
+</script>
+<script type="text/javascript">
+    function getSaiMK() {
+            //return getFormInstance().option('formData').aiMatKhau;
+            var rs=@Html.Raw(@ViewBag.SaiMK);
+            return rs;
+        }
+</script>

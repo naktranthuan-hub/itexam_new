@@ -1,0 +1,174 @@
+﻿@model TracNghiemHocSinh.Controllers.EmailInfo
+@if (Model.sendOK != null)
+{
+    <script>
+        if (!!$.parseJSON('@Model.sendOK'.toLowerCase()) == true) {
+            $('.sent-message').slideDown();
+        }
+    </script>
+}
+
+<style>
+    #captchaImage {
+        height: 50px;
+    }
+    .dx-texteditor.dx-editor-outlined{
+        border:unset !important;
+    }
+    form#contact input{
+        margin-bottom:unset !important;
+        font-family:auto;
+    }
+    .dx-placeholder {
+        left: 12px;
+        font-family: auto;
+        color:black;
+    }
+
+</style>
+<form id="contact" action="Home/SendMail" method="post" class="php-email-form">
+        @Html.AntiForgeryToken()
+        <div class="row">
+            <div class="col-lg-6 form-group">
+                <fieldset>
+                    @Html.DevExtreme().TextBoxFor(m => m.name).Placeholder("Name")
+                </fieldset>
+            </div>
+            <div class="col-lg-6 form-group">
+                <fieldset>
+                    @Html.DevExtreme().TextBoxFor(m => m.email).Placeholder("Email")
+                </fieldset>
+            </div>
+            <div class="col-lg-12 form-group">
+                <fieldset>
+                    @Html.DevExtreme().TextBoxFor(m => m.subject).Placeholder("Subject")
+                </fieldset>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-lg-12 form-group">
+                <fieldset>
+                    <textarea class="form-control" name="message" placeholder="Message" rows="10" data-rule="required" data-msg="Hãy cho chúng tôi biết nội dung bạn cần liên hệ"></textarea>
+                    <div class="validate"></div>
+                </fieldset>
+            </div>
+            <div class="col-lg-6 form-group">
+                <fieldset>
+                    <input type="text" name="ps" id="ps" value="" />
+                    <div class="validate"></div>
+                </fieldset>
+            </div>
+            <div hidden class="col-lg-12 form-group">
+                <fieldset>
+                    <input type="text" name="eps" id="eps" value="" />
+                    <div class="validate"></div>
+                </fieldset>
+            </div>
+            <div class="col-lg-6 form-group">
+                <fieldset>
+                    <del><img id="captchaImage" src="" alt="" /></del>
+                </fieldset>
+            </div>
+            <div class="col-lg-12 form-group Passcode" style="display: block;">
+                <fieldset class="text-center">
+                    <button type="button" onclick="KiemTra($('#ps').val(),$('#captchaImage').attr('alt'))" id="btnCheck"><i>Kiểm tra</i></button>
+                </fieldset>
+            </div>
+            <div class="dx-fieldset">
+                @(Html.DevExtreme().ValidationSummary()
+                .ID("summary")
+            )
+            </div>
+            <div class="col-lg-12 form-group Passcode" style="display: none;">
+                <fieldset class="text-center">
+                    <button id="btnLienHe" type="submit"><i class="pr-2 fa fa-paper-plane-o" aria-hidden="false"></i>Gửi liên hệ</button>
+                </fieldset>
+            </div>
+            <div class="mb-3">
+                <div class="loading">Đang gửi...</div>
+                <div class="error-message"></div>
+                <div class="sent-message">Email liên hệ của bạn đã được gửi. Cảm ơn!</div>
+            </div>
+        </div>
+        <div class="contact-dec">
+            <img src="/Content/assets/images/contact-decoration.png" alt="">
+        </div>
+</form>
+ <script>
+
+    $(document).ready(function () {
+        GenerateCapt();
+
+    });
+    function GenerateCapt() {
+        // Gọi Ajax để lấy dữ liệu Captcha từ Action
+        $.ajax({
+            url: '@Url.Action("GenerateCaptcha", "Captcha")',
+            type: 'GET',
+            dataType: 'json',
+            async:true,
+            success: function (data) {
+                $('#captchaImage').attr('src', data.img);
+                $('#captchaImage').attr('alt', data.value);
+                $('#eps').val(data.value);
+            }
+        });
+    }
+    function KiemTra(checkval,encryptval) {
+        $.ajax({
+            url: '@Url.Action("CheckCaptcha", "Captcha")',
+            type: 'GET',
+            dataType: 'json',
+            async: true,
+            data: ({ checkVal: checkval, encryptVal: encryptval }),
+            success: function (data) {
+                if (data == true) {
+                    $(".Passcode").toggle();
+                }
+                else {
+                    Swal.fire("Mã kiểm tra không đúng");
+                    GenerateCapt()
+                }
+            },
+            //complete: () => GenerateCapt()
+        });
+    }
+    $('form.php-email-form').submit(function () {
+        var str = $(this).serialize();
+
+        var this_form = $(this);
+        var action = $(this).attr('action');
+
+        if (!action) {
+            this_form.find('.loading').slideUp();
+            this_form.find('.error-message').slideDown().html('The form action property is not set!');
+            return false;
+        }
+
+        this_form.find('.sent-message').slideUp();
+        this_form.find('.error-message').slideUp();
+        this_form.find('.loading').slideDown();
+
+        $.ajax({
+            type: "POST",
+            url: action,
+            data: str,
+            success: function (msg) {
+                if (msg == 'OK') {
+                    this_form.find('.loading').slideUp();
+                    this_form.find('.sent-message').slideDown();
+                    this_form.find("input:not(input[type=submit]), textarea").val('');
+                    //<--!reset reCaptcha after sumbit form-->
+                    setInterval(() => { $("#frmLienHe").load("/home/frmlienhe?sendok=true") }, 2000);
+                } else {
+                    this_form.find('.loading').slideUp();
+                    this_form.find('.error-message').slideDown().html(msg);
+                }
+            },
+            error: ()=>{
+                this_form.find('.loading').slideUp();
+            }
+        });
+        return false;
+    });
+</script>

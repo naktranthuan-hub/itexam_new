@@ -1,0 +1,190 @@
+﻿@using TracNghiemHocSinh.Controllers
+@model List<CauHoiViewModel>
+
+<script>
+
+    function getViewInstance() {
+        return $("#viewNoiDungCauHoi").dxMultiView("instance");
+    }
+    function setVisiblePicture(e) {
+        var item = getViewInstance().option("selectedItem");
+        if (item == null) return;
+        if (item.NoiDungPic == null)
+            $("#NoiDungPic" + item.Id).remove();
+        if (item.TraLoi1Pic == null)
+            $("#TraLoi1Pic" + item.Id).remove();
+        if (item.TraLoi2Pic == null)
+            $("#TraLoi2Pic" + item.Id).remove();
+        if (item.TraLoi3Pic == null)
+            $("#TraLoi3Pic" + item.Id).remove();
+        if (item.TraLoi4Pic == null)
+            $("#TraLoi4Pic" + item.Id).remove();
+
+        var frm = document.getElementById("DapAnHocSinhChon" + item.Id);
+        if (frm != null || frm != undefined) {
+            if (getViewInstance().getDataSource()._items.length>0) {
+                frm.dataset.value = getViewInstance().getDataSource()._items[item.STT - 1].DapAnHocSinhChon; //item.STT - 1 vì index từ 0
+                var opts = Array.from(frm.elements);
+                opts.forEach(function (o) {
+                    if (o.value == getViewInstance().getDataSource()._items[item.STT-1].DapAnHocSinhChon) {//base zero
+                        o.checked = true;
+                        o.labels[0].setAttribute("class", "luachon");
+                    }
+                });
+                result.innerHTML = 'Đáp án được chọn: ' + frm.dataset.value;
+            }
+        }
+    }
+    var interval2 = setInterval(capnhatthoigianhetgio, 30000);
+    //Function thực hiện khi học sinh chọn đáp án cho câu hỏi
+    function setDapAnHocSinhChon(e) {
+        var frm = document.getElementById("DapAnHocSinhChon" + e.dataset["id"]);
+
+        //hết giờ làm bài không được thay đổi lựa chọn
+        if (thoigianconlai <= 0 || $("#btnNopBai").hasClass('disabled')) {
+            if ($("#btnNopBai").hasClass('disabled')) { DevExpress.ui.notify("Đã nộp bài không thể đổi câu trả lời.", "error", 3000); }
+            else { DevExpress.ui.notify("Đã hết giờ làm bài không thể đổi câu trả lời.", "error", 3000); }
+            var opts = Array.from(e.elements);
+            $.each(opts, function (i, val) {
+                if (val.value == frm.dataset.value) {
+                    opts[i].checked = true;
+                }
+                if (frm.dataset.value == "") {
+                    opts[i].checked = false;
+                }
+            });
+            return;
+        }
+        var radVal = e.elements["TraLoi" + e.dataset["id"]].value;
+        var lbls = Array.from(e.children);
+        $.each(lbls,function(i,val) {
+            if (val.innerText.trim() != radVal) {
+                lbls[i].setAttribute("class", "");
+            }
+            else {
+                lbls[i].setAttribute("class", "luachon");
+            }
+        });
+        result.innerHTML = 'Đáp án được chọn: ' + radVal;
+        if(frm!=null) frm.dataset.value = radVal;
+        //Cập nhật dữ liệu
+        if (radVal != "") {
+            //luuBaiLam(e, radVal, thoigianconlai);
+            getViewInstance().option('selectedItem').DapAnHocSinhChon = radVal;
+            $(btn).addClass("traloi");
+        }
+    }
+    @*function luuBaiLam(e, dapan, thoigian) {
+        $.ajax({
+            method: "POST",
+            url: "@Url.Action("UpdateCauTraLoi","LamBai")",
+            data: { macauhoi: e.dataset["id"], dapanhocsinhchon: dapan, tgconlai: thoigian },
+            beforeSend: function () {
+                DevExpress.ui.notify("Đang lưu dữ liệu câu hỏi " + e.dataset.stt, "info", 2000);
+            }
+        })
+        .done(function (msg) {
+            if (msg != "True") {
+                DevExpress.ui.notify("Không thể lưu dữ liệu câu hỏi! Hãy refresh lại trang.", "warning", 3000);
+            }
+            else {
+                DevExpress.ui.notify("Câu hỏi " + e.dataset.stt + " đã lưu!", "success", 2000);
+            }
+        });
+    }*@
+
+    function luuDuLieu(thoigian) {
+        var ids = $.map(getViewInstance().getDataSource()._items, function (i) { return i.Id });
+        var dapans = $.map(getViewInstance().getDataSource()._items, function (i) { return i.DapAnHocSinhChon });
+        return $.ajax({
+            method: "POST",
+            url: "@Url.Action("LuuBaiLam", "LamBai")",
+            //async: true,
+            data: { dsmacauhoi: ids, dsdapanhocsinhchon: dapans, tgconlai: thoigian, diembailam: Number(diem.toFixed(1))},
+            beforeSend: function () {
+                //DevExpress.ui.notify("Đang lưu dữ liệu câu hỏi ", "info", 2000); Thay thế phương thức thông báo
+                $(".modal-body").html($(".modal-body").html() + "</br>Đang tiến hành lưu dữ liệu bài kiểm tra");
+            },
+            complete: function (rs) {
+                if (rs.responseText == "True")
+                {
+                    $(".modal-body").html($(".modal-body").html() + "<span class='text-gardient font-weight-bolder'> Hoàn thành</span>");
+                }
+                else
+                    $(".modal-body").html("Không thể lưu dữ liệu bài làm" + rs.responseText);
+                $(".modal-footer").removeAttr("hidden");
+            }
+        })
+    }
+    function capnhatthoigianhetgio() {
+        var dapans = $.map(getViewInstance().getDataSource()._items, function (i) { return i.DapAnHocSinhChon });
+        $.ajax({
+            method: "POST",
+            url: "@Url.Action("CapNhatThoiGianLamBai", "LamBai")",
+            data: { dsdapanhocsinhchon: dapans, tgconlai: thoigianconlai },
+        })
+    }
+    function lockTraLoi() {
+        $("#viewNoiDungCauHoi input:radio").attr('disabled', true);
+    }
+
+    //Biến lưu trữ thông tin bài làm được lấy từ hệ thống
+    var dulieuchitietbangdiem = [], i;
+    var dsMaCauHoi = [];
+
+    $(document).ready(function () {
+        getViewInstance().option("selectedIndex",0);
+    })
+</script>
+
+
+<span id="result">Đáp án được chọn: </span>
+@(Html.DevExtreme().MultiView()
+            .ID("viewNoiDungCauHoi")
+            .DataSource(Model)
+            .OnSelectionChanged("setVisiblePicture")
+            //.OnInitialized("phuchoibailam")
+            .SelectedIndex(1)
+            .FocusStateEnabled(false)
+            .SwipeEnabled(false)
+            .ItemTemplate(@<text>
+                <form>
+                    <div class="multiview-item">
+                        <h1><%= NoiDung %></h1>
+                        <div id="NoiDungPic<%- Id %>" class="img">
+                            <img onclick="phongtohinh(this)" class="img-thumbnail" src="<%- NoiDungPic %>" atl="Nội dung picture"><br />
+                        </div>
+                        <form data-value="" data-stt="<%- STT %>" data-id="<%- Id %>" id="DapAnHocSinhChon<%- Id %>" name="DapAnHocSinhChon<%- Id %>" onclick="setDapAnHocSinhChon(this)" class="optionsTraLoi">
+                            <label for="TraLoi1<%- Id %>">
+                                <p>
+                                    <input type="radio" id="TraLoi1<%- Id %>" name="TraLoi<%- Id %>" value="<%- TraLoi1 %>" />
+                                    <%= TraLoi1 %>
+                                    <img onclick="phongtohinh(this)" id="TraLoi1Pic<%- Id %>" class="img-thumbnail" src="<%- TraLoi1Pic %>" atl="Trả lời 1 picture">
+                                </p>
+                            </label>
+                            <label for="TraLoi2<%- Id %>">
+                                <p>
+                                    <input type="radio" id="TraLoi2<%- Id %>" name="TraLoi<%- Id %>" value="<%- TraLoi2 %>"/>
+                                    <%= TraLoi2 %>
+                                    <img onclick="phongtohinh(this)" id="TraLoi2Pic<%- Id %>" class="img-thumbnail" src="<%- TraLoi2Pic %>" atl="Trả lời 2 picture">
+                                </p>
+                            </label>
+                            <label for="TraLoi3<%- Id %>">
+                                <p>
+                                    <input type="radio" id="TraLoi3<%- Id %>" name="TraLoi<%- Id %>" value="<%- TraLoi3 %>" />
+                                    <%= TraLoi3 %>
+                                    <img onclick="phongtohinh(this)" id="TraLoi3Pic<%- Id %>" class="img-thumbnail" src="<%- TraLoi3Pic %>" atl="Trả lời 3 picture">
+                                </p>
+                            </label>
+                            <label for="TraLoi4<%- Id %>">
+                                <p>
+                                    <input type="radio" id="TraLoi4<%- Id %>" name="TraLoi<%- Id %>" value="<%- TraLoi4 %>">
+                                    <%= TraLoi4 %>
+                                    <img onclick="phongtohinh(this)" id="TraLoi4Pic<%- Id %>" class="img-thumbnail" src="<%- TraLoi4Pic %>" atl="Trả lời 4 picture">
+                                </p>
+                            </label>
+                        </form>
+                    </div>
+                </form>
+            </text>)
+)

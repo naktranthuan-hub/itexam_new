@@ -1,0 +1,122 @@
+﻿
+@{
+    ViewBag.Title = "Quản trị - Chấm điểm";
+    Layout = "~/Areas/QuanTri/Views/Shared/_LayoutForIFrame.cshtml";
+}
+@section head_scripts{
+    <link href="~/Content/sweetalert2.min.css" rel="stylesheet" />
+    <script src="~/Scripts/sweetalert2.all.min.js"></script>
+    <script src="~/Scripts/jdoodle-pym.min.js" type="text/javascript"></script>
+    <script src="~/Content/AdminLTE/plugins/codemirror/codemirror.js"></script>
+    <link href="~/Content/AdminLTE/plugins/codemirror/codemirror.css" rel="stylesheet" />
+    <script src="~/Content/AdminLTE/plugins/codemirror/mode/pascal/pascal.js"></script>
+}
+<div class="container-fluid top-toolbar" style="width:98%; padding: 5px; border-bottom: solid #dddddd 2px">
+    <div class="item">
+        <button onclick="onClick_ShowHide(this)" data-value="show" style="width:100%;margin-bottom:5px;" class="bangdiem btn btn-outline-primary fas fa-angle-double-up d-none"></button>
+    </div>
+    <div class="item item_toggle">
+        <div class="dx-field-label">Chọn lớp: </div>
+        <div class="dx-field-value">
+            @(Html.DevExtreme().SelectBox().ID("tenLop")
+                        .DataSource(d => d.WebApi()
+                            .RouteName("APIQTLopApi")
+                            .Area("QuanTri")
+                            .LoadAction("GetByGV")
+                            .LoadParams(new { maTruong = AuthHelper.GetLoggedInUserInfo().MaTruong, tenTaiKhoan=AuthHelper.GetLoggedInUserInfo().TenTaiKhoan })
+                            .Key("Value"))
+                        .ValueExpr("Value")
+                        .DisplayExpr("Text")
+                        .Placeholder("Tất cả")
+                        .ShowClearButton(true)
+                        )
+        </div>
+    </div>
+    <div class="item item_toggle">
+        <div class="dx-field-label">Chọn kỳ thi: </div>
+        <div class="dx-field-value">
+            @(Html.DevExtreme().SelectBox().ID("maKyKT").SearchEnabled(true).SearchMode(DropDownSearchMode.Contains)
+                        .DataSource(d => d.WebApi()
+                            .RouteName("APIQTKyKTApi")
+                            .Area("QuanTri")
+                            .LoadAction("GetForCauHoi")
+                            .LoadParams(new {maTruong = AuthHelper.GetLoggedInUserInfo().MaTruong})
+                            .Key("Value"))
+                        .DropDownOptions(dp => dp.MinWidth(350))
+                        .ValueExpr("Value")
+                        .DisplayExpr("Text")
+                        )
+        </div>
+    </div>
+    <div class="item item_toggle">
+        <div class="item-btn">
+            <button class="bangdiem btn btn-outline-info" type="button" id="btnLoad">Lấy dữ liệu</button>
+            @*<button style="margin-right:5px;" class="btn btn-outline-info" type="button" id="btnNhapBoTest">Nhập bộ test</button>*@
+            <textarea class="bangdiem btn" cols="20" rows="1" id="txtBoTest" placeholder="Nhập bộ test"></textarea>
+            <button class="bangdiem btn btn-outline-primary" type="button" id="btnTinhDiem" onclick="onClick_TinhDiemTuLuan()">Tính điểm tự luận</button>
+        </div>
+    </div>
+</div>
+
+<div id="dvContainer">
+    @Html.Action("GetBaiLam")
+</div>
+
+<script>
+    function onClick_ShowHide(e) {
+        e.classList.toggle("fa-angle-double-up");
+        e.classList.toggle("fa-angle-double-down");
+        if ($(e).hasClass("fa-angle-double-down")) {
+            $(".item_toggle").fadeOut();
+        }
+        else { $(".item_toggle").fadeIn() }
+    }
+    function onClick_TinhDiemTuLuan() {
+        $.ajax({
+            url: '@Url.Action("TinhDiemTuLuan")',
+            type: "GET",
+            //dataType:'json',
+            //contentType: "html", // Not to set any content header
+            data: { kyKTId: $("#maKyKT").dxSelectBox("instance").option("value"), lop: $("#tenLop").dxSelectBox("instance").option("text")},
+            success: function () {
+                Swal.fire({
+                    icon: 'info',
+                    //text: 'Lỗi lấy dữ liệu',
+                    title: 'Tính điểm bài làm hoàn tất! Có thể báo điểm cho học sinh.',
+                    timer: 2000,
+                    showConfirmButton: false,
+                });
+            },
+            error: function (xhr, textStatus, errorThrown) {
+                console.log('a');
+                Swal.fire({
+                    icon: 'question',
+                    text: xhr.responseText,
+                    title: textStatus.toUpperCase()+' '+ errorThrown,
+                    timer: 2000,
+                    showConfirmButton: false,
+                });
+            }
+        });
+    };
+    $("#btnLoad").click(function () {
+        $.ajax({
+            url: '@Url.Action("GetBaiLam")',
+            type: "GET",
+            //contentType: "html", // Not to set any content header
+            data: { maKyKT: $("#maKyKT").dxSelectBox("instance").option("value"), tenLop: $("#tenLop").dxSelectBox("instance").option("text"), tenTaiKhoan: "@AuthHelper.GetLoggedInUserInfo().TenTaiKhoan" },
+            success: function (data) {
+                $('#dvContainer').html(data);
+            },
+            error: function (xhr, textStatus, errorThrown) {
+                Swal.fire({
+                    icon: 'question',
+                    //text: 'Lỗi lấy dữ liệu',
+                    title: xhr.responseText,
+                    timer: 2000,
+                    showConfirmButton: false,
+                });
+            }
+        });
+    });
+</script>

@@ -1,0 +1,23 @@
+﻿@model string
+@Html.DevExpress().GetStyleSheets(
+    new StyleSheet { ExtensionSuite = ExtensionSuite.NavigationAndLayout }
+)
+@Html.DevExpress().FileManager(settings =>
+{
+    settings.Name = "TieuDeImage";
+    settings.CallbackRouteValues = new { Controller = "QTBaiHoc", Action = "FileManagerPartial" };
+
+    settings.DownloadRouteValues = new { Controller = "QTBaiHoc", Action = "FileManagerPartialDownload" };
+    settings.SettingsEditing.AllowDownload = true;
+
+    settings.Settings.ThumbnailFolder = Url.Content("~/Content/FileManager/Thumbnails");
+
+    settings.SettingsEditing.AllowCreate = true;
+    settings.SettingsEditing.AllowRename = true;
+    settings.SettingsEditing.AllowMove = true;
+    settings.SettingsEditing.AllowDelete = true;
+    settings.SettingsUpload.Enabled = true;
+
+    settings.SettingsFileList.View = DevExpress.Web.FileListView.Thumbnails;
+    settings.Settings.AllowedFileExtensions = Setting.ImageExtensions;
+}).BindToFolder(Model).GetHtml()

@@ -1,0 +1,847 @@
+﻿@model TracNghiemHocSinh.Controllers.CauHoiViewModel
+<script>
+    //Script cho từng Form
+    function onSubmit_frm_@Model.Id (e) {
+        e.preventDefault();
+        var form = $(e.target);
+        var data = form.serialize();
+        $.ajax({
+            url: "@Url.Action("Save1Cau")",
+            method:"POST",
+            data: data,
+            success: function (rs) {
+                if (rs != false) {
+                    toastr.info("Đã lưu câu hỏi số " +@Model.STT+".","", { progressBar: true, timeOut: 1000, showMethod: 'slideDown', hideMethod: 'fadeOut', newestOnTop: true, positionClass: 'toast-bottom-full-width' });
+                }
+            }
+        });
+    };
+</script>
+
+@using (Html.BeginForm("Save1Cau", "LamBai", FormMethod.Post, new { id = "frm_" + Model.Id, onsubmit = "onSubmit_frm_" + Model.Id + "(event)" }))
+{
+    @Html.AntiForgeryToken()
+    <div class="form-group">
+        <input type="hidden" name="Id" value="@Model.Id" />
+        <input type="hidden" id="TraLoiCuaHocSinh_@Model.Id" name="DapAnHocSinhChon" value="" />
+        <input type="hidden" name="quizType" value="@Model.quizType" />
+        <input type="hidden" name="chiTietBangDiemId" value="@Model.chiTietBangDiemId" />
+    </div>
+    <div class="row">
+        <div style="min-height:60px;" class="col @(Model.quizType==(int)QuizType.DragWord?"d-none":"")">
+            <span style="font-size:26px;" id="NoiDung-@Model.Id"><span style="font-weight:bolder">Câu @Model.STT:</span> @Html.Raw(Model.NoiDung)</span>
+        </div>
+        <div style="min-height:60px;" class="col @(Model.quizType==(int)QuizType.DragWord?"":"d-none")">
+            <span style="font-size:26px;" id="NoiDung-@Model.Id"><span style="font-weight:bolder">Câu @Model.STT:</span> Hãy kéo câu trả lời đặt đúng vị trí</span>
+        </div>
+    </div>
+    <div class="row justify-content-between" style="margin-left:10px;margin-right:10px;">
+        @if (Model.quizType != (int)QuizType.TuLuan && Model.quizType != (int)QuizType.DragWord)
+        {//Nếu như không phải loại câu hỏi ghép nối thì hiển thị nội dung của Picture hoặc có Place hole cho nội dung picture
+         //nếu như là loại câu hỏi ghép nối thì bỏ hẳn luôn nội dung picture
+            if (Model.NoiDungPicPath != null && Model.NoiDungPicPath.IndexOf("NoImage.png") == -1)
+            {
+                <div class="col-11 col-sm-4" style="margin:auto">
+                    <img class="noidungpic" onclick="phongtohinh(this)" src="@Model.NoiDungPicPath" alt="Hình ảnh nội dung" />
+                </div>
+            }
+            else
+            {
+                <div style="width:200px; height:5px"></div>
+            }
+        }
+        @if (Model.quizType == (int)QuizType.MotLuaChon)
+        {
+            #region Câu hỏi 1 lựa chọn ---Đã xong
+            <div class="col-sm-8 col-11 offset-col-8 custom-radio">
+                <div class="col-md-12">
+                    <div class="form-check rounded ">
+                        <input class="form-check-input" type="radio" name="luachon-@Model.Id" id="TraLoiA_@Model.Id" value="@Model.TraLoi1" />
+                        <label class="form-check-label" for="TraLoiA_@Model.Id">
+                            @Model.TraLoi1
+                        </label>
+                    </div>
+                    <div class="form-check rounded ">
+                        <input class="form-check-input" type="radio" name="luachon-@Model.Id" id="TraLoiB_@Model.Id" value="@Model.TraLoi2" />
+                        <label class="form-check-label" for="TraLoiB_@Model.Id">
+                            @Model.TraLoi2
+                        </label>
+                    </div>
+                    <div class="form-check rounded">
+                        <input class="form-check-input" type="radio" name="luachon-@Model.Id" id="TraLoiC_@Model.Id" value="@Model.TraLoi3" />
+                        <label class="form-check-label" for="TraLoiC_@Model.Id">
+                            @Model.TraLoi3
+                        </label>
+                    </div>
+                    <div class="form-check rounded">
+                        <input class="form-check-input" type="radio" name="luachon-@Model.Id" id="TraLoiD_@Model.Id" value="@Model.TraLoi4" />
+                        <label class="form-check-label" for="TraLoiD_@Model.Id">
+                            @Model.TraLoi4
+                        </label>
+                    </div>
+                </div>
+            </div>
+            <script>
+                //Mỗi khi thay đổi giá trị của Radio option thì thêm hoặc bỏ class checked
+                $("input[type='radio'][name='luachon-@Model.Id']").change(function () {
+
+                    var khoaDoiTraLoi = (thoigianconlai <= 0 || !allow_lambai);
+                    var dapAnDaChon = $("#TraLoiCuaHocSinh_@Model.Id").val();
+                    var el = $(this);
+                    var allOptions = $("input[type='radio'][name='luachon-@Model.Id']");
+                    if (khoaDoiTraLoi == true) {
+                        @{
+                        //Khi trả lời đã khóa sẽ có trường hợp học sinh không trả lời
+                        //đồng nghĩa với $("#TraLoiCuaHocSinh_@Model.Id").val()) là null
+                        //thì không cho gán câu trả lời
+                        }
+                        removeAllChecked(allOptions);
+                        setPreChecked(el,allOptions, dapAnDaChon);
+                        toastr.error("Không thể chọn câu trả lời khác khi đã hết giờ hoặc nộp bài");
+                        return false;
+                    }
+                    else {
+                        removeAllChecked(allOptions);
+                        @{//Thêm màu sắc cho div form-check
+                           //phần bao lấy cái el (lựa chọn)
+                         }
+                        el.parent().addClass("checked");
+                        $("#TraLoiCuaHocSinh_@Model.Id").val(el.val());
+                        if($("#TraLoiCuaHocSinh_@Model.Id").val()!="@@@@Chưa trả lời")
+                            btn.addClass("traloi");
+                        if(allowSave)$("#frm_@Model.Id").trigger("submit");
+                        @{
+//$("#frm_@Model.Id").trigger("submit");
+                        }
+                    }
+                });
+                //Xóa toàn bộ class checked cho các lựa chọn
+                function removeAllChecked(allopts) {
+                    Array.from(allopts).forEach(function (e) {
+                        e.parentElement.classList.remove("checked");
+                    })
+                }
+                //Gán lại lựa chọn đã chọn trước đó
+                function setPreChecked(currentEle,allopts,lastChecked_val) {
+                    if (lastChecked_val=="") {
+                        currentEle.prop("checked", false);//Không cho chọn câu trả lời
+                        }
+
+                    Array.from(allopts).forEach(function (e) {
+                            @{ //lặp qua từng input element và kiểm tra
+//nếu như element hiện tại có giá trị bằng với giá trị đã chọn trước đó
+//thì gắn lại Class checked và gán property cũng là check luôn
+
+                             }
+                            if (e.value == lastChecked_val) {
+                                $(e.parentElement).addClass("checked")
+                                $(e).prop("checked", true)
+                            }
+                        });
+                }
+            </script>
+            #endregion
+        }
+        else if (Model.quizType == (int)QuizType.NhieuLuaChon)
+        {
+            #region Câu hỏi nhiều lựa chọn -- đã xong
+            <div class="col-sm-8 col-11 offset-col-8 custom-checkbox">
+                <div class="col-md-12">
+                    <div class="form-check rounded">
+                        <input class="form-check-input" type="checkbox" name="luachon-@Model.Id" id="TraLoiA_@Model.Id" value="@Model.TraLoi1" />
+                        <label class="form-check-label" for="TraLoiA_@Model.Id">
+                            @Model.TraLoi1
+                        </label>
+                    </div>
+                    <div class="form-check rounded">
+                        <input class="form-check-input" type="checkbox" name="luachon-@Model.Id" id="TraLoiB_@Model.Id" value="@Model.TraLoi2" />
+                        <label class="form-check-label" for="TraLoiB_@Model.Id">
+                            @Model.TraLoi2
+                        </label>
+                    </div>
+                    <div class="form-check rounded">
+                        <input class="form-check-input" type="checkbox" name="luachon-@Model.Id" id="TraLoiC_@Model.Id" value="@Model.TraLoi3" />
+                        <label class="form-check-label" for="TraLoiC_@Model.Id">
+                            @Model.TraLoi3
+                        </label>
+                    </div>
+                    <div class="form-check rounded">
+                        <input class="form-check-input" type="checkbox" name="luachon-@Model.Id" id="TraLoiD_@Model.Id" value="@Model.TraLoi4" />
+                        <label class="form-check-label" for="TraLoiD_@Model.Id">
+                            @Model.TraLoi4
+                        </label>
+                    </div>
+                    @if (Model.TraLoi5 != null)
+                    {
+                        <div class="form-check rounded">
+                            <input class="form-check-input" type="checkbox" name="luachon-@Model.Id" id="TraLoiE_@Model.Id" value="@Model.TraLoi5" />
+                            <label class="form-check-label" for="TraLoiE_@Model.Id">
+                                @Model.TraLoi5
+                            </label>
+                        </div>
+                    }
+                    @if (Model.TraLoi6 != null)
+                    {
+                        <div class="form-check rounded">
+                            <input class="form-check-input" type="checkbox" name="luachon-@Model.Id" id="TraLoiF_@Model.Id" value="@Model.TraLoi6" />
+                            <label class="form-check-label" for="TraLoiF_@Model.Id">
+                                @Model.TraLoi6
+                            </label>
+                        </div>
+                    }
+                    @if (Model.TraLoi7 != null)
+                    {
+                        <div class="form-check rounded">
+                            <input class="form-check-input" type="checkbox" name="luachon-@Model.Id" id="TraLoiG_@Model.Id" value="@Model.TraLoi7" />
+                            <label class="form-check-label" for="TraLoiG_@Model.Id">
+                                @Model.TraLoi7
+                            </label>
+                        </div>
+                    }
+                    @if (Model.TraLoi8 != null)
+                    {
+                        <div class="form-check rounded">
+                            <input class="form-check-input" type="checkbox" name="luachon-@Model.Id" id="TraLoiH_@Model.Id" value="@Model.TraLoi8" />
+                            <label class="form-check-label" for="TraLoiH_@Model.Id">
+                                @Model.TraLoi8
+                            </label>
+                        </div>
+                    }
+                </div>
+            </div>
+            <script>
+                var answerOfMultiChoise_@Model.Id = "";//Câu trả lời cho phần câu hỏi nhiều lựa chọn
+                $("input[type='checkbox'][name='luachon-@Model.Id']").change(function () {
+                    var el = $(this);
+                    var khoaDoiTraLoi = (thoigianconlai <= 0 || !allow_lambai);
+                    var dapAnDaChon = $("#TraLoiCuaHocSinh_@Model.Id").val();
+                    var allOptions = $("input[type='radio'][name='luachon-@Model.Id']");
+                    if (khoaDoiTraLoi == true) {
+                        if (!dapAnDaChon.split('╥').includes(el.val()))
+                            el.prop("checked", false);
+                        else
+                            el.prop("checked", true);
+                        toastr.error("Không thể chọn câu trả lời khác khi đã hết giờ hoặc nộp bài");
+                    }
+                    else {
+                        if (el.prop("checked") == false) {//bỏ chọn
+                            el.parent().removeClass("checked");
+                            dapAnDaChon = "╥" + dapAnDaChon;//Cộng thêm vô để chuẩn hóa lại cho dễ xóa
+                            dapAnDaChon = dapAnDaChon.replace("╥" + el.val(), "").replace("╥","");
+                        }
+                        else {//chọn
+                            el.parent().addClass("checked");
+                            dapAnDaChon = dapAnDaChon + "╥" + el.val();
+                        }
+                        $("#TraLoiCuaHocSinh_@Model.Id").val(dapAnDaChon);
+                        if ($("#TraLoiCuaHocSinh_@Model.Id").val() != "@@@@Chưa trả lời")
+                            btn.addClass("traloi");
+                        else
+                            btn.removeClass("traloi");
+                        if (allowSave)$("#frm_@Model.Id").trigger("submit");
+
+                    }
+                });
+            </script>
+            #endregion
+        }
+        else if (Model.quizType == (int)QuizType.GhepNoi)
+        {
+            <div class="dong container">
+                @*Câu A===============================================================================*@
+                <div id="cot-a-A-@Model.Id" ondrop="drop_@Model.Id (event)" name="ghepnoi_@Model.Id" value="@Model.TraLoi1" ondragover="allowDrop_@Model.Id (event)" ondragleave="dragLeave_@Model.Id (event)" class="col-5 traloi cot-a traloi_@Model.Id">
+                    <div class="item-background">
+                        <span>@Model.TraLoi1</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="414" height="62" focusable="false">
+                            <path class="shadow" d="M 0 6.2 l 0 50.6 q 0 4.7 4.7 4.7 l 404.6 0 q 4.7 0 4.7 -4.7 l 0 -18.3 q 0 -2 -2 -2 l -5.15 0 q -1.7 5 -4.85 5 q -6 0 -6 -10 q 0 -10 6 -10 q 3.15 0 4.85 5 l 5.15 0 q 2 0 2 -2 l 0 -18.3 q 0 -4.7 -4.7 -4.7 l -404.6 0 q -4.7 0 -4.7 4.7z"></path>
+                            <path class="outline" d="M 0 4.7 l 0 50.6 q 0 4.7 4.7 4.7 l 404.6 0 q 4.7 0 4.7 -4.7 l 0 -18.3 q 0 -2 -2 -2 l -5.15 0 q -1.7 5 -4.85 5 q -6 0 -6 -10 q 0 -10 6 -10 q 3.15 0 4.85 5 l 5.15 0 q 2 0 2 -2 l 0 -18.3 q 0 -4.7 -4.7 -4.7 l -404.6 0 q -4.7 0 -4.7 4.7"></path>
+                            <path class="background_fill" d="M 1 4.7 l 0 50.6 q 0 3.7 3.7 3.7 l 404.6 0 q 3.7 0 3.7 -3.7 l 0 -17.3 q 0 -2 -2 -2 l -3.15 0 q -2.05 5 -5.85 5 q -7 0 -7 -11 q 0 -11 7 -11 q 3.8 0 5.85 5 l 3.15 0 q 2 0 2 -2 l 0 -17.3 q 0 -3.7 -3.7 -3.7 l -404.6 0 q -3.7 0 -3.7 3.7"></path>
+                        </svg>
+                    </div>
+                    @*<div class="item-content">
+                        <div class="d-flex flex-wrap align-items-center" style="height:100%">
+                            <span>@Model.TraLoi1</span>
+                        </div>
+                    </div>*@
+                </div>
+
+                <div id="destination-cot-b-E-@Model.Id" class="destination-cot-b">
+                    <div id="cot-b-E-@Model.Id" data-quizID="@Model.Id" name="ghepnoi_@Model.Id" value="@Model.TraLoi5" class="ml-auto col-5 traloi cot-b traloi_@Model.Id " draggable="true" ondragstart="dragStart_@Model.Id (event)" ondragover="allowDrop_@Model.Id (event)">
+                        <div class="item-background">
+                            <span value="@Model.TraLoi5" name="luachon-@Model.Id">@Model.TraLoi5</span>
+                            <svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="432" height="62" focusable="false">
+                                <path class="shadow" d="M 18 6.2 q 0 -4.7 4.7 -4.7 l 404.6 0 q 4.7 0 4.7 4.7 l 0 50.6 q 0 4.7 -4.7 4.7 l -404.6 0 q -4.7 0 -4.7 -4.7 "></path>
+                                <path class="shadow grip" d="M 18 6.2 l 0 50.6 l 0 -17.3 q 0 -2 -2 -2 l -3.15 0 q -2.05 5 -5.85 5 q -7 0 -7 -11 q 0 -11 7 -11 q 3.8 0 5.85 5 l 3.15 0 q 2 0 2 -2 l 0 -17.3"></path>
+                                <path class="outline" d="M 18 4.7 q 0 -4.7 4.7 -4.7 l 404.6 0 q 4.7 0 4.7 4.7 l 0 50.6 q 0 4.7 -4.7 4.7 l -404.6 0 q -4.7 0 -4.7 -4.7 l 0 -17.3 q 0 -2 -2 -2 l -3.15 0 q -2.05 5 -5.85 5 q -7 0 -7 -11 q 0 -11 7 -11 q 3.8 0 5.85 5 l 3.15 0 q 2 0 2 -2 l 0 -17.3"></path>
+                                <path class="background_fill" d="M 19 4.7 q 0 -3.7 3.7 -3.7 l 404.6 0 q 3.7 0 3.7 3.7 l 0 50.6 q 0 3.7 -3.7 3.7 l -404.6 0 q -3.7 0 -3.7 -3.7 l 0 -18.3 q 0 -2 -2 -2 l -5.15 0 q -1.7 5 -4.85 5 q -6 0 -6 -10 q 0 -10 6 -10 q 3.15 0 4.85 5 l 5.15 0 q 2 0 2 -2 l 0 -18.3"></path>
+                            </svg>
+                        </div>
+                        @*<div class="item-content">
+                            <div class="d-flex flex-wrap align-items-center" style="height:100%">
+                                <span value="@Model.TraLoi5" name="luachon-@Model.Id">@Model.TraLoi5</span>
+                            </div>
+                        </div>*@
+                    </div>
+                </div>
+            </div>
+            <div class="dong container">
+                @*Câu B===============================================================================*@
+                <div id="cot-a-B-@Model.Id" ondrop="drop_@Model.Id (event)" name="ghepnoi_@Model.Id" value="@Model.TraLoi2" ondragover="allowDrop_@Model.Id (event)" ondragleave="dragLeave_@Model.Id (event)" class="col-5 traloi cot-a traloi_@Model.Id">
+                    <div class="item-background">
+                        <span>@Model.TraLoi2</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="414" height="62" focusable="false">
+                            <path class="shadow" d="M 0 6.2 l 0 50.6 q 0 4.7 4.7 4.7 l 404.6 0 q 4.7 0 4.7 -4.7 l 0 -18.3 q 0 -2 -2 -2 l -5.15 0 q -1.7 5 -4.85 5 q -6 0 -6 -10 q 0 -10 6 -10 q 3.15 0 4.85 5 l 5.15 0 q 2 0 2 -2 l 0 -18.3 q 0 -4.7 -4.7 -4.7 l -404.6 0 q -4.7 0 -4.7 4.7z"></path>
+                            <path class="outline" d="M 0 4.7 l 0 50.6 q 0 4.7 4.7 4.7 l 404.6 0 q 4.7 0 4.7 -4.7 l 0 -18.3 q 0 -2 -2 -2 l -5.15 0 q -1.7 5 -4.85 5 q -6 0 -6 -10 q 0 -10 6 -10 q 3.15 0 4.85 5 l 5.15 0 q 2 0 2 -2 l 0 -18.3 q 0 -4.7 -4.7 -4.7 l -404.6 0 q -4.7 0 -4.7 4.7"></path>
+                            <path class="background_fill" d="M 1 4.7 l 0 50.6 q 0 3.7 3.7 3.7 l 404.6 0 q 3.7 0 3.7 -3.7 l 0 -17.3 q 0 -2 -2 -2 l -3.15 0 q -2.05 5 -5.85 5 q -7 0 -7 -11 q 0 -11 7 -11 q 3.8 0 5.85 5 l 3.15 0 q 2 0 2 -2 l 0 -17.3 q 0 -3.7 -3.7 -3.7 l -404.6 0 q -3.7 0 -3.7 3.7"></path>
+                        </svg>
+                    </div>
+                    @*<div class="item-content">
+                        <div class="d-flex flex-wrap align-items-center" style="height:100%">
+                            <span>@Model.TraLoi2</span>
+                        </div>
+                    </div>*@
+                </div>
+                <div id="destination-cot-b-F-@Model.Id" class="destination-cot-b">
+                    <div id="cot-b-F-@Model.Id" data-quizID="@Model.Id" name="ghepnoi_@Model.Id" value="@Model.TraLoi6" class="ml-auto col-5 traloi cot-b traloi_@Model.Id " draggable="true" ondragstart="dragStart_@Model.Id (event)" ondragover="allowDrop_@Model.Id (event)">
+                        <div class="item-background">
+                            <span value="@Model.TraLoi6" name="luachon-@Model.Id">@Model.TraLoi6</span>
+                            <svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="432" height="62" focusable="false">
+                                <path class="shadow" d="M 18 6.2 q 0 -4.7 4.7 -4.7 l 404.6 0 q 4.7 0 4.7 4.7 l 0 50.6 q 0 4.7 -4.7 4.7 l -404.6 0 q -4.7 0 -4.7 -4.7 "></path>
+                                <path class="shadow grip" d="M 18 6.2 l 0 50.6 l 0 -17.3 q 0 -2 -2 -2 l -3.15 0 q -2.05 5 -5.85 5 q -7 0 -7 -11 q 0 -11 7 -11 q 3.8 0 5.85 5 l 3.15 0 q 2 0 2 -2 l 0 -17.3"></path>
+                                <path class="outline" d="M 18 4.7 q 0 -4.7 4.7 -4.7 l 404.6 0 q 4.7 0 4.7 4.7 l 0 50.6 q 0 4.7 -4.7 4.7 l -404.6 0 q -4.7 0 -4.7 -4.7 l 0 -17.3 q 0 -2 -2 -2 l -3.15 0 q -2.05 5 -5.85 5 q -7 0 -7 -11 q 0 -11 7 -11 q 3.8 0 5.85 5 l 3.15 0 q 2 0 2 -2 l 0 -17.3"></path>
+                                <path class="background_fill" d="M 19 4.7 q 0 -3.7 3.7 -3.7 l 404.6 0 q 3.7 0 3.7 3.7 l 0 50.6 q 0 3.7 -3.7 3.7 l -404.6 0 q -3.7 0 -3.7 -3.7 l 0 -18.3 q 0 -2 -2 -2 l -5.15 0 q -1.7 5 -4.85 5 q -6 0 -6 -10 q 0 -10 6 -10 q 3.15 0 4.85 5 l 5.15 0 q 2 0 2 -2 l 0 -18.3"></path>
+                            </svg>
+                        </div>
+                        @*<div class="item-content">
+                            <div class="d-flex flex-wrap align-items-center" style="height:100%">
+                                <span value="@Model.TraLoi6" name="luachon-@Model.Id">@Model.TraLoi6</span>
+                            </div>
+                        </div>*@
+                    </div>
+                </div>
+            </div>
+            <div class="dong container">
+                @*Câu C===============================================================================*@
+                <div id="cot-a-C-@Model.Id" ondrop="drop_@Model.Id (event)" name="ghepnoi_@Model.Id" value="@Model.TraLoi3" ondragover="allowDrop_@Model.Id (event)" ondragleave="dragLeave_@Model.Id (event)" class="col-5 traloi cot-a traloi_@Model.Id">
+                    <div class="item-background">
+                        <span>@Model.TraLoi3</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="414" height="62" focusable="false">
+                            <path class="shadow" d="M 0 6.2 l 0 50.6 q 0 4.7 4.7 4.7 l 404.6 0 q 4.7 0 4.7 -4.7 l 0 -18.3 q 0 -2 -2 -2 l -5.15 0 q -1.7 5 -4.85 5 q -6 0 -6 -10 q 0 -10 6 -10 q 3.15 0 4.85 5 l 5.15 0 q 2 0 2 -2 l 0 -18.3 q 0 -4.7 -4.7 -4.7 l -404.6 0 q -4.7 0 -4.7 4.7z"></path>
+                            <path class="outline" d="M 0 4.7 l 0 50.6 q 0 4.7 4.7 4.7 l 404.6 0 q 4.7 0 4.7 -4.7 l 0 -18.3 q 0 -2 -2 -2 l -5.15 0 q -1.7 5 -4.85 5 q -6 0 -6 -10 q 0 -10 6 -10 q 3.15 0 4.85 5 l 5.15 0 q 2 0 2 -2 l 0 -18.3 q 0 -4.7 -4.7 -4.7 l -404.6 0 q -4.7 0 -4.7 4.7"></path>
+                            <path class="background_fill" d="M 1 4.7 l 0 50.6 q 0 3.7 3.7 3.7 l 404.6 0 q 3.7 0 3.7 -3.7 l 0 -17.3 q 0 -2 -2 -2 l -3.15 0 q -2.05 5 -5.85 5 q -7 0 -7 -11 q 0 -11 7 -11 q 3.8 0 5.85 5 l 3.15 0 q 2 0 2 -2 l 0 -17.3 q 0 -3.7 -3.7 -3.7 l -404.6 0 q -3.7 0 -3.7 3.7"></path>
+                        </svg>
+                    </div>
+                    @*<div class="item-content">
+                        <div class="d-flex flex-wrap align-items-center" style="height:100%">
+                            <span>@Model.TraLoi3</span>
+                        </div>
+                    </div>*@
+                </div>
+                <div id="destination-cot-b-G-@Model.Id" class="destination-cot-b">
+                    <div id="cot-b-G-@Model.Id" data-quizID="@Model.Id" name="ghepnoi_@Model.Id" value="@Model.TraLoi7" class="ml-auto col-5 traloi cot-b traloi_@Model.Id " draggable="true" ondragstart="dragStart_@Model.Id (event)" ondragover="allowDrop_@Model.Id (event)">
+                        <div class="item-background">
+                            <span value="@Model.TraLoi7" name="luachon-@Model.Id">@Model.TraLoi7</span>
+                            <svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="432" height="62" focusable="false">
+                                <path class="shadow" d="M 18 6.2 q 0 -4.7 4.7 -4.7 l 404.6 0 q 4.7 0 4.7 4.7 l 0 50.6 q 0 4.7 -4.7 4.7 l -404.6 0 q -4.7 0 -4.7 -4.7 "></path>
+                                <path class="shadow grip" d="M 18 6.2 l 0 50.6 l 0 -17.3 q 0 -2 -2 -2 l -3.15 0 q -2.05 5 -5.85 5 q -7 0 -7 -11 q 0 -11 7 -11 q 3.8 0 5.85 5 l 3.15 0 q 2 0 2 -2 l 0 -17.3"></path>
+                                <path class="outline" d="M 18 4.7 q 0 -4.7 4.7 -4.7 l 404.6 0 q 4.7 0 4.7 4.7 l 0 50.6 q 0 4.7 -4.7 4.7 l -404.6 0 q -4.7 0 -4.7 -4.7 l 0 -17.3 q 0 -2 -2 -2 l -3.15 0 q -2.05 5 -5.85 5 q -7 0 -7 -11 q 0 -11 7 -11 q 3.8 0 5.85 5 l 3.15 0 q 2 0 2 -2 l 0 -17.3"></path>
+                                <path class="background_fill" d="M 19 4.7 q 0 -3.7 3.7 -3.7 l 404.6 0 q 3.7 0 3.7 3.7 l 0 50.6 q 0 3.7 -3.7 3.7 l -404.6 0 q -3.7 0 -3.7 -3.7 l 0 -18.3 q 0 -2 -2 -2 l -5.15 0 q -1.7 5 -4.85 5 q -6 0 -6 -10 q 0 -10 6 -10 q 3.15 0 4.85 5 l 5.15 0 q 2 0 2 -2 l 0 -18.3"></path>
+                            </svg>
+                        </div>
+                        @*<div class="item-content">
+                            <div class="d-flex flex-wrap align-items-center" style="height:100%">
+                                <span value="@Model.TraLoi7" name="luachon-@Model.Id">@Model.TraLoi7</span>
+                            </div>
+                        </div>*@
+                    </div>
+                </div>
+            </div>
+            <div class="dong container">
+                @*Câu D===============================================================================*@
+                <div id="cot-a-D-@Model.Id" ondrop="drop_@Model.Id (event)" name="ghepnoi_@Model.Id" value="@Model.TraLoi4" ondragover="allowDrop_@Model.Id (event)" ondragleave="dragLeave_@Model.Id (event)" class="col-5 traloi cot-a traloi_@Model.Id">
+                    <div class="item-background">
+                        <span>@Model.TraLoi4</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="414" height="62" focusable="false">
+                            <path class="shadow" d="M 0 6.2 l 0 50.6 q 0 4.7 4.7 4.7 l 404.6 0 q 4.7 0 4.7 -4.7 l 0 -18.3 q 0 -2 -2 -2 l -5.15 0 q -1.7 5 -4.85 5 q -6 0 -6 -10 q 0 -10 6 -10 q 3.15 0 4.85 5 l 5.15 0 q 2 0 2 -2 l 0 -18.3 q 0 -4.7 -4.7 -4.7 l -404.6 0 q -4.7 0 -4.7 4.7z"></path>
+                            <path class="outline" d="M 0 4.7 l 0 50.6 q 0 4.7 4.7 4.7 l 404.6 0 q 4.7 0 4.7 -4.7 l 0 -18.3 q 0 -2 -2 -2 l -5.15 0 q -1.7 5 -4.85 5 q -6 0 -6 -10 q 0 -10 6 -10 q 3.15 0 4.85 5 l 5.15 0 q 2 0 2 -2 l 0 -18.3 q 0 -4.7 -4.7 -4.7 l -404.6 0 q -4.7 0 -4.7 4.7"></path>
+                            <path class="background_fill" d="M 1 4.7 l 0 50.6 q 0 3.7 3.7 3.7 l 404.6 0 q 3.7 0 3.7 -3.7 l 0 -17.3 q 0 -2 -2 -2 l -3.15 0 q -2.05 5 -5.85 5 q -7 0 -7 -11 q 0 -11 7 -11 q 3.8 0 5.85 5 l 3.15 0 q 2 0 2 -2 l 0 -17.3 q 0 -3.7 -3.7 -3.7 l -404.6 0 q -3.7 0 -3.7 3.7"></path>
+                        </svg>
+                    </div>
+                    @*<div class="item-content">
+                        <div class="d-flex flex-wrap align-items-center" style="height:100%">
+                            <span>@Model.TraLoi4</span>
+                        </div>
+                    </div>*@
+                </div>
+                <div id="destination-cot-b-H-@Model.Id" class="destination-cot-b">
+                    <div id="cot-b-H-@Model.Id" data-quizID="@Model.Id" name="ghepnoi_@Model.Id" value="@Model.TraLoi8" class="ml-auto col-5 traloi cot-b traloi_@Model.Id " draggable="true" ondragstart="dragStart_@Model.Id (event)" ondragover="allowDrop_@Model.Id (event)">
+                        <div class="item-background">
+                            <span value="@Model.TraLoi8" name="luachon-@Model.Id">@Model.TraLoi8</span>
+                            <svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="432" height="62" focusable="false">
+                                <path class="shadow" d="M 18 6.2 q 0 -4.7 4.7 -4.7 l 404.6 0 q 4.7 0 4.7 4.7 l 0 50.6 q 0 4.7 -4.7 4.7 l -404.6 0 q -4.7 0 -4.7 -4.7 "></path>
+                                <path class="shadow grip" d="M 18 6.2 l 0 50.6 l 0 -17.3 q 0 -2 -2 -2 l -3.15 0 q -2.05 5 -5.85 5 q -7 0 -7 -11 q 0 -11 7 -11 q 3.8 0 5.85 5 l 3.15 0 q 2 0 2 -2 l 0 -17.3"></path>
+                                <path class="outline" d="M 18 4.7 q 0 -4.7 4.7 -4.7 l 404.6 0 q 4.7 0 4.7 4.7 l 0 50.6 q 0 4.7 -4.7 4.7 l -404.6 0 q -4.7 0 -4.7 -4.7 l 0 -17.3 q 0 -2 -2 -2 l -3.15 0 q -2.05 5 -5.85 5 q -7 0 -7 -11 q 0 -11 7 -11 q 3.8 0 5.85 5 l 3.15 0 q 2 0 2 -2 l 0 -17.3"></path>
+                                <path class="background_fill" d="M 19 4.7 q 0 -3.7 3.7 -3.7 l 404.6 0 q 3.7 0 3.7 3.7 l 0 50.6 q 0 3.7 -3.7 3.7 l -404.6 0 q -3.7 0 -3.7 -3.7 l 0 -18.3 q 0 -2 -2 -2 l -5.15 0 q -1.7 5 -4.85 5 q -6 0 -6 -10 q 0 -10 6 -10 q 3.15 0 4.85 5 l 5.15 0 q 2 0 2 -2 l 0 -18.3"></path>
+                            </svg>
+                        </div>
+                        @*<div class="item-content">
+                            <div class="d-flex flex-wrap align-items-center" style="height:100%">
+                                <span value="@Model.TraLoi8" name="luachon-@Model.Id">@Model.TraLoi8</span>
+                            </div>
+                        </div>*@
+                    </div>
+                </div>
+            </div>
+            <script>
+                var _dataTransfer = new DataTransfer;
+                var answerOfDragDrop_@Model.Id= "";
+                $("div[name='ghepnoi_@Model.Id']").click(function(e){
+                    //alert(e.currentTarget.id);
+                    if (e.currentTarget.id.includes("cot-b")) {
+                        var me = e.currentTarget.id;
+                        _dataTransfer.setData("text", me);
+                        _dataTransfer.setData("me", me);
+                        _dataTransfer.setData("myLocate", "#" + e.currentTarget.parentElement.id);
+                    }
+                    else {
+                        if (_dataTransfer == new DataTransfer) return;
+                        _dataTransfer.setData("drop", e.currentTarget.id);
+                        _dataTransfer.setData("currentTarget", this.attributes['value'].value);
+                        var ev = new DragEvent("drop", { dataTransfer: _dataTransfer });
+                        _dataTransfer = new DataTransfer;
+                        drop_@Model.Id (ev);
+                    }
+                });
+                function ondragging(ev) {
+
+                }
+                function allowDrop_@Model.Id (ev) {
+                    ev.preventDefault();
+                    //Hilight target at column A
+                    if (ev.currentTarget.id.includes("cot-a")) {
+                        setBackgound(ev.currentTarget);
+                    }
+                }
+                function dragLeave_@Model.Id (ev) {
+                    //Remove hilight target at column A
+                    if ($(ev.currentTarget).hasClass("connected") != true)
+                        removeBackground(ev.currentTarget);
+                }
+                function dragStart_@Model.Id (ev) {
+                    ev.dataTransfer.setData("text",ev.target.id);
+                    ev.dataTransfer.setData("me", ev.target.id);
+                    ev.dataTransfer.setData("myLocate", "#" + ev.target.parentElement.id);
+                }
+                function drop_@Model.Id (ev) {//ev is event
+                    ev.preventDefault();
+                    var elDrag;
+                    var elDrop;
+                    elDrag = $("#" + ev.dataTransfer.getData("text"));
+                    elDrop = $("#" + (ev.currentTarget!=null?ev.currentTarget.id:ev.dataTransfer.getData("drop")));
+                    elDrag.addClass("connected");
+                    elDrop.addClass("connected");
+                    //Xử lý background
+                    elDrag.off("mouseout");
+                    setBackgound(elDrag);
+
+                    //Xử lý đổi chỗ
+                    changePosition_@Model.Id (ev);
+                    //Xử lý thêm attr
+                    $(elDrag).attr("connectwith", $(elDrop).attr('id'));
+                    //Xử lý gán trả lời
+                    ganCauTraLoi_@Model.Id (ev.currentTarget != null);
+                }
+                function ganCauTraLoi_@Model.Id (saveOrNot) {
+                    var connected_@Model.Id = $('.cot-b.connected.traloi_@Model.Id');
+                    var answer_@Model.Id="";
+                    $.each(connected_@Model.Id, function (i, v) {
+                        answer_@Model.Id += $("#" + $(v).attr('connectwith')).text().trim() + "╥"  +$(v).text().trim() + "ß";
+                    });
+                    answer_@Model.Id = (answer_@Model.Id).slice(0, (answer_@Model.Id).length - 1);
+                    if (answer_@Model.Id== "") answer_@Model.Id= "@@@@Chưa trả lời";
+                    $("#TraLoiCuaHocSinh_@Model.Id").val(answer_@Model.Id);
+                    if($("#TraLoiCuaHocSinh_@Model.Id").val()!="@@@@Chưa trả lời")
+                        btn.addClass("traloi");
+                    if (saveOrNot && allowSave)$("#frm_@Model.Id").trigger("submit");
+                  @{//
+                    }
+                }
+                function huyCauTraLoi_@Model.Id (el) {
+                    $(el).removeClass("connected");
+                    var el_cotA = $("#" + el.attr("connectwith"));
+                    el_cotA.removeClass("connected");
+                    removeBackground(el_cotA);
+                    $(el).removeAttr("connectwith");
+                    ganCauTraLoi_@Model.Id (true);
+
+                }
+                function changePosition_@Model.Id (ev) {
+                    var me;
+                    var myLocate;
+                    var anotherTarget;
+                    var anotherLocate;
+                    me ="#"+ ev.dataTransfer.getData("me");
+                    myLocate = ev.dataTransfer.getData("myLocate");
+                    anotherTarget = "#" + (ev.currentTarget != null ? ev.currentTarget :
+                        $("div[value='" + ev.dataTransfer.getData("currentTarget") + "']")[0]).nextElementSibling.firstElementChild.id;
+                    anotherLocate = "#" + (ev.currentTarget != null ? ev.currentTarget :
+                        $("div[value='" + ev.dataTransfer.getData("currentTarget") + "']")[0]).nextElementSibling.id;
+
+                    $(anotherTarget).appendTo(myLocate);
+                    $(me).appendTo(anotherLocate);
+
+                    //Xử lý bỏ class và backdground cho option liên kết
+                    var refOpt = $("#" + $(me).attr("connectwith"));
+                    refOpt.removeClass("connected");
+                    removeBackground(refOpt);
+
+                    if (me != anotherTarget) {
+                        $(anotherTarget).removeClass("connected");
+                        $(anotherTarget).removeAttr("connectwith");
+                        removeBackground(anotherTarget);
+                        $(anotherTarget).on("mouseout", function () {
+                            removeBackground(anotherTarget);
+                        });
+                    }
+                }//changePosition
+
+            </script>
+        }
+        else if (Model.quizType == (int)QuizType.SapXep)
+        {
+            <div class="col-sm-8 col-11 offset-col-8 custom-checkbox">
+                <div id="sortable" class="container">
+                    <ul id="draggablePanelList_@Model.Id.ToString()" class="list-unstyled draggable">
+                        @foreach (var m in Model.GetType().GetProperties().Where(x => x.Name.Contains("TraLoi")))
+                        {
+                            if (Model.GetType().GetProperty(m.Name).GetValue(Model) != null)
+                            {
+                                <li class="panel panel-info">
+                                    <div name="luachon-@Model.Id" class="form-group panel-heading">
+                                        <div class="form-control btn btn-outline-primary col-10" id="@(m.Name + Model.Id.ToString())">
+                                            <span value="@Model.GetType().GetProperty(m.Name).GetValue(Model)">
+                                                @Model.GetType().GetProperty(m.Name).GetValue(Model)
+                                            </span>
+                                        </div>
+                                    </div>
+                                </li>
+                            }
+                        }
+                    </ul>
+                </div>
+            </div>
+            <script>
+                var panelList@(Model.Id);
+                $(function () {
+                    @*//Lấy thông tin panelList cần xử lý*@
+                    panelList@(Model.Id) = $('#draggablePanelList_@(Model.Id)');
+                    GanTraLoiChoSapXep@(Model.Id)(); @*//gán giá trị cho txtbox trả lời khi vừa load xong, nhầm tránh việc học sinh ko kéo thả dữ liệu dẫn đến sai*@
+
+                    panelList@(Model.Id).sortable({
+                        handle: '.panel-heading',
+                        cancel: '.sort-disabled',
+                        update: function () {
+                            GanTraLoiChoSapXep@(Model.Id)();
+                        }
+                    });
+                });
+                function GanTraLoiChoSapXep@(Model.Id)() {
+                    var answer = $('.panel', panelList@(Model.Id)).map(function (index, elem) {
+                        var $listItem = $(elem);
+                            //newIndex = $listItem.index();
+                        return $listItem.text().trim();
+                    }).toArray().join('ß');
+                    $("#TraLoiCuaHocSinh_@Model.Id").val(answer);
+                    if(btn!=undefined)
+                        btn.addClass("traloi");
+                }
+            </script>
+            <style>
+                .draggable .panel-heading {
+                    margin: auto;
+                }
+
+                    .draggable .panel-heading .form-control {
+                        cursor: move;
+                        margin: 3px;
+                    }
+            </style>
+        }
+        else if (Model.quizType == (int)QuizType.TuLuan)
+        {
+            <div>
+                <input class="btn btn-outline-info" type="file" id="fileUpload_@Model.Id" @*style="visibility:hidden;"*@ accept=".pas" />
+                <button class="btn btn-outline-success luudulieu" type="button" id="btnLuu_@Model.Id" onclick="onClick_btnLuu_@(Model.Id)()">Lưu dữ liệu</button>
+                <span>Có thể sử dụng tính năng <b>Paste</b> dữ liệu từ <b>Clipboard</b> bằng tổ hợp phím <strong>Ctrl+V</strong></span>
+            </div>
+            
+            <textarea id="editor_@Model.Id" name="editor_@Model.Id"></textarea>
+            <script>
+                var myCodeMirror_@Model.Id = CodeMirror.fromTextArea(document.getElementById("editor_@Model.Id"), {
+                    //readOnly: false,
+                    lineNumbers: false,
+                    mode: "pascal", // Chọn mode tương ứng với ngôn ngữ bạn muốn sử dụng
+                    height: "379px",
+                    theme: 'mdn-like',
+                    extraKeys: {
+                        "F11": function (cm) {
+                            cm.setOption("fullScreen", !cm.getOption("fullScreen"));
+                        },
+                        "Esc": function (cm) {
+                            if (cm.getOption("fullScreen")) cm.setOption("fullScreen", false);
+                        }
+                    }
+                });
+                var file_@Model.Id = null;
+                $("#fileUpload_@Model.Id").change(function (e) {
+                    file_@Model.Id = e.target.files;
+                    var reader = new FileReader();
+                    console.log(file_@Model.Id);
+
+                    reader.addEventListener("load", () => {
+                        (myCodeMirror_@Model.Id).setValue(reader.result);
+                    }, false);
+
+                    if (file_@Model.Id && (file_@Model.Id).length > 0) {
+                        reader.readAsText((file_@Model.Id)[0]);
+                    }
+                });
+                function onClick_btnLuu_@Model.Id () {
+                    var codeValue = (myCodeMirror_@Model.Id).getValue();
+                    if (codeValue && codeValue.length>0) {
+                        $("#TraLoiCuaHocSinh_@Model.Id").val(codeValue);
+                        btn.addClass("traloi");//Gán màu đã trả lời cho button
+                        $("#frm_@Model.Id").trigger("submit");
+                    }
+                };
+            </script>
+        }
+        else if (Model.quizType == (int)QuizType.DragWord)
+        {
+            <div id="question_@Model.Id" class="question question_@Model.Id">
+                <span>@Html.Raw(Model.NoiDung)</span>
+            </div>
+
+            <div class="draggable-words mx-auto" style="float:left">
+
+                @foreach (System.Reflection.PropertyInfo property in Model.GetType().GetProperties().Where(x => x.Name.Contains("TraLoi") == true && x.Name.Contains("Pic") != true))
+                {
+                    if (property.GetValue(Model) != null)
+                    {
+                        <div id="w-@property.Name-@Model.Id" class="draggable-word draggable-word_@Model.Id" data-hasDrop="false">@Html.Raw(property.GetValue(Model))</div>
+                    }
+                }
+            </div>
+            <script>
+                @{#region Khu vực xử lý đầu của câu hỏi điền khuyết }
+                //str này sẽ được thay thế bởi nội dung câu hỏi từ tblCauHoi
+                //Cách làm bài mới cho câu hỏi điền khuyết
+                let isDragging_@Model.Id = false;
+                let dragElement_@Model.Id = null;
+                let dropElement_@Model.Id = null;
+                let initialX_@Model.Id = 0;
+                let initialY_@Model.Id = 0;
+
+                document.addEventListener('click', function (event) {
+                    if (isMobile_@Model.Id == true) {
+                        // Check if the mouse down event is on a draggable element
+                        if (event.target.classList.contains('draggable-word')) {
+                            isDragging_@Model.Id = true;
+                            dragElement_@Model.Id = event.target;
+                            //Lưu trữ giá trị vị trí cũ
+                            $("#" + (dragElement_@Model.Id).id).data({ "top": (dragElement_@Model.Id).offsetTop, "left": (dragElement_@Model.Id).offsetLeft });
+                        }
+                        else if (isDragging_@Model.Id == true && event.target.classList.contains('dropzone')) {
+                            isDragging_@Model.Id = false;
+                            dropElement_@Model.Id = event.target;
+                            initialX_@Model.Id = (dropElement_@Model.Id).offsetLeft - (dragElement_@Model.Id).offsetLeft;
+                            initialY_@Model.Id = (dropElement_@Model.Id).offsetTop - (dragElement_@Model.Id).offsetTop;
+                            (dragElement_@Model.Id).style.transform = `translate(${initialX_@Model.Id}px, ${initialY_@Model.Id}px)`;
+                            //Xử lý chuyển đáp án di chuyển để thay thế
+                            var element = (dropElement_@Model.Id).dataset.dragelement;
+                            var $element;
+                            if (element != "" && element != (dragElement_@Model.Id).id) {//khác rỗng có nghĩa là đã có 1 phần tử được đưa vào trong trả lời
+                                $element = $("#" + element);
+                                document.getElementById(element).style = "";
+                            }
+                            //Gán trả lời
+                            (dropElement_@Model.Id).dataset.dragelement = (dragElement_@Model.Id).id;//gán lại giá trị mới
+                            (dropElement_@Model.Id).dataset.answer = (dragElement_@Model.Id).textContent;
+                            setNoiDungTraLoi_@Model.Id ();//Hàm gán và xử lý nội dung trả lời vào textbox ẩn
+                            btn.addClass("traloi");
+                        }
+                        else {
+                            isDragging_@Model.Id = false;
+                        }
+                    }
+                });
+
+                let blank_@Model.Id= '{blank}';
+                let str_@Model.Id = "";
+                function addSpan_@Model.Id () {
+                    var newText = "";
+                    var parts = (str_@Model.Id).split(blank_@Model.Id);
+                    for (var i = 0; i < parts.length; i++) {
+                        if (i > 0) {//sửa chữa dropzone-answer-id với id là id câu hỏi và b
+                            newText += '<span class="dropzone dropzone-answer-@Model.Id" id="traloi' + i + '-@Model.Id" data-dragElement="" data-answer=""></span>';
+                        }
+                        newText += parts[i];
+                    }
+                    var elQuestion = document.getElementById("question_@Model.Id");
+                    elQuestion.innerHTML = newText;
+                }
+                function makeDraggable_@Model.Id () {
+                    $(".draggable-word_@Model.Id").draggable({
+                        revert: true,
+                        appendTo: ".dropzone-answer-@Model.Id",//Kéo thả được thêm vào cho class .dropzone
+                        //containment: "parent",//Cấu hình giới hạn chỉ có thể kéo trong khu vực
+                        snap: true,
+                        snapMode: "inner",
+                        snapTolerance: 3,
+                        addClasses: true,//Chỗ này phải là true mới dùng được classes
+                        classes: { //Thêm một class mới cho toàn bộ những ui-draggable (ui-draggable sẽ được tự động thêm vào cho mỗi phần tử draggable
+                            "ui-draggable": "customDraggable btn btn-outline-primary"
+                        },
+                        start: function (event, ui) {
+                            //Lưu trữ giá trị vị trí cũ
+                            $("#" + ui.helper[0].id).data({
+                                "top": $("#" + ui.helper[0].id).css('top')
+                                , "left": $("#" + ui.helper[0].id).css('left')
+                            });
+                            $(btn).addClass("traloi");//Thêm class trả lời cho btn hiện tại
+
+                        }
+                    });
+                }
+                function makeDropZone_@Model.Id () {
+                    $(".dropzone-answer-@Model.Id").droppable({
+                        greedy: true,
+                        hoverClass: "drop-hover",
+                        tolerance: "touch",
+                        drop: function (event, ui) {
+                            if (ui.draggable.data("hasdrop") != true) {
+                                ui.draggable.data("hasdrop", true);
+                                ui.draggable.draggable("option", "revert", false);
+                                ui.draggable.draggable("disable");
+                                ganGiaTri_@Model.Id (ui.draggable[0], this);//ui.draggable[0] và this là 2 thành phần DOM
+                                dieuChinhSize_@Model.Id (ui.draggable, $(this));//this là đối tượng đang drop (đối tượng đang diễn ra sự kiện)
+                            }
+                        }
+                    });
+                }
+                function ganGiaTri_@Model.Id (drag, drop) {
+                    var element = drop.dataset.dragelement;
+                    var $element;
+                    if (element != "") {//khác rỗng có nghĩa là đã có 1 phần tử được đưa vào trong trả lời
+                        $element = $("#" + element);
+                        veChoCu_@Model.Id ($($element));
+                    }
+                    drop.dataset.dragelement = drag.id;//gán lại giá trị mới
+                    drop.dataset.answer = drag.textContent;
+                    setNoiDungTraLoi_@Model.Id ();
+                }
+                function setNoiDungTraLoi_@Model.Id () {
+                    var tralois = document.getElementsByClassName("dropzone-answer-@Model.Id");
+                    var noiDung = Array.from(tralois)
+                        .filter(el => el.dataset.answer != null)
+                        .map(el => el.dataset.answer)
+                        .join('ß');
+                    $("#TraLoiCuaHocSinh_@Model.Id").val(noiDung);
+                };
+                //Xử lý cho element đang trong thùng chứa về chỗ cũ
+                function veChoCu_@Model.Id (fromEl) {
+                    $(fromEl).draggable("option", "revert", true);
+                    $(fromEl).draggable("enable");
+                    $(fromEl).data("hasdrop", false);
+                    fromEl.position({
+                        of: $(fromEl),
+                        using: function (pos) {
+                            $(this).animate({
+                                left: fromEl.data("left"),
+                                top: fromEl.data("top"),
+                            }, "fast");
+                        }
+                    });
+                }
+                //Xử lý canh giữ element kéo (đối tượng được kéo) vào element thả (thùng chứa)
+                function dieuChinhSize_@Model.Id (drag, drop) {
+                    drag.position({
+                        my: "left",
+                        at: "left",
+                        of: drop,
+                        using: function (pos) {
+                            $(this).animate({
+                                left: pos.left,
+                                top: pos.top
+                            }, "fast");
+                        }
+                    });
+                    var allElement = document.getElementsByClassName("dropzone-answer-@Model.Id");
+                    var elementHasAnwers = Array.from(allElement)
+                        //.filter(el => el.dataset.dragelement != "")
+                        .map((el, idx) => el.dataset.dragelement + '╥' + idx)
+                        .join('ß');
+
+                    var objSize = document.getElementById(drag.prop("id"));
+                    var objSizeWidth = objSize.offsetWidth;
+                    var objSizeHeight = objSize.offsetHeight;
+                    var widthGap = objSizeWidth - parseInt(drop.css("Width").replace("px", ""));//Chênh lệch giữa width của drag và drop
+
+                    drop.animate({
+                        width: objSizeWidth,
+                        height: objSizeHeight,
+                    }, "fast", function () { $(`#${drop.prop("id")}`).trigger("resize", [widthGap, elementHasAnwers]) });
+                }
+                function initResizeEvent_@Model.Id () {
+                    // Theo dõi sự kiện thay đổi chiều rộng của traloi2-id
+                    $("#traloi3-@Model.Id").on("resize", function (e, customData, elementHasAnwers) {
+                        var els = Array.from(elementHasAnwers.split('ß')).forEach(function (el) {
+                            // Đặt giá trị left của el bằng với chiều rộng mới
+                            var e = el.split('╥')[0], id = el.split('╥')[1];
+                            if (parseInt(id) >= 3 && e != "") {
+                                var wLeft = parseInt($(`#${e}`).css('left').replace("px", ""));
+                                $(`#${e}`).css('left', wLeft + customData + 'px');
+                            }
+                        });
+                    });
+                    // Theo dõi sự kiện thay đổi chiều rộng của traloi2-id
+                    $("#traloi2-@Model.Id").on("resize", function (e, customData, elementHasAnwers) {
+                        var els = Array.from(elementHasAnwers.split('ß')).forEach(function (el) {
+                            // Đặt giá trị left của el bằng với chiều rộng mới
+                            var e = el.split('╥')[0], id = el.split('╥')[1];
+                            if (parseInt(id) >= 2 && e != "") {
+                                var wLeft = parseInt($(`#${e}`).css('left').replace("px", ""));
+                                $(`#${e}`).css('left', wLeft + customData + 'px');
+                            }
+                        });
+                    });
+                    // Theo dõi sự kiện thay đổi chiều rộng của traloi1-id
+                    $("#traloi1-@Model.Id").on("resize", function (e, customData, elementHasAnwers) {
+                        var els = Array.from(elementHasAnwers.split('ß')).forEach(function (el) {
+                            // Đặt giá trị left của el bằng với chiều rộng mới
+                            var e = el.split('╥')[0], id = el.split('╥')[1];
+                            if (parseInt(id) >= 1 && e != "") {
+                                var wLeft = parseInt($(`#${e}`).css('left').replace("px", ""));
+                                $(`#${e}`).css('left', wLeft + customData + 'px');
+                            }
+                        });
+                    });
+                }
+                //Tạo mới span từ nội dung câu hỏi
+                //Đồng thời thêm những thuộc tính cần thiết như Draggable và Droppable
+                let isMobile_@Model.Id = false;
+                $(function () {
+                    str_@Model.Id = '@Html.Raw(Model.NoiDung)';
+                    addSpan_@Model.Id ();//Thêm span vào những vị trí trong nội dung câu hỏi
+                    makeDraggable_@Model.Id ();
+                    makeDropZone_@Model.Id ();
+                    initResizeEvent_@Model.Id ();
+                    if (/Mobi/.test(navigator.userAgent) || /Mobile/.test(navigator.userAgent)) {
+                        isMobile_@Model.Id = true;
+                    }
+                })
+                @{#endregion Khu vực xử lý đầu của câu hỏi điền khuyết }
+            </script>
+        }
+    </div>//Kết thúc class row
+}@*Kết thúc using*@

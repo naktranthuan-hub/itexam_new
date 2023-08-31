@@ -1,0 +1,78 @@
+﻿@{
+    ViewBag.Title = "ImportHocSinh";
+    Layout = "~/Areas/QuanTri/Views/Shared/_LayoutForIFrame.cshtml";
+}
+@section head_scripts{
+    @*<script src="~/Scripts/read-excel-file.min.js"></script>*@
+    <script src="~/Content/AdminLTE/plugins/toastr/toastr.min.js"></script>
+    <link href="~/Content/AdminLTE/plugins/toastr/toastr.css" rel="stylesheet" />
+
+    <link href="~/Content/sweetalert2.min.css" rel="stylesheet" />
+    <script src="~/Scripts/sweetalert2.all.min.js"></script>
+}
+<div>
+    @*<label for="fileUpload" class="btn btn-app">Chọn file</label>*@
+    <input class="btn btn-outline-info" type="file" id="fileUpload" @*style="visibility:hidden;"*@ accept=".xlsx" />
+    <button disabled class="btn btn-outline-primary" type="button" id="btnLoad">Load dữ liệu</button>
+    <button disabled class="btn btn-outline-success" type="button" id="btnLuu">Lưu database</button>
+    <button class="btn btn-outline-info" type="button" onclick="location.href='/QTHocSinh/DownloadFile'" id="btnFileMau">File mẫu</button>
+</div>
+<div id="dvContainer">
+    @Html.Action("LoadFileExcel")
+</div>
+
+<script>
+        $("#fileUpload").change(function () {
+            $("#btnLoad").removeAttr("disabled");
+        })
+        $("#btnFileMau").click(function () {
+            Swal.fire({
+                icon: 'info',
+                title: 'Thành công',
+                text: 'Tuyệt đối không thêm, bớt cột dữ liệu! Không đổi tên Sheet',
+            });
+        })
+        $("#btnLoad").click(function () {
+        var $input = $("#fileUpload");
+        let file = $input[0].files[0];
+        var fileData = new FormData();
+            fileData.append("file", file);
+            fileData.append("matruong", "@AuthHelper.GetLoggedInUserInfo().MaTruong");
+            $.ajax({
+                url: '@Url.Action("LoadFileExcel")',
+                type: "POST",
+                contentType: false, // Not to set any content header
+                processData: false, // Not to process data
+                data: fileData,
+                success: function (data) {
+                    $('#dvContainer').html(data);
+                },
+                error: function (xhr, textStatus, errorThrown) {
+                    alert('Request Status: ' + xhr.status + '; Status Text: ' + textStatus + '; Error: ' + '@ViewBag.ErrorMessage');
+                }
+            });
+            $("#btnLuu").removeAttr("disabled");
+        })
+        $("#btnLuu").click(function () {
+            $.ajax({
+                url: '@Url.Action("LuuDuLieu")',
+                type: "GET",
+                success: function (data) {
+                    if (data == "OK") {
+                        Swal.fire({
+                            icon: 'success',
+                            title: 'Thành công',
+                            text: 'Đã lưu học sinh thành công!',
+                        });
+                    }
+                    else {
+                        Swal.fire({
+                            icon: 'error',
+                            title: 'Lỗi nhập dữ liệu học sinh',
+                            text: data.Message,
+                        });
+                    }
+                }
+            })
+        })
+</script>

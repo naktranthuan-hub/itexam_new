@@ -1,0 +1,136 @@
+﻿@model List<TracNghiemHocSinh.Controllers.BangDiemWithFilterViewModel>
+@(Html.DevExtreme().DataGrid<TracNghiemHocSinh.Controllers.BangDiemWithFilterViewModel>
+    ().ID("gridBangDiem")
+    .DataSource(Model)
+    .Columns(columns =>
+    {
+
+        columns.AddFor(m => m.Id);//.Caption("Mã học sinh");
+
+        columns.AddFor(m => m.MaBangDiem).CustomizeText("customText");
+
+        columns.AddFor(m => m.Lop);
+
+        columns.AddFor(m => m.STTTrongLop);
+
+        columns.AddFor(m => m.HoTen);
+
+        columns.AddFor(m => m.Diem).CustomizeText("customText");
+
+        columns.AddFor(m => m.SoLanLamBai);
+    })
+    .Scrolling(s=>s.RowRenderingMode(GridRowRenderingMode.Virtual).Mode(GridScrollingMode.Virtual))
+    .Paging(p=>p.Enabled(false))
+    .HeaderFilter(h=>h.Visible(true))
+    .ColumnResizingMode(ColumnResizingMode.Widget)
+    .ColumnAutoWidth(true)
+    .RowAlternationEnabled(true)
+    .Height("100%")
+    .OnKeyDown(@<text>
+        function getCtrlPressed(e){
+            if (e.event.ctrlKey){
+                ctrlKey= true;
+            }
+            else {
+                ctrlKey= false;
+            }
+        }
+    </text>)
+    .OnContextMenuPreparing(@<text>
+        function (e) {
+                if (e.row.rowType === "data") {
+                    e.items = [
+                            {
+                                text: "Xem chi tiết bài làm",
+                                onItemClick:
+                                    function(){
+                                        console.log(e.row.data.MaBangDiem);
+                                        if(typeof e.row.data.MaBangDiem === "undefined")
+                                            if(e.columnIndex>=4)
+                                            {
+                                                onClickXemBaiLamAll(e);
+                                            }
+                                            else Swal.fire('Phải chọn cột chứa điểm');
+                                        else
+                                            if(e.row.data.MaBangDiem != null) onClickXemBaiLam(e.row.data.MaBangDiem);
+                                            else Swal.fire(`Học sinh <b>${e.row.data.HoTen}</b> chưa làm bài!`);
+                                    }
+                            },
+                            {
+                                text: "Tính điểm",
+                                visible: ctrlKey,
+                                onItemClick:
+                                    function(){onClickTinhDiem(e);}
+                            },{
+                                text: "Làm bài lại",
+                                visible: ctrlKey,
+                                onItemClick:
+                                    function(){onClickLamBaiLai(e);}
+                            },
+                        ]
+                    }
+                }
+    </text>)
+    //.OnExporting("exporting")
+    //.Export(e=>e.Enabled(true).Texts(t=>t.ExportAll("Lưu file Excel")))
+    )
+<div id="poupContainer">
+
+</div>
+
+<script>
+    var ctrlKey = false;
+    function onClickXemBaiLamAll(e) {
+        //Swal.fire(`Mã học sinh: ${maHocSinh}--Tên kỳ kiểm tra: ${tenKyKT}`);//dùng ajax lấy dữ liệu từ db chuyển sang partialView và hiển thị modal trong partialView
+        $.ajax({
+            url: "@Url.Action("GetDataChiTietBangDiem")",
+            method:"POST",
+            data: { tenKyKT: e.column.dataField, maHocSinh: e.row.data.MaHocSinh },
+            success: function (data) {
+                $("#poupContainer").html(data);
+                $("#popup_ChiTietBaiLam").modal("show");
+            }
+        })
+    }
+    function onClickXemBaiLam(maBangDiem) {
+        //Swal.fire(`Mã bảng điểm: ${maBangDiem}`);//dùng ajax lấy dữ liệu từ db chuyển sang partialView và hiển thị modal trong partialView
+        $.ajax({
+            url: "@Url.Action("GetDataChiTietBangDiem")",
+            method:"GET",
+            data: { maBangDiem: maBangDiem},
+            success: function (data) {
+                $("#poupContainer").html(data);
+                $("#popup_ChiTietBaiLam").modal("show");
+            }
+        })
+    }
+    function onClickTinhDiem(e) {
+        console.log(e.row.data.MaBangDiem);
+        var dGrid = e.component;
+        var rIndex = e.rowIndex;
+        $.ajax({
+            url: "@Url.Action("XuLyTinhDiem")",
+            method: "GET",
+            data: { maBangDiem: e.row.data.MaBangDiem },
+            success: function (data) {
+                dGrid.cellValue(rIndex,"Diem",data);
+            }
+        })
+    }
+    function onClickLamBaiLai(e) {
+        console.log(e.row.data.MaBangDiem);
+        var dGrid = e.component;
+        var rIndex = e.rowIndex;
+        $.ajax({
+            url: "@Url.Action("LamBaiLai")",
+            method: "GET",
+            data: { maBangDiem: e.row.data.MaBangDiem },
+            success: function (data) {
+                if (data == true)
+                    Swal.fire("Đã xử lý thành công!", 1000);
+                else
+                    Swal.fire(data.message);
+            }
+        })
+    }
+</script>

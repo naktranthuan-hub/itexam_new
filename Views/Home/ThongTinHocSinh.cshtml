@@ -1,0 +1,181 @@
+﻿@model TracNghiemHocSinh.ApplicationUser
+@*@section body{
+    <script src="~/Scripts/dx.custom_all.js"></script>
+}*@
+@{
+    ViewBag.Title = "Thông tin học sinh";
+}
+<div style="margin-top:120px;"></div>
+<h2 class="text-center">Thông tin học sinh</h2>
+<div class="mx-auto col-lg-9">
+    <hr />
+    <div>
+        <div class="form-group row">
+            <label class="col-form-label col-2 col-sm-2" for="id">@Html.DisplayNameFor(model => model.Id)</label>
+            <div class="col-10 col-sm-10">
+                <input id="id" readonly class="form-text form-control" type="text" value="@Model.Id" />
+            </div>
+        </div>
+        <div class="form-group row">
+            <label class="col-form-label col-2 col-sm-2" for="stttronglop">@Html.DisplayNameFor(model => model.STTTrongLop)</label>
+            <div class="col-10 col-sm-10">
+                <input id="stttronglop" readonly class="form-text form-control" type="text" value="@Model.STTTrongLop" />
+            </div>
+        </div>
+        <div class="form-group row">
+            <label class="col-form-label col-2 col-sm-2" for="hoten">
+                @Html.DisplayNameFor(model => model.HoTen)
+            </label>
+            <div class="col-10 col-sm-10">
+                <input id="hoten" readonly class="form-text form-control" type="text" value="@Model.HoTen" />
+            </div>
+        </div>
+        <div class="form-group row">
+            <label class="col-form-label col-2 col-sm-2" for="lop">
+                @Html.DisplayNameFor(model => model.Lop)
+            </label>
+            <div class="col-10 col-sm-10">
+                <input id="lop" readonly class="form-text form-control" type="text" value="@Model.Lop" />
+            </div>
+        </div>
+        <div class="form-group row">
+            <label class="col-form-label col-2 col-sm-2" for="diaChiEmail">
+                @Html.DisplayNameFor(model => model.Email)
+            </label>
+            <div class="col-10 col-sm-10">
+                <div class="row">
+                    <div class="col-8 col-sm-8">
+                        <input readonly class="form-text form-control" type="text" id="diaChiEmail" value="@Model.Email" />
+                    </div>
+                    <div class="col-form-label col-4 col-sm-4">
+                        <button class="col-12 btn btn-sm btn-primary" onclick="changeEmail()">Cập nhật Email</button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        <div class="form-group row">
+            <label class="col-form-label col-2 col-sm-2" for="matkhau">
+                @Html.DisplayNameFor(model => model.MatKhau)
+            </label>
+            <div class="col-10 col-sm-10">
+                <div class="row">
+                    <div class="col-8 col-sm-8">
+                        @Html.Password("MatKhau", Model.MatKhau, new { @id = "MatKhau", @class = "form-text form-control", @readonly = true })
+                    </div>
+                    <div class="col-form-label col-4 col-sm-4">
+                        <button class="col-12 btn btn-sm btn-primary " onclick="changePassword()">Cập nhât mật khẩu</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function onClick_DangNhap() {
+        window.location.href = "/dskythi";
+    }
+    $(document).on('hide.bs.modal', '#doiMatKhau', function () {
+        if ($(newPass).val() != "") {
+            $(MatKhau).val($(newPass).val());
+        }
+    });
+    $(document).on('hide.bs.modal', '#doiEmail', function () {
+        clearInterval(timer);
+        $(txtGuiEmail).html('Gửi mã xác nhận');
+        $(linkGuiEmail).attr("onclick", "sendConfirmEmail()");
+        $(linkGuiEmail).attr("href", "#");
+        $(tbConfirmCode).attr("hidden",true);
+
+    });
+    function changeEmail() {
+        $("#doiEmail").modal("show");
+    }
+    var idPasscode;
+    function sendConfirmEmail() {
+        if ($(email).val() != "") {
+            i = 60;
+            timer = setInterval(changeText, 1000);
+            $("#confirmCode").removeAttr("hidden");
+            $(linkGuiEmail).removeAttr("onclick");
+            $(linkGuiEmail).removeAttr("href");
+            //Tiến hành gửi email chứa mã xác nhận
+            $.ajax({
+                url: "@Url.Action("GuiEmailXacNhan","Home")",
+                method: "POST",
+                data: { emailaddress: $(email).val() }
+            })
+                .done(function (kq) {
+                    if (kq == 0) {
+                        DevExpress.ui.notify("Gửi email không thành công", "error", 2000);
+                    }
+                    else {
+                        idPasscode = kq;
+                    }
+                });
+        }
+        else {
+            DevExpress.ui.notify("Bạn chưa nhập địa chỉ Email mới!", "error", 3000);
+        }
+    }
+    var i,timer;
+    function changeText() {
+        $(txtGuiEmail).html('Gửi lại trong ' + i + ' giây');
+        i--;
+        if (i < 0) {//hết giờ chờ nhập Passcode
+            clearInterval(timer);
+            $(txtGuiEmail).html('Gửi lại mã xác nhận');
+            $(linkGuiEmail).attr("onclick", "sendConfirmEmail()");
+            $(linkGuiEmail).attr("href", "#");
+            //gọi hàm hủy passcode cũ
+            $.ajax({
+                url: "@Url.Action("ResetPassCode","Home")",
+                method: "POST",
+                data: {id:idPasscode}
+            });
+        }
+    }
+    function enableCapNhatEmail() {
+        $(btnCapNhatEmail).removeAttr("disabled");
+    }
+    function capNhatEmail() {
+        $.ajax({
+            url: "@Url.Action("CapNhatEmail","Home")",
+            method: "POST",
+            data: { maxacnhan: $(confirmCode).val(), id: idPasscode, mahocsinh: $(id).val(),email: $(email).val() }
+        }).done(function (kq) {
+            if (kq == true) {
+                $("#doiEmail").modal("hide");
+                $(diaChiEmail).val($(email).val());
+                DevExpress.ui.notify("Cập nhật email thành công!", "success", 2000);
+            }
+            else {
+                $(tbConfirmCode).removeAttr("hidden");
+            }
+        });
+
+    }
+</script>
+<!--Popup đổi mật khẩu-->
+<div class="modal fade" id="doiEmail" data-backdrop="static" data-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="false">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title align-items-center text-gardient" id="staticBackdropLabel">CẬP NHẬT EMAIL</h5>
+            </div>
+            <div class="modal-body">
+                <div class="modal-body2">
+                    <input class="form-control form-text" id="email" type="email" placeholder="Nhập Email mới" />
+                    <small><a id="linkGuiEmail" href="#" onclick="sendConfirmEmail()"><span id="txtGuiEmail">Gửi mã xác nhận</span></a></small>
+                    <input hidden onfocus="enableCapNhatEmail()" class="form-control form-text" id="confirmCode" type="text" placeholder="Nhập mã xác nhận" />
+                    <small hidden id="tbConfirmCode" class="form-text text-danger">Mã xác nhận không đúng</small>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-danger" data-dismiss="modal">Đóng</button>
+                <button id="btnCapNhatEmail" type="button" disabled class="btn btn-primary" onclick="capNhatEmail()">Cập nhật Email</button>
+            </div>
+        </div>
+    </div>
+</div>

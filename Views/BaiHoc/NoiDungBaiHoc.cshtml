@@ -1,0 +1,28 @@
+﻿@model TracNghiemHocSinh.Controllers.BaiHoc
+
+<!-- Modal -->
+<<div id="NoiDungBaiHoc" class="modal" data-fullscreen="true" tabindex="-1" role="dialog">
+    <div class="modal-dialog modal-dialog-scrollable modal-fullscreen" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="row">
+                    <h5 class="modal-title">
+                        @Model.TieuDe
+                    </h5>
+                    
+                </div>
+            </div>
+            <div class="modal-body">
+                <ul class="mb-0 fa-ul text-muted">
+                    <li class="small"><span class="fa-li"><i class="fad fa-user"></i></span>Người viết: @Model.Owner</li>
+                    <li class="small"><span class="fa-li"><i class="fad fa-timer"></i></span>Thời gian:  @Model.FormattedCreateTime</li>
+                    <li class="small"><span class="fa-li"><i class="fad fa-eye"></i></span>Lượt xem:  @Model.Views</li>
+                </ul>
+                @Html.Raw(Model.NoiDung)
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-sm btn-light" onclick="$('#NoiDungBaiHoc').html(''); $('#NoiDungBaiHoc').modal('hide'); "><i class="fad fa-circle-xmark"></i> Đóng</button>
+            </div>
+        </div>
+    </div>
+</div>

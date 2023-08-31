@@ -1,0 +1,180 @@
+﻿@using TracNghiemHocSinh.Controllers
+@using TracNghiemHocSinh
+@model BagError
+@section body{
+    <!--Link tới file js của DevExtreme-->
+    <script src="~/Scripts/dx.custom_all.js"></script>
+    <script src="~/Scripts/aspnet/dx.aspnet.data.js"></script>
+    <script src="~/Scripts/aspnet/dx.aspnet.mvc.js"></script>
+    <link href="~/Content/dx.light.css" rel="stylesheet" />
+}
+@{
+    ViewBag.Title = "Kỳ thi";
+}
+<div style="margin-top:120px;"></div>
+<h2 class="text-center text-uppercase text-gardient">Danh sách kỳ kiểm tra</h2>
+<div class="container">
+    @(Html.DevExtreme().DataGrid<KyKTViewModel>
+                    ()
+                    .ID("viewData")
+                    .ShowBorders(true)
+                    .GroupPanel(g => g.Visible(false))
+                    .Grouping(grouping => {
+                        grouping.AutoExpandAll(true);
+                        grouping.AllowCollapsing(true);
+                        grouping.ExpandMode(GridGroupingExpandMode.RowClick);
+                    })
+                    .DataSource(d => d.WebApi()
+                    .RouteName("KyKTApi")
+                    .LoadAction("Get")
+                    .LoadParams(new { mahocsinh = AuthHelper.GetLoggedInUserInfo().Id, matruong = AuthHelper.GetLoggedInUserInfo().MaTruong })
+                    .Key("MaKyKT"))
+                    .Columns(columns =>
+                    {
+                    columns.AddFor(m => m.OrderNo).SortOrder(SortOrder.Asc).SortIndex(0).Visible(false);
+                    columns.AddFor(m => m.HocKy).Caption("Học kỳ").GroupIndex(1);
+                    columns.AddFor(m => m.OnTap_KiemTra).Caption("Loại").GroupIndex(0);
+                    columns.AddFor(m => m.DaLamBai).Visible(false);
+                    columns.AddFor(m => m.TenKyKT).CssClass("align-middle");
+                    columns.AddFor(m => m.HeSo).CssClass("align-middle");
+                    columns.AddFor(m => m.TongSoCauHoi).CssClass("align-middle");
+                            @*columns.AddFor(m=>m.LienKetNgoai).CellTemplate(@<text>
+                                                               @Html.DevExtreme().CheckBox().Value(new JS("value"))
+                                    </text>);*@
+                            columns.AddFor(m => m.ThoiGianLamBai).CssClass("align-middle")
+                                            .HeaderCellTemplate(@<text>
+                                                    <div id='tooltipforTGLB'>TGLB (phút)</div>
+                                                </text>);
+                        //columns.AddFor(m => m.MaTruong).SortOrder(SortOrder.Asc).SortIndex(0).CssClass("align-middle")
+                        //                .Lookup(l => l.DataSource(d => d.WebApi().RouteName("KyKTApi")
+                        //                                .LoadAction("tblDSTruongTHCSLookup").Key("Value"))
+                        //                .DisplayExpr("Text").ValueExpr("Value"));
+                        columns.AddFor(m => m.Diem).CssClass("align-middle");
+                        columns.Add().Type(GridCommandColumnType.Buttons)
+                                    .Caption("Làm bài")
+                                    .Buttons(b =>
+                                    {
+                                        b.Add().Hint("Làm bài").Icon("movetofolder")
+                        .Visible(new JS("LamBaiVisible"))
+                        .OnClick("onClick_LamBai");
+
+                                        b.Add().Hint("Xem lại bài làm").Icon("fieldchooser")
+                        .Visible(new JS("XemBaiLamVisible"))
+                        .OnClick("onClick_XemLaiBaiLam");
+                                    });
+                    })
+                                                                //.Editing(e => e.AllowUpdating(true))
+                                                                .HoverStateEnabled(true)
+                                                                .ColumnAutoWidth(true)
+                                                                .Paging(p => p.PageSize(50))
+                                                                //.FilterRow(f => f.Visible(true))
+                                                                //.HeaderFilter(f => f.Visible(true))
+                                                                .Sorting(s => s.Mode(GridSortingMode.None))
+                                                                .RemoteOperations(true)
+                                                                .ShowRowLines(true)
+                                                                .Summary(s => s
+                                                                .TotalItems(totalItems =>
+                                                                {
+                                                                    totalItems.AddFor(m => m.ChoPhepKT).SummaryType(SummaryType.Count);
+                                                                })
+                                                                .GroupItems(groupItems =>
+                                                                {
+                                                                    groupItems.Add().SummaryType(SummaryType.Count);
+                                                                })
+                                                                )
+)
+    @(Html.DevExtreme().Tooltip()
+                                            .Target("#tooltipforTGLB")
+                                            .ShowEvent("mouseenter")
+                                            .HideEvent("mouseleave")
+                                            .ContentTemplate("Thời gian làm bài được tính bằng phút")
+)
+</div>
+<!-- Modal -->
+<div class="modal fade" id="popupMatMa" data-backdrop="static" data-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="staticBackdropLabel">Nhập mật mã kỳ kiểm tra</h5>
+                @*<button type="button" class="close" data-dismiss="modal" aria-label="Close" onclick="onClick_Close()">
+                        <span aria-hidden="true">&times;</span>
+                    </button>*@
+            </div>
+            <div class="modal-body">
+                <form id="frmNhapMatMa">
+                    <div class="form-row">
+                        <div class="col">
+                            <input onkeypress="onPress(event)" id="MatMa" type="text" class="form-control" placeholder="Nhập mật mã">
+                            <small class="form-text text-muted">Liên hệ với giáo viên để biết mật mã</small>
+                            <small id="SaiPass" hidden class="form-text text-danger">Mật khẩu nhập không chính xác</small>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-danger" data-dismiss="modal" onclick="onClick_Close()">Đóng</button>
+                <button class="btn btn-primary" onclick="onClick_BatDauLamBai()">Bắt đầu làm bài</button>
+            </div>
+        </div>
+    </div>
+</div>
+<script type="text/javascript">
+    $(document).ready(function () {
+        if ('@Model._error' == 'True') {
+            DevExpress.ui.notify("@Html.Raw(Model._message)"+" Hãy liên hệ giáo viên để được giải quyết", "error", 3000);
+        }
+    })
+</script>
+<script>
+    var sel_item;
+    function onClick_Close() {
+        $("#SaiPass").attr('hidden', 'true');
+    }
+    function onPress(e) {
+        e.preventdefault();
+    }
+    function onClick_BatDauLamBai() {
+        $.ajax({
+            method: "GET",
+            url: "@Url.Action("CheckPassword", "Home")",
+            contentType: "application/json",
+            data: { text: MatMa.value, makykt: sel_item.row.key },
+
+        })
+        .done(function (result) {
+            if (result) {
+                var url = "@Url.Action("Index","LamBai")" + "?makykt=" + sel_item.row.key+"&idhs=@AuthHelper.GetLoggedInUserInfo().Id.ToString().Encrypt()"+"&lop=@AuthHelper.GetLoggedInUserInfo().Lop.Left(1)";
+                window.location.href = url;
+                validPassword = true;
+            }
+            else {
+                $("#SaiPass").removeAttr('hidden');
+            }
+        })
+    }
+    function onClick_LamBai(selectedItems) {
+        $("#popupMatMa").modal('show');
+        sel_item = selectedItems;
+    }
+    function onClick_XemLaiBaiLam(selectedItems) {
+        var url = "@Url.Action("Index","XemBaiLam")"+"?makykt=" + selectedItems.row.key;
+        window.location.href = url;
+    }
+
+    //Hàm để điều chỉnh việc xuất hiện hoặc không xuất hiện của 2 button LamBai và XemBaiLam
+    //Vì 2 button này không thể đồng thời xuất hiện
+    //Nếu như bài làm đã có trong cơ sở dữ liệu thì ẩn nút LamBai và hiển thị nút XemBaiLam
+    //và ngược lại
+    function XemBaiLamVisible(e) {
+        return e.row.data.DaLamBai && e.row.data.Diem!="Đang làm" && e.row.data.HeSo!=0;
+    }
+    function LamBaiVisible(e) {
+        return !e.row.data.DaLamBai || e.row.data.Diem == "Đang làm" || e.row.data.HeSo == 0;
+    }//Kết thúc điều chỉnh button
+    function onClick_DangNhap() {
+        
+    }
+</script>
+@{
+    Html.RenderPartial("_SignalR_client");
+}

@@ -1,0 +1,59 @@
+﻿@model List<ChiTietBangDiemModel>
+
+<div id="popup_ChiTietBaiLam" class="modal show fade" data-backdrop="static" data-keyboard="false">
+
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content rainbow">
+            <div class="modal-header">
+                <h5 class="modal-title" id="staticBackdropLabel">@Model[0].HoTen - @Model[0].ThoiGianNopBai - @Model[0].MaBangDiem</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div>
+                    <table border="1">
+                        <thead>
+                            <tr>
+                                <th>
+                                    Số thứ tự
+                                </th>
+                                <th>
+                                    Nội dung
+                                </th>
+                                <th>
+                                    Đáp án học sinh chọn
+                                </th>
+                                <th>
+                                    Đáp án đúng
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @{int i = 0; }
+                            @foreach (ChiTietBangDiemModel chiTiet in Model)
+                            {
+                                <tr style="color:@(chiTiet.Dung_Sai==true?"blue":"red")">
+                                    <td>@(++i)</td>
+                                    <td>
+                                        @Html.Raw(chiTiet.NoiDung)
+                                    </td>
+                                    <td>
+                                        @Html.Raw(chiTiet.DapAnHocSinhChon)
+                                    </td>
+                                    <td>
+                                        @Html.Raw(chiTiet.DapAn)
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-danger" data-dismiss="modal">Đóng</button>
+            </div>
+        </div>
+    </div>
+</div>
+

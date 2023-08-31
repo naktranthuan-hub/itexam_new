@@ -1,0 +1,58 @@
+﻿@model IEnumerable<TracNghiemHocSinh.Areas.QuanTri.Controllers.HocSinhChuaKiemTra_Detail>
+<div id="popup_NoiDung_detail" class="modal show fade" data-keyboard="true" data-backdrop="static">
+
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content rainbow">
+            <div class="modal-header">
+                <h5 class="modal-title" id="staticBackdropLabel">Danh sách học sinh chưa làm bài thi - lớp @Model.ToArray()[0].Lop</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <table class="table">
+                    <tr>
+                        <th>
+                            Số thứ tự
+                        </th>
+                        <th>
+                            Họ tên học sinh
+                        </th>
+                        <th>
+                            Tên kỳ kiểm tra
+                        </th>
+                        <th>
+                            Mã kỳ kiểm tra
+                        </th>
+                        <th></th>
+                    </tr>
+
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.STT)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.HoTenHS)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.TenKyKT)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.MatMa)
+                            </td>
+                        </tr>
+                    }
+
+                </table>
+            </div>
+            <div class="modal-footer form-inline">
+                <div class="form-group">
+                    <button type="button" class="form-control btn btn-danger" data-dismiss="modal">Đóng</button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>

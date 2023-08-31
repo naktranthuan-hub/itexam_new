@@ -1,0 +1,51 @@
+﻿<!--Popup thông báo điểm-->
+<div class="modal fade" id="thongbaoDiem" data-backdrop="static" data-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel">
+    <div class="modal-xl-dialog">
+        <div class="modal-content rainbow">
+            @*<div class="modal-header">
+                <h5 class="modal-title" id="staticBackdropLabel">Điểm bài làm</h5>
+            </div>*@
+            <div class="modal-body">
+                <label id="tenhocsinh">Tên học sinh:</label><br>
+                <label id="diem">Điểm: </label>
+            </div>
+            <div id="btnClose" class="modal-footer" hidden>
+                <button type="button" class="btn btn-danger" data-dismiss="modal">Đóng</button>
+            </div>
+        </div>
+    </div>
+</div>
+<div id="xacnhannopbai" class="modal show fade" data-backdrop="static" data-keyboard="false">
+
+    <div class="modal-dialog">
+        <div class="modal-content rainbow">
+            <div class="modal-header">
+                <h5 class="modal-title" id="staticBackdropLabel">Xác nhận nộp bài</h5>
+            </div>
+            <div class="modal-body">
+                <label>Bạn có chắc chắn nộp bài?</label>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-danger" data-dismiss="modal">Đóng</button>
+                <button type="button" class="btn btn-success" onclick="onClick_nopbai()">Xác nhận</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- The Modal Thông báo đang tải dữ liệu -->
+<div class="modal fade show" id="loading" data-bs-backdrop="static" data-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-modal="true" role="dialog" style="display: block;">
+    <div class="modal-dialog">
+        <div class="modal-content rainbow">
+            <div class="modal-header">
+                <h5 class="modal-title" id="staticBackdropLabel">Đang lấy dữ liệu</h5>
+            </div>
+            <div class="modal-body">
+                <p id="noidungthongbao">Xin hãy chờ...</p>
+            </div>
+            <div class="modal-footer">
+                <button id="btnCloseLoading" hidden class="btn btn-danger" onclick="batDauTinhGio()" data-dismiss="modal" >Đóng</button>
+            </div>
+        </div>
+    </div>
+</div>

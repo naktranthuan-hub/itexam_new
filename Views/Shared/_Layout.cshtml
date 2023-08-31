@@ -1,0 +1,290 @@
+﻿<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="utf-8">
+    <title>ItExam.online</title>
+    <link href="~/favicon.ico" rel="shortcut icon" type="image/x-icon" />
+    @*<link rel="preconnect" href="https://fonts.gstatic.com" />
+        <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet" />*@
+    @RenderSection("header", false)
+    @Styles.Render(new NameOfBundles().cssCore)
+    @Styles.Render(new NameOfBundles().cssForMainLayoutHeader)
+</head>
+
+<body>
+    <!-- ***** Setting start ***** -->
+    <style>
+        #floating-div {
+            display: none;
+            position: fixed;
+            top: 75px;
+            right: 10px;
+            width: 250px;
+            height: 200px;
+            background-color: white;
+            color: black;
+            border-radius: 5px;
+            border: solid 1px #99999954;
+            box-shadow: rgb(0 0 0 / 40%) 10px 10px 13px 6px;
+            box-sizing: border-box;
+            z-index: 1000;
+        }
+
+            #floating-div ul li {
+                padding: 5px 0px 5px 10px;
+                margin: 0px;
+                cursor: pointer;
+            }
+
+                #floating-div ul li:hover {
+                    background: #03a4ed4f;
+                }
+
+        #show-floating-div {
+            position: fixed;
+            top: 30px;
+            height: 40px;
+            width: 40px;
+            border-radius: 50%;
+            border: none;
+            background-color: rgb(3 164 237);
+            right: 20px;
+            z-index: 1000;
+            transition: all 0.75s ease-out;
+        }
+
+            #show-floating-div.move {
+                transform: translate(-200px, 0);
+            }
+
+        .colorful-text {
+            color: white;
+            font-weight: bolder;
+        }
+
+            .colorful-text span:nth-child(2) {
+                color: yellow;
+            }
+
+        @@media(max-width:767px) {
+            #show-floating-div {
+                top: 100px;
+            }
+
+            #floating-div {
+                top: 140px;
+            }
+        }
+    </style>
+    <div id="floating-div" class="wow fadeInDown" data-wow-duration="0.75s" data-wow-delay="0s">
+        <ul>
+            <li>
+                <div data-href="@Url.Action("ThongTinHocSinh","Home")">
+                    <span>Thông tin học sinh</span>
+                </div>
+            </li>
+            <li>
+                <div onclick="changePassword()">
+                    <span>Đổi mật khẩu</span>
+                </div>
+            </li>
+            <li>
+                <div data-href="@Url.Action("DangXuat","TaiKhoan")">
+                    <span>Đăng xuất</span>
+                </div>
+            </li>
+        </ul>
+    </div>
+
+    @*<i id="show-floating-div" class="color-change fa fa-tasks">Tài khoản</i>*@
+    <button id="show-floating-div" class="colorful-text" @(AuthHelper.GetLoggedInUserInfo() == null ? "hidden" : "")></button>
+    <script>
+        // Get all div elements with data-href attribute
+        var divs = document.querySelectorAll('div[data-href]');
+
+        // Loop through each div element and add onclick event
+        divs.forEach(function (div) {
+            div.addEventListener('click', function () {
+                var href = this.getAttribute('data-href');
+                if (href) {
+                    window.location.href = href;
+                }
+            });
+        });
+
+        var button = document.getElementById("show-floating-div");
+        var floatingDiv = document.getElementById("floating-div");
+
+        button.onclick = function () {
+            if (floatingDiv.style.display === "none" || floatingDiv.style.display === "") {
+                floatingDiv.classList.replace("fadeOutUp", "fadeInDown");
+                floatingDiv.style.display = "block";
+                //button.classList.add("move");
+            } else {
+                floatingDiv.classList.replace("fadeInDown", "fadeOutUp");
+                setTimeout(function () {
+                    floatingDiv.style.display = "none";
+                }, 1000);
+                //button.classList.remove("move");
+            }
+        }
+        var tenHocSinh = "@(AuthHelper.GetLoggedInUserInfo()==null?"": AuthHelper.GetLoggedInUserInfo().HoTen)";
+        var nameArray = tenHocSinh.split(' ');
+        var initials = nameArray.map(function (word, index) {
+            if (index === nameArray.length - 1 || index === nameArray.length - 2) {
+                return '<span>' + word.charAt(0) + '</span>';
+            }
+        }).join('');
+        document.getElementById("show-floating-div").innerHTML = initials;
+    </script>
+    <!-- ***** Setting end ***** -->
+    <!-- ***** Preloader Start ***** -->
+    <!--<div id="js-preloader" class="js-preloader">
+        <div class="preloader-inner">
+            <span class="dot"></span>
+            <div class="dots">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </div>-->
+    <!-- ***** Preloader End ***** -->
+    <!-- ***** Header Area Start *****wow slideInDown" data-wow-duration="0.75s" data-wow-delay="0s"> -->
+    <header class="header-area header-sticky">
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <nav class="main-nav">
+                        <!-- ***** Logo Start ***** -->
+                        <a href="~/" class="logo">
+                            <h4>IT<span>EXAM</span></h4>
+                            <h4 style="display:none">I<span>E</span>0</h4>
+                        </a>
+                        <!-- ***** Logo End ***** -->
+                        <!-- ***** Menu Start ***** -->
+                        <ul class="nav">
+                            <li class="scroll-to-section"><a href="~/#top" class="active d-none">Trang chủ</a></li>
+                            <li class="scroll-to-section"><a href="~/baihoc">Bài học</a></li>
+                            <li class="scroll-to-section"><a href="~/#services">Hiệu quả</a></li>
+                            <li class="scroll-to-section"><a href="~/#portfolio">Quiz Type</a></li>
+                            <li class="scroll-to-section"><a href="~/#blog">Blog</a></li>
+                            <li class="scroll-to-section"><a href="~/#contact">Liên hệ</a></li>
+                            <li class="scroll-to-section"><a href="~/quantri">Quản trị</a></li>
+                            <li class="scroll-to-section vaothi">
+                                <div class="main-blue-button">
+                                    <a onclick="onClick_DangNhap()">
+                                        <span class="loading-spinnder spinner-border spinner-border-sm text-light d-none" role="status">
+                                            <span class="sr-only">
+                                            </span>
+                                        </span>
+                                        @(AuthHelper.GetLoggedInUserInfo()!=null?"Vào thi":"Đăng nhập")
+                                    </a>
+                                </div>
+                            </li>
+                        </ul>
+                        <a class='menu-trigger'>
+                            <span>Menu</span>
+                        </a>
+                        <!-- ***** Menu End ***** -->
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </header>
+    <!--Jquery và bootstrap đặt trước để không bị lỗi không có JQuery-->
+    @*<script src="~/Content/vendor/jquery/jquery.min.js"></script>
+        <script src="~/Content/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>*@
+    @Scripts.Render(new NameOfBundles().jsCore)
+    @RenderSection("body", false)
+    <!-- ***** Header Area End ***** -->
+    <!--Khu vực hiển thị chính từ View khác=====================================================Thuận-->
+    @RenderBody()
+    <!--Kết thúc khu vực hiển thị chính từ View khác============================================Thuận-->
+    <!--js Srcipt cho main Layout-->
+    @Scripts.Render(new NameOfBundles().jsForMainLayout)
+    <!-- Additional CSS Files cho main Layout -->
+    @Styles.Render(new NameOfBundles().cssForMainLayout)
+
+    @*<link href="~/Content/assets/css/templatemo-space-dynamic.css" rel="stylesheet" />//file này bị đưa lên trên đầu trang để không xảy ra tình trạng mất layout
+        <link href="~/Content/assets/css/animated.css" rel="stylesheet" />
+        <link href="~/Content/assets/css/fontawesome.css" rel="stylesheet" />
+        <link href="~/Content/assets/css/owl.css" rel="stylesheet" />*@
+    <!--Popup đổi mật khẩu-->
+    <div class="modal fade" id="doiMatKhau" data-backdrop="static" data-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="false">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title align-items-center text-gardient" id="staticBackdropLabel">ĐỔI MẬT KHẨU</h5>
+                </div>
+                <div class="modal-body">
+                    <div class="modal-body1">
+                        <input class="form-control form-text" id="oldPass" type="password" placeholder="Nhập mật khẩu cũ" />
+                        <small hidden id="tbPassword" class="form-text text-danger">Nhập sai mật khẩu cũ</small>
+
+                        <input onkeyup="ktDoDaiMK()" class="form-control form-text" id="newPass" type="password" placeholder="Nhập mật khẩu mới (ít nhất 8 ký tự)" />
+                        <small hidden id="tbNewPass" class="form-text text-danger">Không đủ 8 ký tự</small>
+                        <input class="form-control form-text" id="confirm" type="password" placeholder="Nhập lại mật khẩu mới" />
+                        <small hidden id="confirmPass" class="form-text text-danger">Không khớp với mật khẩu mới</small>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-danger" data-dismiss="modal">Đóng</button>
+                    <button id="btnDoiPass" type="button" disabled class="btn btn-primary" onclick="capNhatMatKhau()">Đổi mật khẩu</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        var modalContent;
+        function changePassword() {
+            modalContent = $(".modal-body1").html();
+            $(".modal-body1").html(modalContent);
+            $("#doiMatKhau").modal("show");
+            floatingDiv.style.display = "none";//Làm cho div biến mất
+        }
+        function capNhatMatKhau() {
+            $.ajax({
+                url: "Home/ChangePass",
+                data: { oldPass: $("#oldPass").val(), newPass: $("#newPass").val(), confirm: $("#confirm").val() },
+                method: "POST",
+                beforeSend: function (xhr, opts) {
+                    if ($("#oldPass").val() == $("#newPass").val()) //just an example
+                    {
+                        xhr.abort();
+                        DevExpress.ui.notify("Mật khẩu mới trùng mật khẩu cũ!", "error", 2000);
+                    }
+                }
+            })
+                .done(function (s) {
+                    $("#tbPassword").attr("hidden", true);
+                    $("#confirmPass").attr("hidden", true);
+                    if (s == 0) {
+                        $("#tbPassword").removeAttr("hidden");
+                    } else if (s == -1) {
+                        $("#confirmPass").removeAttr("hidden");
+                    } else if (s == 1) {
+                        $("#doiMatKhau").modal("hide");
+                        DevExpress.ui.notify("Đổi mật khẩu thành công", "success", 2000);
+                    }
+                });
+        }
+        function ktDoDaiMK() {
+            $("#tbNewPass").attr("hidden", $(newPass).val().length >= 8);
+            $(btnDoiPass).attr("disabled", $(newPass).val().length < 8)
+        }
+        $(document).on('click', function (event) {
+            // Check if the clicked element is inside the div you want to keep visible
+            if ($(event.target).closest('#show-floating-div').length) {
+                return;
+            }
+            // If the clicked element is outside the div, fade it out
+            $('#floating-div').fadeOut();
+        });
+    </script>
+    <!--Kết thúc popup đổi mật khẩu-->
+
+</body>
+</html>

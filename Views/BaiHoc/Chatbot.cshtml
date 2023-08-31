@@ -1,0 +1,51 @@
+﻿<link href="~/Scripts/chatbot/style.css" rel="stylesheet" />
+
+<button class="chatbot-toggler">
+    <span class="fa-solid fa-comment"></span>
+    <span class="fa-solid fa-xmark"></span>
+</button>
+<div class="chatbot">
+
+</div>
+
+<!-- The Modal -->
+<div class="modal" id="myModal">
+    <div class="modal-dialog">
+        <div class="modal-content">
+
+            <!-- Modal Header -->
+            <div class="modal-header">
+                <h4 class="modal-title">Thông báo</h4>
+            </div>
+
+            <!-- Modal Body -->
+            <div class="modal-body">
+                Bạn buộc phải đăng nhập trước khi sử dụng tính năng ChatGPT
+            </div>
+
+            <!-- Modal Footer -->
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script>
+    const chatbotToggler = document.querySelector(".chatbot-toggler");
+    let chatbotLoaded = false;
+    chatbotToggler.addEventListener("click", () => {
+        if (!chatbotLoaded) {
+            chatbotLoaded = true;
+            $.ajax({
+                url: "/baihoc/chatbot_init",
+                method: "GET",
+                success: function (html) {
+                    $(".chatbot").html(html);
+                }
+            });
+        }
+        document.body.classList.toggle("show-chatbot")
+    });
+</script>

@@ -1,0 +1,57 @@
+﻿@model List<TracNghiemHocSinh.Controllers.BaiHoc>
+<!-- Main content -->
+<div id="top">
+    <section class="">
+        <!-- Default box -->
+        <div class="card card-solid">
+            <!-- Search box -->
+            <div class="container-fluid">
+                <h2 class="text-center display-4">Bài học</h2>
+                <div class="row">
+                    <div class="col-md-8 offset-md-2">
+                        <!-- form search -->
+                        @*<form action="~/BaiHoc/Index">*@
+                            <div class="input-group">
+                                <input type="search" name="searchString" class="form-control form-control-lg" placeholder="Nhập nội dung tìm kiếm ở đây">
+                                <div class="input-group-append">
+                                    <button onclick='searchContent(1)' class="btn btn-lg btn-default">
+                                        <i class="fa fa-search"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        @*</form>*@
+                        <!-- ./ form search -->
+                    </div>
+                </div>
+            </div>
+            <!-- /.Search box -->
+            <div class="card-body pb-0">
+                <div class="row content">
+                    @Html.Action("Content")
+                </div>
+            </div>
+            <!-- /.card-body -->
+            <div class="card-footer">
+                <nav aria-label="Contacts Page Navigation">
+                    <ul class="pagination justify-content-center m-0">
+                        @Html.Action("Paging")
+                    </ul>
+                </nav>
+            </div>
+            <!-- /.card-footer -->
+        </div>
+        <!-- /.card -->
+
+    </section>
+    <!-- /.content -->
+</div>
+<div id="Chatbot">
+    @Html.Action("Chatbot")
+</div>
+<div id="NoiDungBaiHocContainer"></div>
+<!-- /.content-wrapper -->
+<!--Css/Script this page-->
+<link href="~/Content/baihoc.css" rel="stylesheet" async defer />
+<link href="~/Content/assets/css/templatemo-space-dynamic.css" rel="stylesheet" />
+<script src="~/Scripts/baihoc.js" async></script>
+<!--/. Css/Script this page-->

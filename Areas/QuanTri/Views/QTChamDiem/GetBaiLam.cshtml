@@ -1,0 +1,88 @@
+﻿@model List<TracNghiemHocSinh.Areas.QuanTri.Controllers.BaiLamTuLuanModel>
+@(Html.DevExtreme().DataGrid<TracNghiemHocSinh.Areas.QuanTri.Controllers.BaiLamTuLuanModel>()
+    .ID("gridBangDiem")
+    .DataSource(Model)
+    .Columns(columns => {
+
+    columns.AddFor(m => m.Id).Caption("Mã học sinh").Width("5%").Visible(false);
+    columns.AddFor(m => m.MaBangDiem).CustomizeText("customText").Width("5%");
+        columns.AddFor(m => m.Lop).Width("5%");
+        columns.AddFor(m => m.STTTrongLop).Width("5%");
+        columns.AddFor(m => m.HoTen).Width("15%");
+        columns.AddFor(m => m.NoiDung).Width("40%").EncodeHtml(false);
+        columns.AddFor(m => m.DapAnHocSinhChon).EncodeHtml(false).Width("10%")
+                .CellTemplate(@<text>
+                            @*<a href="#"> <%- data.DapAnHocSinhChon %></a>*@
+                            <% if (data.DapAnHocSinhChon !="@@@@Chưa trả lời") { %>
+                                <a style="color:blue;text-decoration:underline;cursor:pointer"><%- data.DapAnHocSinhChon %></a>
+                            <% } else { %>
+
+                            <% } %>
+                    </text>);
+        columns.AddFor(m => m.DiemChiTiet).Width("7.5%").CustomizeText("customText");
+        columns.AddFor(m => m.Diem).Caption("Điểm tổng").Width("7.5%").CellTemplate(@<text>
+                    <% if (data.Diem == -1){ %>
+                            Chưa nộp bài
+                    <% } else { %>
+                            <%- data.Diem %>
+                    <% } %>
+                    </text>);
+    })
+    .Scrolling(s => s.RowRenderingMode(GridRowRenderingMode.Virtual).Mode(GridScrollingMode.Virtual))
+    .Paging(p => p.Enabled(false))
+    .HeaderFilter(h => h.Visible(true))
+    .ColumnResizingMode(ColumnResizingMode.Widget)
+    .ColumnAutoWidth(true)
+    .RowAlternationEnabled(true)
+    .Selection(s => s.Mode(SelectionMode.Single))
+    .Height("100%")
+    .Width("100%")
+    .OnCellClick("onCellClick")
+    )
+<div id="poupContainer">
+
+</div>
+
+<script>
+    var rowData, rowIndex;
+    function cellTemplateMaBangDiem(container, options) {
+        var cellData = options.data.MaBangDiem;
+        var prevRowData = options.rowIndex > 0 ? options.component.getRowData(options.rowIndex - 1) : null;
+        if (prevRowData && prevRowData.column1 === cellData) {
+            options.rowSpan = 2;
+        }
+        else {
+            options.rowSpan = 1;
+            $("<div>")
+                .text(cellData)
+                .appendTo(container);
+        }
+    }
+    function customText(e) {
+        return (e.valueText || "Chưa có");
+    }
+    function gridInstance() {
+        return $("#gridBangDiem").dxDataGrid("instance");
+    }
+    function onCellClick(e) {
+        if (e.column.dataField === "DapAnHocSinhChon" && e.value != "@@@@Chưa trả lời") {
+            // Do something when a cell in the "Name" column is double-clicked
+            console.log("Cell double-clicked: " + e.data.ChiTietId);
+            rowData = e.data;
+            rowIndex = e.rowIndex;
+            $.ajax({
+                url: "@Url.Action("GetChiTietBaiLam")",
+                method: "POST",
+                data: { chiTietId: e.data.ChiTietId },
+                success: function (data) {
+                    $("#poupContainer").html(data);
+                    $("#popup_ChiTietBaiLam").modal("show");
+                }
+            })
+        }
+        else {
+            console.log("Chưa trả lời");
+        }
+    }
+
+</script>

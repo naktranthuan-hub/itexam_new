@@ -1,0 +1,22 @@
+﻿<header>
+    <h2>Chatbot</h2>
+    <span class="close-btn fa-solid fa-xmark"></span>
+</header>
+<ul class="chatbox">
+    <li class="chat incoming">
+        <span class="fa-solid fa-robot"></span>
+        <p>Hi there !<br>How can I help you today?</p>
+    </li>
+</ul>
+<div class="chat-input">
+    <textarea placeholder="Enter a message..." spellcheck="false" required></textarea>
+    <span id="send-btn" class="fa-solid fa-paper-plane-top"></span>
+</div>
+<script src="~/Scripts/chatbot/script.js"></script>
+<script defer>
+    if ('@Model'== 'True') {
+        $('#myModal').modal('show');
+        chatbotLoaded = '@Model'!='True';
+        document.body.classList.toggle("show-chatbot");
+    }
+</script>

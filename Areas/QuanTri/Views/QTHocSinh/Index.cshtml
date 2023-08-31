@@ -1,0 +1,99 @@
+﻿@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Areas/QuanTri/Views/Shared/_LayoutForIFrame.cshtml";
+}
+@section head_scripts{
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.1.5/jszip.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-polyfill/7.4.0/polyfill.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.1.1/exceljs.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.2/FileSaver.min.js"></script>
+}
+
+@(Html.DevExtreme().DataGrid<TracNghiemHocSinh.Controllers.QTHocSinhViewModel>()
+            .DataSource(ds => ds.WebApi()
+                .Area("QuanTri")
+                .RouteName("QTHocSinhApi")
+                .LoadAction("Get")
+                .InsertAction("Post")
+                .UpdateAction("Put")
+                .DeleteAction("Delete")
+                .LoadParams(new { tentaikhoan = AuthHelper.GetLoggedInUserInfo().TenTaiKhoan, matruong = AuthHelper.GetLoggedInUserInfo().MaTruong })
+                .Key("Id"))
+            .Scrolling(s => s.Mode(GridScrollingMode.Virtual).ShowScrollbar(ShowScrollbarMode.OnScroll))
+            //.Paging(x=>x.PageSize(20))
+            .FilterRow(f => f.Visible(true))
+            .HeaderFilter(h => h.Visible(false))
+            .RemoteOperations(true)
+            .RowAlternationEnabled(true)
+            .GroupPanel(groupPanel => groupPanel.Visible(true))
+            .Grouping(g => g.AutoExpandAll(false).ExpandMode(GridGroupingExpandMode.RowClick))
+            .ID("dxGridHocSinh")
+            .OnExporting("exporting")
+            .Export(exp => exp.Enabled(true)
+                            .Texts(t => t.ExportAll("Lưu ra Excel"))
+
+        )
+
+    .ShowRowLines(true)
+    .Selection(s=>s.ShowCheckBoxesMode(GridSelectionShowCheckBoxesMode.OnClick).Mode(SelectionMode.Single))
+    .Columns(columns => {
+
+        //columns.AddFor(m => m.Id);
+        columns.AddFor(m => m.Lop).Width("10%").Caption("Lớp");
+        columns.AddFor(m => m.STTTrongLop).Width("10%").Caption("Số thứ tự");
+
+        columns.AddFor(m => m.HoTen).Width("30%").Caption("Họ và tên");
+
+        columns.AddFor(m => m.Lop).Width("10%").Name("groupLop").Caption("Lớp").GroupIndex(1)
+            .Lookup(l=>l
+                .DataSource(d=>d.WebApi()
+                                .Area("QuanTri")
+                                .RouteName("QTHocSinhApi")
+                                .LoadAction("dsLop")
+                                .Key("Value")
+                                .LoadParams(new { matruong = AuthHelper.GetLoggedInUserInfo().MaTruong.ToLower() })
+                                )
+                .DisplayExpr("Text")
+                .ValueExpr("Value")
+            );
+
+        columns.AddFor(m => m.MatKhau).Width("15%").Caption("Mật khẩu");
+
+        //columns.AddFor(m => m.RoleType);
+
+        columns.AddFor(m => m.Email).Width("10%");
+    })
+    .Editing(e => e
+        .AllowUpdating(true)
+        .AllowAdding(true)
+        .Texts(t=>t.EditRow("Chỉnh sửa").SaveAllChanges("Lưu").CancelAllChanges("Hủy").AddRow("Thêm mới"))
+    .StartEditAction(GridStartEditAction.DblClick)
+    .Mode(GridEditMode.Batch)
+    )
+    .OnInitNewRow(@<text>
+        function(e){
+            console.log(e);
+            e.data = {
+                MatKhau:'1',
+                Email:'hs@gmail.com',
+                }
+        }
+    </text>)
+)
+<script>
+    function exporting(e) {
+        var workbook = new ExcelJS.Workbook();
+        var worksheet = workbook.addWorksheet('TaiKhoan');
+
+        DevExpress.excelExporter.exportDataGrid({
+            component: e.component,
+            worksheet: worksheet,
+            autoFilterEnabled: true
+        }).then(function () {
+            workbook.xlsx.writeBuffer().then(function (buffer) {
+                saveAs(new Blob([buffer], { type: 'application/octet-stream' }), 'Ds_TaiKhoan_HocSinh.xlsx');
+            });
+        });
+        e.cancel = true;
+    }
+</script>

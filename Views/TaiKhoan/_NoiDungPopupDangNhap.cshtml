@@ -1,0 +1,88 @@
+﻿@using (Html.BeginForm("DangNhap", "TaiKhoan", FormMethod.Get, new { id = "frmDangNhap" }))
+{
+    Html.AntiForgeryToken();
+
+    @(Html.DevExtreme().Form<TracNghiemHocSinh.Controllers.HocSinhViewModel>()
+                                        .ShowValidationSummary(true)
+                                        .ID("dxfrmDangNhap")
+                                        .LabelLocation(FormLabelLocation.Top)
+                                        .Items(items =>
+                                        {
+                                            items.AddGroup().Items(groupItems =>
+                                            {
+                                                groupItems.AddSimpleFor(m => m.MaTruong)
+                                            .Label(l => l.Text("Mã trường"))
+                                            .Editor(e => e
+                                                .Lookup()
+                                                .ID("cboTruong")
+                                                //.OnValueChanged("setMaTruongValue")
+                                                .ShowCancelButton(false)
+                                                .Placeholder("Chọn trường...")
+                                                .DropDownOptions(op => op.ShowTitle(false).CloseOnOutsideClick(true))
+                                                .DataSource(ds => ds.WebApi().RouteName("HocSinhApi").LoadAction("tblDSTruongTHCSLookup").Key("Value"))
+                                                .ValueExpr("Value")
+                                                .DisplayExpr("Text")
+                                            //.Value("nak")
+                                            );
+
+                                                groupItems.AddSimpleFor(m => m.Khoi).Label(l => l.Text("Khối"))
+                                            .Editor(e => e
+                                                .Lookup()
+                                                .ID("cboKhoi")
+                                                .Placeholder("Chọn khối...")
+                                                .NoDataText("Không có dữ liệu khối")
+                                                .OnOpened("reloadKhoi")
+                                                //.OnValueChanged("setLopValue")
+                                                .ShowCancelButton(false)
+                                                .DropDownOptions(op => op.ShowTitle(false).CloseOnOutsideClick(true))
+                                                .DataSource(ds => ds.WebApi().RouteName("HocSinhApi").LoadParams(new { MaTruong = new JS("function(){return getMaTruong();}") })
+                                                            .LoadAction("GetKhoiByTruong").Key("Value"))
+                                                .DataSourceOptions(op => op.PostProcess("setItem").Group("Value"))
+                                                .ValueExpr("Value")
+                                                .DisplayExpr("Text")
+                                            );
+
+                                                groupItems.AddSimpleFor(m => m.Lop).Label(l => l.Text("Lớp"))
+                                            .Editor(e => e
+                                                .Lookup()
+                                                .ID("cboLop")
+                                                .Placeholder("Chọn lớp...")
+                                                .NoDataText("Không có dữ liệu lớp")
+                                                .OnOpened("reloadLop")
+                                                //.OnValueChanged("setLopValue")
+                                                .ShowCancelButton(false)
+                                                .DropDownOptions(op => op.ShowTitle(false).CloseOnOutsideClick(true))
+                                                .DataSource(ds => ds.WebApi().RouteName("HocSinhApi").LoadParams(new { Khoi = new JS("function(){return getKhoi();}"), MaTruong = new JS("function(){return getMaTruong();}") })
+                                                            .LoadAction("GetLopByTruongKhoiv2").Key("Value"))
+                                                .DataSourceOptions(op => op.PostProcess("setItem").Group("Value"))
+                                                .ValueExpr("Value")
+                                                .DisplayExpr("Text")
+                                            );
+
+                                                groupItems.AddSimpleFor(m => m.HoTen).Label(l => l.Text("Họ và tên"))
+                                                .Editor(e => e
+                                                    .Lookup()
+                                                    .ID("cboHocSinh")
+                                                    .Placeholder("Chọn họ tên học sinh")
+                                                    .NoDataText("Không có dữ liệu học sinh")
+                                                    .OnOpened("reloadHocSinh")
+                                                    .ShowCancelButton(false)
+                                                    .SearchExpr("Value")
+                                                    .DropDownOptions(op => op.ShowTitle(false).CloseOnOutsideClick(true))
+                                                    .DataSource(ds => ds.WebApi().RouteName("HocSinhApi")
+                                                                .LoadParams(new { MaTruong = new JS("function(){return getMaTruong();}"), Lop = new JS("function(){return getLop();}") })
+                                                                .LoadAction("GetHocSinhByTruongLop").Key("Value"))
+                                                    .ValueExpr("Value")
+                                                    .DisplayExpr("Text")
+                                                );
+
+                                                groupItems.AddSimpleFor(m => m.MatKhau).Label(l => l.Text("Mật khẩu"))
+                                                .Editor(e => e.TextBox().Mode(TextBoxMode.Password));
+                                                groupItems.AddSimple().Template(@<text>
+                                                         <p class="text-danger fs-6 d-none" id="saimatkhau">Sai mật khẩu</p>
+                                                </text>);
+                                            });
+                                        })
+    .FormData(Model)
+    )
+}

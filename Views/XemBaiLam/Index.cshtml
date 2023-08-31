@@ -1,0 +1,109 @@
+﻿@using DevExpress.Data.Filtering;
+@{
+
+    ViewData["Title"] = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    int makkt = int.Parse(HttpContext.Current.Request.Params.GetValues("makykt").First().Decrypt());
+    int mabd = new DevExpress.Xpo.UnitOfWork().FindObject<TracNghiemHocSinh.dbTracNghiem.tblBangDiem>(CriteriaOperator.Parse(String.Format("MaKyKT={0} and HocSinh={1}", makkt, AuthHelper.GetLoggedInUserInfo().Id)), true).MaBangDiem;
+}
+@section body{
+    <script src="~/Scripts/dx.custom_all.js"></script>
+    <script src="~/Scripts/aspnet/dx.aspnet.data.js"></script>
+    <script src="~/Scripts/aspnet/dx.aspnet.mvc.js"></script>
+    <link href="~/Content/dx.light.css" rel="stylesheet" />
+    <script src="~/Content/AdminLTE/plugins/codemirror/codemirror.js"></script>
+    <link href="~/Content/AdminLTE/plugins/codemirror/codemirror.css" rel="stylesheet" />
+    <script src="~/Content/AdminLTE/plugins/codemirror/mode/pascal/pascal.js"></script>
+
+}
+<div style="margin-top:120px;"></div>
+<div>
+    <a href="/dskythi" class="dx-icon-back text-decoration-none">Back</a>
+    <h2 class="text-center text-uppercase text-gardient">Chi tiết bài làm</h2>
+</div>
+
+@(Html.DevExtreme().DataGrid<TracNghiemHocSinh.Controllers.ChiTietBangDiemsViewModel>()
+            .ID("datagrid")
+            .OnContentReady("setSTT")
+            .RepaintChangesOnly(true)
+        .ColumnAutoWidth(true)
+        .DataSource(ds => ds.WebApi()
+                        .RouteName("ChiTietBangDiemsApi")
+                        .LoadAction("Get")
+                        .LoadParams(new
+                        {
+                            mabangdiem = mabd,
+                            makykt = makkt
+                        })
+                        .Key("Id")
+        )
+        .RemoteOperations(true)
+        .RowAlternationEnabled(true)
+        .ShowRowLines(true)
+        .ShowBorders(true)
+        .Sorting(s => s.Mode(GridSortingMode.None))
+        .AllowColumnResizing(true)
+        .Columns(columns =>
+        {
+            columns.AddFor(m => m.STT).Width("10%");
+            columns.AddFor(m => m.MaCauHoi).Width("60%").Caption("Nội dung câu hỏi").Lookup(lookup => lookup
+            .DataSource(ds => ds.WebApi().RouteName("ChiTietBangDiemsApi")
+                .LoadAction("tblCauHoisLookup")
+                .LoadParams(new { makykt = makkt })
+                .Key("Value"))
+            .ValueExpr("Value")
+            .DisplayExpr("Text")
+            ).EncodeHtml(false);
+
+            columns.AddFor(m => m.DapAnHocSinhChon).EncodeHtml(false).Width("30%").Caption("Đáp án học sinh chọn").CellTemplate(@<text>
+                            @*<a href="#"> <%- data.DapAnHocSinhChon %></a>*@
+                            <% if (data.DapAnHocSinhChon !="@@@@Chưa trả lời" && data.quizType == 5) { %>
+                                <a style="color:blue;text-decoration:underline;cursor:pointer"><%- data.DapAnHocSinhChon %></a>
+                            <% } else { %>
+                                <%- data.DapAnHocSinhChon %>
+                            <% } %>
+                    </text>);;
+
+        })
+        .LoadPanel(l => l.Text("Đang tải dữ liệu..."))
+        .Paging(p=>p.PageSize(10))
+        .Pager(p => p.Visible(true).ShowNavigationButtons(true).AllowedPageSizes(new int[] {10,20}).ShowPageSizeSelector(true))
+        .OnCellClick("onCellClick")
+)
+<div id="poupContainer">
+
+</div>
+<script>
+    function getGridInstance() {
+        return $("#datagrid").dxDataGrid("instance");
+    }
+    var i = 1;
+    function setSTT() {
+        var items = getGridInstance().getDataSource().items();
+        if (i <= items.length) {
+            items.forEach(function (r) {
+                r.STT = i;
+                i = i + 1;
+            });
+            getGridInstance().option("dataSource", items);
+        }
+        $('main').attr("class", "container-fuild");
+    }
+    function onCellClick(e) {
+        if (e.column.dataField === "DapAnHocSinhChon" && e.data.quizType== @((short)QuizType.TuLuan)) {
+            // Do something when a cell in the "Name" column is double-clicked
+            $.ajax({
+                url: "@Url.Action("GetChiTietBaiLam")",
+                method: "POST",
+                data: { chiTietId: e.data.Id },
+                success: function (data) {
+                    $("#poupContainer").html(data);
+                    $("#popup_ChiTietBaiLam").modal("show");
+                }
+            })
+        }
+        else {
+            console.log("Chưa trả lời");
+        }
+    }
+</script>

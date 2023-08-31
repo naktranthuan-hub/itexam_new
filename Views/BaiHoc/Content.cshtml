@@ -1,0 +1,32 @@
+﻿<!-- Cards -->
+@foreach (TracNghiemHocSinh.Controllers.BaiHoc baihoc in Model)
+{
+    <div class="col-12 col-sm-6 col-md-4 d-flex align-items-stretch flex-column">
+        <div class="card bg-light d-flex flex-fill">
+            <div class="card-header border-bottom-0">
+                <b>@baihoc.TieuDe</b>
+            </div>
+            <div class="card-body pt-0">
+                <div class="row">
+                    <div class="col-12">
+                        <h2 class="lead">
+                            @{ 
+                                string html = baihoc.NoiDung;
+                                html = html.Replace("<iframe", "<a").Replace("<a src", "<a target=\"_blank\" href").Replace("></iframe>", ">Link video</a>");
+                            }
+                            @Html.Raw(html)
+                        </h2>
+                    </div>
+                </div>
+            </div>
+            <div class="card-footer">
+                <div style="text-align:end;">
+                    <a class="btn-sm btn-light" style="cursor:pointer;" onclick="onClick_ReadMore(this,@baihoc.BaiHocId); return false;">
+                        <i class="fad fa-spinner-third fa-spin" style="display:none;"></i><i class="fad fa-book-open"></i> Read more
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+<!-- ./Cards -->

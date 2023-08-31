@@ -1,0 +1,109 @@
+﻿@functions {
+    object GetInputAttr(string key, string value)
+    {
+        return new { inputAttr = new Dictionary<string, string>() { { key, value } } };
+    }
+}
+@(Html.DevExtreme().HtmlEditor()
+                .ID("NoiDung")
+                .Height("75%")
+                .MediaResizing(m => m.Enabled(true))
+                .ImageUpload(imageUpload => imageUpload.Tabs(
+                    tabs =>
+                    {
+                        tabs.Add().Name(HtmlEditorImageUploadTab.File);
+                        tabs.Add().Name(HtmlEditorImageUploadTab.Url);
+                    })
+                )
+                .Toolbar(toolbar => toolbar.Items(
+                        items => {
+                            items.Add().Name(DevExtreme.AspNet.Mvc.HtmlEditorToolbarItem.Undo);
+
+                            items.Add().Name(DevExtreme.AspNet.Mvc.HtmlEditorToolbarItem.Redo);
+
+                            items.Add().Name(DevExtreme.AspNet.Mvc.HtmlEditorToolbarItem.Separator);
+
+                            items.Add()
+                                .Name("size")
+                                .AcceptedValues(new[] { "8pt", "10pt", "12pt", "14pt", "18pt", "24pt", "36pt" })
+                                .Option("options", GetInputAttr("aria-label", "Font size"));
+
+                            items.Add()
+                                .Name("font")
+                                .AcceptedValues(new[] { "Arial","Cambria", "Courier New", "Georgia", "Impact", "Lucida Console", "Tahoma", "Times New Roman", "Verdana" })
+                                .Option("options", GetInputAttr("aria-label", "Font family"));
+
+                            items.Add().Name(DevExtreme.AspNet.Mvc.HtmlEditorToolbarItem.Separator);
+
+                            items.Add().Name(DevExtreme.AspNet.Mvc.HtmlEditorToolbarItem.Bold);
+
+                            items.Add().Name(DevExtreme.AspNet.Mvc.HtmlEditorToolbarItem.Italic);
+
+                            items.Add().Name(DevExtreme.AspNet.Mvc.HtmlEditorToolbarItem.Strike);
+
+                            items.Add().Name(DevExtreme.AspNet.Mvc.HtmlEditorToolbarItem.Underline);
+
+                            items.Add().Name(DevExtreme.AspNet.Mvc.HtmlEditorToolbarItem.Separator);
+
+                            items.Add().Name(DevExtreme.AspNet.Mvc.HtmlEditorToolbarItem.AlignLeft);
+
+                            items.Add().Name(DevExtreme.AspNet.Mvc.HtmlEditorToolbarItem.AlignCenter);
+
+                            items.Add().Name(DevExtreme.AspNet.Mvc.HtmlEditorToolbarItem.AlignRight);
+
+                            items.Add().Name(DevExtreme.AspNet.Mvc.HtmlEditorToolbarItem.AlignJustify);
+
+                            items.Add().Name(DevExtreme.AspNet.Mvc.HtmlEditorToolbarItem.Separator);
+
+                            items.Add().Name(DevExtreme.AspNet.Mvc.HtmlEditorToolbarItem.OrderedList);
+
+                            items.Add().Name(DevExtreme.AspNet.Mvc.HtmlEditorToolbarItem.BulletList);
+
+                            items.Add().Name(DevExtreme.AspNet.Mvc.HtmlEditorToolbarItem.Separator);
+
+                            items.Add()
+                                .Name("header")
+                                .AcceptedValues(new JS("[false, 1, 2, 3, 4, 5]"))
+                                .Option("options", GetInputAttr("aria-label", "Header"));
+
+                            items.Add().Name(DevExtreme.AspNet.Mvc.HtmlEditorToolbarItem.Separator);
+
+                            items.Add().Name(DevExtreme.AspNet.Mvc.HtmlEditorToolbarItem.Color);
+
+                            items.Add().Name(DevExtreme.AspNet.Mvc.HtmlEditorToolbarItem.Background);
+
+                            items.Add().Name(DevExtreme.AspNet.Mvc.HtmlEditorToolbarItem.Separator);
+
+                            items.Add().Name(DevExtreme.AspNet.Mvc.HtmlEditorToolbarItem.Link);
+
+                            items.Add().Name(DevExtreme.AspNet.Mvc.HtmlEditorToolbarItem.Image);
+
+                            items.Add().Name(DevExtreme.AspNet.Mvc.HtmlEditorToolbarItem.Separator);
+
+                            items.Add().Name(DevExtreme.AspNet.Mvc.HtmlEditorToolbarItem.Clear);
+
+                            items.Add().Name(DevExtreme.AspNet.Mvc.HtmlEditorToolbarItem.CodeBlock);
+
+                            items.Add().Name(DevExtreme.AspNet.Mvc.HtmlEditorToolbarItem.Blockquote);
+
+                            items.Add().Name(DevExtreme.AspNet.Mvc.HtmlEditorToolbarItem.Separator);
+
+                            items.Add().Name(DevExtreme.AspNet.Mvc.HtmlEditorToolbarItem.InsertTable);
+
+                            items.Add().Name(DevExtreme.AspNet.Mvc.HtmlEditorToolbarItem.DeleteTable);
+
+                            items.Add().Name(DevExtreme.AspNet.Mvc.HtmlEditorToolbarItem.InsertRowAbove);
+
+                            items.Add().Name(DevExtreme.AspNet.Mvc.HtmlEditorToolbarItem.InsertRowBelow);
+
+                            items.Add().Name(DevExtreme.AspNet.Mvc.HtmlEditorToolbarItem.DeleteRow);
+
+                            items.Add().Name(DevExtreme.AspNet.Mvc.HtmlEditorToolbarItem.InsertColumnLeft);
+
+                            items.Add().Name(DevExtreme.AspNet.Mvc.HtmlEditorToolbarItem.InsertColumnRight);
+
+                            items.Add().Name(DevExtreme.AspNet.Mvc.HtmlEditorToolbarItem.DeleteColumn);
+                        })
+                    )
+
+)

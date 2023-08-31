@@ -1,0 +1,67 @@
+﻿<!--Popup đổi mật khẩu-->
+<div class="modal fade" id="pop_changePass" data-backdrop="static" data-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="false">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title align-items-center text-gardient" id="staticBackdropLabel">ĐỔI MẬT KHẨU</h5>
+            </div>
+            <div class="modal-body">
+                <div class="modal-body1">
+                    <input class="form-control form-text" id="oldPass" type="password" placeholder="Nhập mật khẩu cũ" />
+                    <small hidden id="tbPassword" class="form-text text-danger">Nhập sai mật khẩu cũ</small>
+                    <input onkeyup="ktDoDaiMK()" class="form-control form-text" id="newPass" type="password" placeholder="Nhập mật khẩu mới" />
+                    <small hidden id="tbNewPass" class="form-text text-danger">Không đủ 8 ký tự</small>
+                    <input class="form-control form-text" id="confirm" type="password" placeholder="Nhập lại mật khẩu mới" />
+                    <small hidden id="confirmPass" class="form-text text-danger">Không khớp với mật khẩu mới</small>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-danger" data-dismiss="modal">Đóng</button>
+                <button id="btnDoiPass" type="button" disabled class="btn btn-primary" onclick="capNhatMatKhau()">Đổi mật khẩu</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function ktDoDaiMK() {
+        //$("#tbNewPass").attr("hidden", $(newPass).val().length >= 8);
+        $(btnDoiPass).attr("disabled", $(newPass).val().length < 1)
+    }
+    function capNhatMatKhau() {
+        $.ajax({
+            url: "@Url.Action("exec_ChangePass")",
+            data: { oldPass: $("#oldPass").val(), newPass: $("#newPass").val(), confirm: $("#confirm").val(),tenTaiKhoan:"@AuthHelper.GetLoggedInUserInfo().TenTaiKhoan" },
+            method: "GET",
+            beforeSend: function (xhr, opts) {
+                if ($("#oldPass").val() == $("#newPass").val()) {
+                    xhr.abort();
+                    Swal.fire({
+                        icon: "error",
+                        html: "Mật khẩu mới trùng mật khẩu cũ!",
+                        timer: 2000,
+                    });
+                }
+            },
+            error: function (err) {
+                Swal.fire({
+                    icon: "error",
+                    html: err.responseJSON,
+                    timer: 2000,
+                });
+            },
+            success: (function (s) {
+                $("#tbPassword").attr("hidden", true);
+                $("#confirmPass").attr("hidden", true);
+                Swal.fire({
+                    icon: "success",
+                    html: s,
+                    timer: 2000,
+                    willClose: () => {
+                        $("#pop_changePass").modal("hide");
+                    }
+                });
+            }),
+        })
+    }
+</script>

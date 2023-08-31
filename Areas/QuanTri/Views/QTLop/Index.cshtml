@@ -1,0 +1,55 @@
+﻿@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Areas/QuanTri/Views/Shared/_LayoutForIFrame.cshtml";
+}
+@(Html.DevExtreme().DataGrid<TracNghiemHocSinh.Controllers.APIQTLopViewModel>()
+        .DataSource(ds => ds.WebApi()
+            .RouteName("APIQTLopApi")
+            .LoadAction("Get")
+            .InsertAction("Post")
+            .UpdateAction("Put")
+            .DeleteAction("Delete")
+            .LoadParams(new { matruong = AuthHelper.GetLoggedInUserInfo().MaTruong })
+            .Key("MaLop")
+        )
+        .ShowRowLines(true)
+        .RemoteOperations(true)
+        .RowAlternationEnabled(true)
+        .Columns(columns => {
+
+        columns.AddFor(m => m.MaLop).AllowEditing(false);
+
+        columns.AddFor(m => m.TenLop).SortOrder(SortOrder.Asc).SortIndex(2);
+
+        columns.AddFor(m => m.Khoi).SortOrder(SortOrder.Asc)
+                .Lookup(l=>l.DataSource(d=>d.WebApi()
+                    .RouteName("APIQTLopApi")
+                    .LoadAction("GetKhoiForAddLop")
+                    .LoadParams(new { matruong = AuthHelper.GetLoggedInUserInfo().MaTruong })
+                    .Key("Value"))
+                    .DisplayExpr("Text")
+                    .ValueExpr("Value")
+                );
+
+        columns.AddFor(m => m.TenTaiKhoan)
+                .Lookup(l => l.DataSource(d => d.WebApi()
+                    .RouteName("APIQTLopApi")   
+                    .LoadAction("GetGV")
+                    .LoadParams(new { matruong = AuthHelper.GetLoggedInUserInfo().MaTruong })
+                    .Key("TenTaiKhoan"))
+                .ValueExpr("TenTaiKhoan")
+                .DisplayExpr("TenHienThi")
+                );
+
+    })
+    .Editing(e => e
+        .AllowAdding(true)
+        .AllowUpdating(true)
+        .AllowDeleting(true)
+        .Texts(t=>t.EditRow("Chỉnh sửa").DeleteRow("Xóa").ConfirmDeleteTitle("Xác nhận xóa lớp!").ConfirmDeleteMessage("Bạn có chắc chắn không?"))
+        .UseIcons(true)
+    )
+    .Sorting(s=>s.Mode(GridSortingMode.None))
+    .FilterRow(f=>f.Visible(true))
+    .OnInitNewRow("function(e){e.data={MaLop:0};}")
+)

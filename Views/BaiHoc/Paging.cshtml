@@ -1,0 +1,5 @@
+﻿
+@for (int i = 1; i <= Model; i++)
+{
+    <li class="baihoc page-item page-@i @(i==1?" active":"") "><a class="page-link" onclick="loadContent(@i);">@i</a></li>
+}

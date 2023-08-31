@@ -1,0 +1,25 @@
+﻿
+@{
+    ViewBag.Title = "Xử lý lỗi bảng điểm";
+    Layout = "~/Areas/QuanTri/Views/Shared/_LayoutForIFrame.cshtml";
+}
+@(Html.DevExtreme().DataGrid<TracNghiemHocSinh.Controllers.APIQTBangDiemsViewModel>()
+                .DataSource(d => d.WebApi().Area("QuanTri").RouteName("APIQTBangDiemApi").LoadAction("GetHocSinhLoi").DeleteAction("Delete").Key("MaBangDiem"))
+                .Columns(c =>
+                {
+                    c.AddFor(m => m.MaBangDiem);
+                    c.AddFor(m => m.HocSinh);
+                    c.AddFor(m => m.HoTenHS);
+                    c.AddFor(m => m.Diem);
+                    c.AddFor(m => m.SoLanLamBai);
+                    c.AddFor(m => m.MaKyKT).Lookup(l => l
+                                    .DataSource(d => d.WebApi().RouteName("APIQTKyKTApi")
+                                            .LoadAction("Get")
+                                            .LoadParams(new {matruong=AuthHelper.GetLoggedInUserInfo().MaTruong}))
+                                    .ValueExpr("MaKyKT")
+                                    .DisplayExpr("TenKyKT")
+                                    );
+                })
+                .Editing(e=>e.AllowDeleting(true).UseIcons(true))
+                .FilterRow(f=>f.Visible(true))
+)

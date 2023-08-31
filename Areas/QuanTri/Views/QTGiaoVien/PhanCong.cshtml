@@ -1,0 +1,47 @@
+﻿
+@{
+    ViewBag.Title = "PhanCong";
+    Layout = "~/Areas/QuanTri/Views/Shared/_LayoutForIFrame.cshtml";
+}
+
+@(Html.DevExtreme().DataGrid<TracNghiemHocSinh.Controllers.APIQTPhanCong>()
+            .DataSource(ds => ds.WebApi()
+                .Area("QuanTri")
+                .RouteName("APIQTGiaoVienApi")
+                .LoadAction("GetPhanCong")
+                .UpdateAction("UpdatePhanCong")
+                .LoadParams(new {matruong = AuthHelper.GetLoggedInUserInfo().MaTruong })
+                .Key("TenTaiKhoan"))
+            .Scrolling(s => s.Mode(GridScrollingMode.Virtual).ShowScrollbar(ShowScrollbarMode.OnScroll))
+            .FilterRow(f => f.Visible(true))
+            .HeaderFilter(h => h.Visible(false))
+            .RemoteOperations(true)
+            .ShowRowLines(true)
+            .Selection(s=>s.ShowCheckBoxesMode(GridSelectionShowCheckBoxesMode.OnClick).Mode(SelectionMode.Single))
+            .Columns(columns => {
+                columns.AddFor(m => m.TenTaiKhoan).AllowEditing(false).Width("15%").Caption("Tên tài khoản");
+                columns.AddFor(m => m.TenHienThi).AllowEditing(false).Width("25%").Caption("Họ tên giáo viên");
+                columns.AddFor(m => m.LopDay).CssClass("notify").Caption("Lớp dạy").EditCellTemplate(@<text>
+                                                    @(Html.DevExtreme().TagBox().DataSource(ds => ds.WebApi()
+                                                            .Area("QuanTri")
+                                                            .RouteName("APIQTLopApi")
+                                                            .LoadAction("Get")
+                                                            .LoadParams(new { matruong = AuthHelper.GetLoggedInUserInfo().MaTruong })
+                                                            .Key("TenLop")
+                                                            ).ValueExpr("TenLop").DisplayExpr("TenLop").Value(new JS("value"))
+                                                            .ShowSelectionControls(true)
+                                                            .MaxDisplayedTags(8)
+                                                            .ShowMultiTagOnly(false)
+                                                            .ApplyValueMode(EditorApplyValueMode.UseButtons)
+                                                            .SearchEnabled(true)
+                                                            .OnValueChanged("function(e) { setValue(e.value); }")
+                                                            .OnSelectionChanged("function(e) { component.updateDimensions(); }"))
+                                                            </text>);
+            })
+            .Editing(e => e.AllowUpdating(true)
+                .Texts(t=>t.SaveAllChanges("Lưu dữ liệu")
+                            .CancelAllChanges("Hủy"))
+                .StartEditAction(GridStartEditAction.Click)
+                .Mode(GridEditMode.Batch))
+//.OnInitNewRow("function(e){e.data={MaKyKT:0};}")
+)

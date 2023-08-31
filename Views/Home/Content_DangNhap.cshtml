@@ -1,0 +1,173 @@
+﻿@Scripts.Render(new NameOfBundles().jsBundle)
+
+<!--Link tới file js của DevExtreme-->
+@Scripts.Render(new NameOfBundles().jsDevCustom)
+@*<script src="~/Scripts/dx.custom_index.js"></script>*@
+@Scripts.Render(new NameOfBundles().jsDev)
+@*<script src="~/Scripts/aspnet/dx.aspnet.data.js"></script>
+    <script src="~/Scripts/aspnet/dx.aspnet.mvc.js"></script>*@
+@Styles.Render(new NameOfBundles().cssDev)
+@*<link href="~/Content/dx.light.css" rel="stylesheet" />*@
+<style>
+    .dx-texteditor-container {
+        height: unset;
+    }
+</style>
+<div class="modal fade" id="container_DangNhap" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header" style="justify-content: center;">
+                <h5 class="modal-title" id="exampleModalLabel">Đăng nhập</h5>
+            </div>
+            <div class="modal-body" id="content_DangNhap">
+                <!--Nội dung của form đăng nhập được nạp vào đây bằng Ajax-->
+            </div>
+            <div class="modal-footer">
+                <div class="grpButton_DangNhap">
+                    <button id="btnQuenMatKhau" type="button" onclick="" class="btn btn-outline-primary">Quên mật khẩu</button>
+                    <button id="btnDangNhap" onclick="onClick_DoSignIn()" class="btn btn-outline-success">
+                        <span class="loading-spinnder spinner-border spinner-border-sm text-light d-none" role="status">
+                            <span class="sr-only">
+                            </span>
+                        </span>
+                        Đăng nhập
+                    </button>
+                    <button type="button" onclick='$("#container_DangNhap").modal("hide")' class="btn btn-outline-danger" data-dismiss="modal">Đóng</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!--Script xử lý cho homepage-->
+<script>
+    var daDangNhap = JSON.parse('@(AuthHelper.GetLoggedInUserInfo()!=null)'.toLowerCase());
+    var autoPopupLogin = JSON.parse('@(TempData["AutoPopupLogin"]==null?false: TempData["AutoPopupLogin"])'.toLowerCase());
+    var autoLogin = JSON.parse('@(Model == null?false: Model)'.toLowerCase());;
+    $(document).ready(function () {
+        if (autoPopupLogin == true || autoLogin==true) {
+            onClick_DangNhap();
+        }
+        $('#vaothi a').contents().filter(function () {
+            return this.nodeType === 3;
+        }).first().replaceWith('Đăng nhập');
+    })
+    function onClick_DoSignIn() {
+        var frmData =$("#frmDangNhap").serialize();
+            $.ajax({
+            url: "@Url.Action("DangNhap","TaiKhoan")",
+            type: 'POST',
+            data: frmData,
+            beforeSend: function() {
+                $(document).find("#btnDangNhap .loading-spinnder").removeClass("d-none");
+            },
+            success: function(data) {
+                $(document).find(".loading-spinnder").addClass("d-none");
+                if (data.SaiMatKhau == true) {
+                    $("#saimatkhau").removeClass("d-none");
+                } else {
+                    //Học sinh đã đăng nhập thành công
+                    $("#container_DangNhap").modal('hide');
+                    daDangNhap = true;
+                    window.location.href = "/dskythi";
+                }
+            }
+        });
+    }
+    //Click nút vào thi Đăng nhập để hiển thị popup Đăng nhập
+    function onClick_DangNhap() {
+        if (daDangNhap != true || autoPopupLogin == true || autoLogin==true) {
+            $.ajax({
+                url: "@Url.Action("getNoiDungPopupDangNhap", "TaiKhoan")",
+                data: { model: null },
+                beforeSend: function () {
+                    $(document).find(".loading-spinnder").removeClass("d-none");
+                },
+                success: function (html) {
+                    $(document).find(".loading-spinnder").addClass("d-none");
+                    $("#content_DangNhap").html(html);
+                    $("#container_DangNhap").modal("show");//Gọi modal chưa frmDangNhap hiển thị
+                }
+            });
+        }
+        else {
+            window.location.href = "/dskythi";
+        }
+    }
+    function onClick_QuenMatKhau() {
+        $(".dx-overlay-wrapper.dx-popup-wrapper.dx-overlay-modal").css('z-index', 101);
+        Swal.fire({
+            icon: "question",
+            title: "Bạn đã chọn đầy đủ thông tin?",
+            showDenyButton: true,
+            confirmButtonText: 'Đầy đủ',
+            denyButtonText: 'Chưa!!!',
+        }).then((result)=>{
+            if (result.isConfirmed)
+                Swal.fire({
+                    title: 'Nhập địa chỉ email vào đây!!!',
+                    input: 'text',
+                    inputAttributes: {
+                        autocapitalize: 'off'
+                    },
+                    showCancelButton: true,
+                    confirmButtonText: 'Email reset Password',
+                    showLoaderOnConfirm: true,
+                    allowOutsideClick: false,
+                    preConfirm: (email) => {
+                        var url = "@Url.Action("ResetPassword")";@*//@Request.Url.Scheme://@Request.Url.Host*@
+                        var lop = getLop();
+                        var hoten = getHocSinh();
+                        url = url + `?email=${email}&lop=${lop}&hoten=${hoten}`;
+                        return fetch(url)
+                            .then(response => {
+                               return response.json()
+                                    .then((resp) => {
+                                        if (resp != "OK") {
+                                            throw new Error(resp);
+                                        }
+                                        else return resp;
+                                    })
+                                    .catch(error => {
+                                    Swal.showValidationMessage(
+                                        `${error}`
+                                    )
+                                    })
+                            })
+                    },
+
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        Swal.fire("","Hãy kiểm tra email để khởi tạo lại mật khẩu","success")
+                    }
+                })
+        })
+    }
+    function getFormInstance() {
+        return $("#dxfrmDangNhap").dxForm("instance");
+    }
+    function getMaTruong() {
+        return getFormInstance().option('formData').MaTruong;
+        //return "nak";
+    }
+    function getKhoi() {
+        return getFormInstance().option('formData').Khoi;
+    }
+    function getLop() {
+        return getFormInstance().option('formData').Lop;
+    }
+    function getHocSinh() {
+        return getFormInstance().option('formData').HoTen;
+    }
+    function setItem(items) {
+        return items.map(x => x.items[0]);
+    }
+    function reloadKhoi() {//load lại dữ liệu của CBO
+        $("#cboKhoi").dxLookup("getDataSource").reload();
+    }
+    function reloadLop() {
+        $("#cboLop").dxLookup("getDataSource").reload();
+    }
+    function reloadHocSinh() {
+        $("#cboHocSinh").dxLookup("getDataSource").reload();
+    }
+</script>

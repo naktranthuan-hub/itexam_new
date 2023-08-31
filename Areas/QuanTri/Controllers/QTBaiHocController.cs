@@ -1,0 +1,181 @@
+﻿using DevExpress.Web.ASPxHtmlEditor;
+using DevExpress.Web.Mvc;
+using DevExpress.Xpo;
+using System;
+using System.Drawing;
+using System.Net.Http;
+using System.Threading.Tasks;
+using System.Web;
+using System.Web.Mvc;
+using TracNghiemHocSinh.dbTracNghiem;
+
+namespace TracNghiemHocSinh.Areas.QuanTri.Controllers
+{
+    public class QTBaiHocController : Controller
+    {
+        // GET: QuanTri/QTBaiHoc
+        public ActionResult Index()
+        {
+            return View();
+        }
+        [HttpGet]
+        public ActionResult Create(bool show = false)
+        { //show dùng để hiển thị hoặc không thông báo đã tạo thành công bài học
+            return View(show);
+        }
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult Create(string TieuDe,string TieuDeImage)
+        {
+            ASPxHtmlEditorHtmlEditingSettings editingSettings = new ASPxHtmlEditorHtmlEditingSettings();
+            editingSettings.AllowYouTubeVideoIFrames = true;
+            editingSettings.AllowFormElements = true;
+            string html = HtmlEditorExtension.GetHtml(nameof(tblBaiHoc.NoiDung), editingSettings);
+            string tags = "";
+            //TieuDe = "";
+            if (TieuDe.Length <= 0)
+            {
+                ModelState.AddModelError("TieuDe", "Nhập tiêu đề");
+            }
+            if (html.Length <= 0)
+            {
+                ModelState.AddModelError("NoiDung", "Nhập nội dung");
+            }
+            if (!ModelState.IsValid) { return View(); }
+            using (UnitOfWork unit = new UnitOfWork())
+            {
+                tblBaiHoc baiHoc = new tblBaiHoc(unit);
+
+                baiHoc.TieuDe = TieuDe;
+                baiHoc.NoiDung = html;
+                baiHoc.Tags = tags;
+                baiHoc.Owner = "GV NAK";
+                baiHoc.Show = true;
+                baiHoc.CreateTime = DateTime.Now;
+                baiHoc.ModifyTime = baiHoc.CreateTime;
+                baiHoc.TieuDeImage = TieuDeImage;
+                
+                unit.Save(baiHoc);
+                unit.CommitChanges();
+
+                return RedirectToAction("Create", new { show = true });
+            }
+        }
+        [HttpGet]
+        public ActionResult Update(int BaiHocId)
+        {
+            return null;
+        }
+        [HttpPut]
+        public ActionResult Update(string TieuDe, string TieuDeImage)
+        {
+            string html = HtmlEditorExtension.GetHtml(nameof(tblBaiHoc.NoiDung));
+            return null;
+        }
+        public ActionResult HtmlEditorPartial()
+        {
+            return PartialView("HtmlEditorPartial");
+        }
+        public ActionResult HtmlEditorPartialImageSelectorUpload()
+        {
+            HtmlEditorExtension.SaveUploadedImage("NoiDung", BaiHocControllerHtmlEditorSettings.ImageSelectorSettings);
+            return null;
+        }
+        public ActionResult HtmlEditorPartialImageUpload()
+        {
+            HtmlEditorExtension.SaveUploadedFile("NoiDung", BaiHocControllerHtmlEditorSettings.ImageUploadValidationSettings, BaiHocControllerHtmlEditorSettings.ImageUploadDirectory);
+            return null;
+        }
+
+        [ValidateInput(false)]
+        public ActionResult FileManagerPartial()
+        {
+            return PartialView("~/Areas/QuanTri/Views/QTBaiHoc/_FileManagerPartial.cshtml", QTBaiHocControllerFileManagerSettings.Model);
+        }
+
+        public FileStreamResult FileManagerPartialDownload()
+        {
+            return FileManagerExtension.DownloadFiles(QTBaiHocControllerFileManagerSettings.DownloadSettings, QTBaiHocControllerFileManagerSettings.Model);
+        }
+        [HttpPost]
+        public Task<HttpResponseMessage> GeneralThumb(HttpPostedFileBase file)
+        {
+            string path = Server.MapPath(Setting.ImageBaiHoc + "Thumb/"+file.FileName);
+            System.Drawing.Image imgUpload = System.Drawing.Image.FromStream(file.InputStream);
+            System.Drawing.Image imgThumb = imgUpload.GetThumbnailImage(120, 120, null, IntPtr.Zero);
+            //System.Drawing.Bitmap bitmap = new System.Drawing.Bitmap(imgThumb);
+            imgThumb.Save(path);
+            imgUpload.Dispose();
+            imgThumb.Dispose();
+            //bitmap.Dispose();
+            GC.Collect();
+            return Task.FromResult(new HttpResponseMessage(System.Net.HttpStatusCode.OK));
+        }
+        private System.Drawing.ImageFormatConverter getImageType(HttpPostedFileBase file)
+        {
+            return new ImageFormatConverter();
+        }
+    }
+    public class QTBaiHocControllerFileManagerSettings
+    {
+        public const string RootFolder = Setting.ImageBaiHoc;
+
+        public static string Model { get { return RootFolder; } }
+        public static DevExpress.Web.Mvc.FileManagerSettings DownloadSettings
+        {
+            get
+            {
+                var settings = new DevExpress.Web.Mvc.FileManagerSettings { Name = "TieuDeImage" };
+                settings.SettingsEditing.AllowDownload = true;
+                return settings;
+            }
+        }
+    }
+
+    public class BaiHocControllerHtmlEditorSettings
+    {
+        public const string ImageUploadDirectory = Setting.ImageBaiHoc;
+        public const string ImageSelectorThumbnailDirectory = Setting.ImageBaiHoc + "Thumb/";
+
+        public static DevExpress.Web.UploadControlValidationSettings ImageUploadValidationSettings = new DevExpress.Web.UploadControlValidationSettings()
+        {
+            AllowedFileExtensions = Setting.ImageExtensions,
+            MaxFileSize = 4000000
+        };
+
+        static DevExpress.Web.Mvc.MVCxHtmlEditorImageSelectorSettings imageSelectorSettings;
+        public static DevExpress.Web.Mvc.MVCxHtmlEditorImageSelectorSettings ImageSelectorSettings
+        {
+            get
+            {
+                if (imageSelectorSettings == null)
+                {
+                    imageSelectorSettings = new DevExpress.Web.Mvc.MVCxHtmlEditorImageSelectorSettings(null);
+                    imageSelectorSettings.Enabled = true;
+                    imageSelectorSettings.UploadCallbackRouteValues = new { Controller = "QTBaiHoc", Action = "HtmlEditorPartialImageSelectorUpload" };
+                    imageSelectorSettings.CommonSettings.RootFolder = ImageUploadDirectory;
+                    imageSelectorSettings.CommonSettings.ThumbnailFolder = ImageSelectorThumbnailDirectory;
+                    imageSelectorSettings.CommonSettings.AllowedFileExtensions = Setting.ImageExtensions;
+                    imageSelectorSettings.UploadSettings.Enabled = true;
+                    imageSelectorSettings.EditingSettings.AllowDelete = true;
+                    imageSelectorSettings.EditingSettings.AllowMove = true;
+                    imageSelectorSettings.EditingSettings.AllowRename = true;
+                }
+                return imageSelectorSettings;
+            }
+        }
+        static DevExpress.Web.Mvc.MVCxHtmlEditorVideoSelectorSettings videoSelectorSettings;
+        public static DevExpress.Web.Mvc.MVCxHtmlEditorVideoSelectorSettings VideoSelectorSettings
+        {
+            get
+            {
+                if (videoSelectorSettings == null)
+                {
+                    videoSelectorSettings = new DevExpress.Web.Mvc.MVCxHtmlEditorVideoSelectorSettings(null);
+                    videoSelectorSettings.Enabled = true;
+                }
+                return videoSelectorSettings;
+            }
+        }
+    }
+}

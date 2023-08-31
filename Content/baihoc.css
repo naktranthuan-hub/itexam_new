@@ -1,0 +1,24 @@
+﻿#top {
+    padding:100px 0px 0px 0px;
+}
+.card-body .card {
+    margin: 10px;
+    border: solid 1px White;
+}
+.card-body .card .card-header, .modal .modal-header {
+    background: var(--red);
+    color: White;
+}
+    .card-body .card .card-header a {
+        color: White;
+    }
+.card-body .card .card-footer, .modal .modal-footer {
+    background: var(--blue);
+}
+.lead {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 5; /* Số dòng hiển thị */
+    -webkit-box-orient: vertical;
+    height:150px;
+}

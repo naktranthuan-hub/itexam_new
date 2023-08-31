@@ -1,0 +1,107 @@
+﻿@{
+    Layout = "~/Areas/QuanTri/Views/Shared/_LayoutEmpty.cshtml";
+}
+@model TracNghiemHocSinh.Controllers.APIQTGiaoVienViewModel
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Đăng nhập quản trị</title>
+
+    <!-- Google Font: Source Sans Pro -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,700&display=fallback">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="~/Content/AdminLTE/plugins/fontawesome-free/css/all.min.css">
+    <!-- icheck bootstrap -->
+    <link rel="stylesheet" href="~/Content/AdminLTE/plugins/icheck-bootstrap/icheck-bootstrap.min.css">
+    <!-- Theme style -->
+    <link rel="stylesheet" href="~/Content/AdminLTE/dist/css/adminlte.min.css">
+    <link href="~/Areas/QuanTri/Css/loginpage.css" rel="stylesheet" />
+    @Scripts.Render("~/Scripts/bundle")
+    @Styles.Render("~/Content/DevExtremeBundle")
+</head>
+<body class="hold-transition login-page">
+    <script src="~/Scripts/dx.custom_index.js"></script>
+    @Scripts.Render("~/Scripts/DevExtremeBundle")
+    <div class="login-box">
+        <!-- /.login-logo -->
+        <div class="card card-outline card-primary">
+            <div class="card-header text-center">
+                <a href="~/" class="h1"><b>Viet</b>Family</a>
+            </div>
+            <div class="card-body">
+                <p class="login-box-msg">Đăng nhập tài khoản giáo viên để quản lý</p>
+                @using (Html.BeginForm("Index","QTDangNhap",FormMethod.Post))
+                {         
+                    @Html.AntiForgeryToken()
+                    @Html.ValidationSummary(true)
+                    @(Html.DevExtreme().Form<TracNghiemHocSinh.Controllers.APIQTGiaoVienViewModel>()
+                    
+                    .ShowValidationSummary(true)
+                    .ID("frmGVDangNhap")
+                    .Items(item => item.AddGroup().Items(groupItem =>
+                    {
+                        groupItem.AddSimpleFor(m => m.MaTruong)
+                                .Label(l => l.Text("Trường").Visible(false))
+                                .ValidationRules(r => r.AddRequired().Message("Bạn phải chọn trường"))
+                                .Editor(e => e
+                                    .Lookup()
+                                    .Placeholder("Chọn trường...")
+                                    .DataSource(ds => ds.WebApi().RouteName("APIQTGiaoVienApi").LoadAction("tblDSTruongTHCSLookup").Key("Value"))
+                                    .ValueExpr("Value")
+                                    .DisplayExpr("Text")
+                                    .DropDownOptions(op => op.ShowTitle(false).CloseOnOutsideClick(true))
+                                    .TabIndex(1)
+                                    .Value("nak")
+                                    );//Trường
+
+                        groupItem.AddSimpleFor(m => m.TenTaiKhoan)
+                        .Label(l => l.Visible(false))
+                        .ValidationRules(r => r.AddRequired().Message("Hãy nhập tài khoản giáo viên để đăng nhập"))
+                        .Editor(e => e.TextBox().Placeholder("Tài khoản").Value("tranthuan")
+                        .TabIndex(2)
+                        .Buttons(tb => tb.Add().Location(TextEditorButtonLocation.After).Name("iconTaiKhoan").Widget(wbr => wbr.Button().Icon("fa fa-user").StylingMode(ButtonStylingMode.Text)))
+                        );//Tài khoản
+                        groupItem.AddSimpleFor(m => m.MatKhau)
+                        .Label(l => l.Visible(false))
+                        .ValidationRules(r => r.AddRequired().Message("Không được bỏ trống mật khẩu"))
+                        .Editor(e => e.TextBox().Placeholder("Mật khẩu").Value("1234")
+                        .Mode(TextBoxMode.Password)
+                        .TabIndex(3)
+                        .Buttons(tb => tb.Add().Location(TextEditorButtonLocation.After).Name("iconMatKhau").Widget(wbr => wbr.Button().Icon("fa fa-lock").StylingMode(ButtonStylingMode.Text)))
+                        );//Mật khẩu
+                        groupItem.AddButton().ButtonOptions(b => b.UseSubmitBehavior(true)
+                        .Text("Đăng nhập")
+                        .TabIndex(4)
+                        .Type(ButtonType.Default)
+                        .Width("100%")
+                        );//Nút đăng nhập
+                    })//GroupItems
+                    )//FormItems
+                    .FormData(Model)
+                //End form init
+                )
+                }
+
+            <div class="dx-item dx-validationsummary-item">
+                @Html.ValidationMessage("WrongInfo", new { @class = "dx-item-content dx-validationsummary-item-content" })
+            </div>
+                            <p class="mb-1" style="padding-top:10px">
+                                <a href="forgot-password.html">Quên mật khẩu?</a>
+                            </p>
+                        </div>
+            <!-- /.card-body -->
+        </div>
+        <!-- /.card -->
+    </div>
+    <!-- /.login-box -->
+    <!-- jQuery -->
+    <script src="~/Content/AdminLTE/plugins/jquery/jquery.min.js"></script>
+    <!-- Bootstrap 4 -->
+    <script src="~/Content/AdminLTE/plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <!-- AdminLTE App -->
+    <script src="~/Content/AdminLTE/dist/js/adminlte.min.js"></script>
+
+</body>
+</html>

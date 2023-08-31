@@ -1,0 +1,80 @@
+﻿@model IEnumerable<TracNghiemHocSinh.Areas.QuanTri.Controllers.HocSinhChuaKiemTra_Summary>
+@if (Model.Count() > 0)
+{
+    <div id="popup_NoiDung" class="modal show fade" data-keyboard="true" data-backdrop="static">
+    <div class="modal-dialog">
+        <div class="modal-content rainbow">
+            <div class="modal-header">
+                <h5 class="modal-title" id="staticBackdropLabel">Danh sách lớp có học sinh chưa làm bài thi</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <table class="table">
+                    <tr>
+                        <th>
+                            Số thứ tự
+                        </th>
+                        <th>
+                            Lớp
+                        </th>
+                        <th>
+                            Tổng số
+                        </th>
+                        <th></th>
+                    </tr>
+
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.STT)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.Lop)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.TongSo)
+                            </td>
+                            <td>
+                                <a href="#" onclick="detail('@item.Lop')" >Chi tiết</a>
+                            </td>
+                        </tr>
+                    }
+
+                </table>
+            </div>
+            <div class="modal-footer form-inline">
+                <div class="form-group">
+                    <button type="button" class="form-control btn btn-danger" data-dismiss="modal">Đóng</button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    function detail(lop) {
+        $.ajax({
+            url: '@Url.Action("HocSinhChuaKiemTra_Detail")',
+            type: "GET",
+            //contentType: "html", // Not to set any content header
+            data: { lop:lop},
+            success: function (data) {
+                $('#dvContainer_detail').html(data);
+                $('#popup_NoiDung_detail').modal("show");
+            },
+            error: function (xhr, textStatus, errorThrown) {
+                Swal.fire({
+                    icon: 'question',
+                    //text: 'Lỗi lấy dữ liệu',
+                    title: xhr.responseText,
+                    timer: 2000,
+                    showConfirmButton: false,
+                });
+            }
+        });
+    }
+</script>
+}
