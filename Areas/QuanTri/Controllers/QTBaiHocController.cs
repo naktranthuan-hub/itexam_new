@@ -13,19 +13,34 @@ namespace TracNghiemHocSinh.Areas.QuanTri.Controllers
 {
     public class QTBaiHocController : Controller
     {
+        private UnitOfWork unit = new UnitOfWork();
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing)
+            {
+                unit.Dispose();
+            }
+            base.Dispose(disposing);
+        }
         // GET: QuanTri/QTBaiHoc
         public ActionResult Index()
         {
             return View();
         }
         [HttpGet]
-        public ActionResult Create(bool show = false)
+        public async Task<ActionResult> Create(int BaiHocId = 0,bool show=false)
         { //show dùng để hiển thị hoặc không thông báo đã tạo thành công bài học
-            return View(show);
+            if (BaiHocId != 0)
+            {
+                    tblBaiHoc baiHoc = await unit.Query<tblBaiHoc>().SingleOrDefaultAsync(x => x.BaiHocId == BaiHocId);
+                    return View(baiHoc);
+            }
+            ViewBag.Show = show;
+            return View();
         }
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult Create(string TieuDe,string TieuDeImage)
+        public async Task<ActionResult> Create(int BaiHocId, string TieuDe,string TieuDeImage)
         {
             ASPxHtmlEditorHtmlEditingSettings editingSettings = new ASPxHtmlEditorHtmlEditingSettings();
             editingSettings.AllowYouTubeVideoIFrames = true;
@@ -42,29 +57,33 @@ namespace TracNghiemHocSinh.Areas.QuanTri.Controllers
                 ModelState.AddModelError("NoiDung", "Nhập nội dung");
             }
             if (!ModelState.IsValid) { return View(); }
-            using (UnitOfWork unit = new UnitOfWork())
-            {
-                tblBaiHoc baiHoc = new tblBaiHoc(unit);
+            //using (UnitOfWork unit = new UnitOfWork())
+            //{
+                tblBaiHoc baiHoc;
+                if (BaiHocId == 0)
+                {
+                    baiHoc = new tblBaiHoc(unit);
+                    baiHoc.CreateTime = DateTime.Now;
+                    baiHoc.ModifyTime = baiHoc.CreateTime;
+                }
+                else
+                {
+                    baiHoc = await unit.Query<tblBaiHoc>().SingleOrDefaultAsync(x => x.BaiHocId == BaiHocId);
+                    baiHoc.ModifyTime = DateTime.Now;
+                }
 
                 baiHoc.TieuDe = TieuDe;
                 baiHoc.NoiDung = html;
                 baiHoc.Tags = tags;
                 baiHoc.Owner = "GV NAK";
                 baiHoc.Show = true;
-                baiHoc.CreateTime = DateTime.Now;
-                baiHoc.ModifyTime = baiHoc.CreateTime;
                 baiHoc.TieuDeImage = TieuDeImage;
                 
                 unit.Save(baiHoc);
-                unit.CommitChanges();
+                await unit.CommitChangesAsync();
 
                 return RedirectToAction("Create", new { show = true });
-            }
-        }
-        [HttpGet]
-        public ActionResult Update(int BaiHocId)
-        {
-            return null;
+            //}
         }
         [HttpPut]
         public ActionResult Update(string TieuDe, string TieuDeImage)
@@ -72,9 +91,9 @@ namespace TracNghiemHocSinh.Areas.QuanTri.Controllers
             string html = HtmlEditorExtension.GetHtml(nameof(tblBaiHoc.NoiDung));
             return null;
         }
-        public ActionResult HtmlEditorPartial()
+        public ActionResult HtmlEditorPartial(string htmlString)
         {
-            return PartialView("HtmlEditorPartial");
+            return PartialView("HtmlEditorPartial",htmlString);
         }
         public ActionResult HtmlEditorPartialImageSelectorUpload()
         {

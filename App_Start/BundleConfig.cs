@@ -18,6 +18,7 @@ namespace TracNghiemHocSinh {
             var jsForMainLayout = new ScriptBundle("~/Scripts/jsForMainLayout");
             var cssForMainLayout = new StyleBundle("~/Content/cssForMainLayout");
             var cssForMainLayoutHeader = new StyleBundle("~/Content/cssForMainLayoutHeader");
+            var cssBStrapDxLight = new StyleBundle("~/Content/bd");
 
             jsBundle.Include("~/Scripts/jquery-3.5.1.min.js");
             jsBundle.Include("~/Scripts/bootstrap.min.js");
@@ -48,7 +49,8 @@ namespace TracNghiemHocSinh {
             cssForMainLayout.Include("~/Content/assets/css/animated.css");
             cssForMainLayout.Include("~/Content/all-font-awesome.css");
             cssForMainLayoutHeader.Include("~/Content/assets/css/templatemo-space-dynamic.css");
-
+            cssBStrapDxLight.Include("~/Content/dx.light.css");
+            cssBStrapDxLight.Include("~/Content/bootstrap.min.css");
             bundles.Add(scriptBundle);
             bundles.Add(styleBundle);
             bundles.Add(jsBundle);
@@ -56,6 +58,7 @@ namespace TracNghiemHocSinh {
             bundles.Add(jsForMainLayout);
             bundles.Add(cssForMainLayout);
             bundles.Add(cssForMainLayoutHeader);
+            bundles.Add(cssBStrapDxLight);
 
 #if !DEBUG
             BundleTable.EnableOptimizations = true;
@@ -93,6 +96,13 @@ namespace TracNghiemHocSinh {
         public string cssCore
         {
             get { return "~/Content/bundle"; }
+        }
+        /// <summary>
+        /// CSS của boostrap và dx.light
+        /// </summary>
+        public string cssBStrapDxLight
+        {
+            get { return "~/Content/bd"; }
         }
         /// <summary>
         /// CSS của các file animated, owl, fontawesome

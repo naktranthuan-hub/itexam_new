@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="styles.css">
+  <title>Fixed, Floated, and Bottom Divs</title>
+</head>
+<body>
+  <div class="container">
+    <div class="fixed-height">Fixed Height 1</div>
+    <div class="fixed-height">Fixed Height 2</div>
+    <div class="remaining-height">Floated Div</div>
+    <div class="bottom-div">Bottom Div</div>
+  </div>
+</body>
+
+<style>
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.fixed-height {
+  height: 100px; /* Adjust this to your desired fixed height */
+  background-color: lightgray;
+  border: 1px solid gray;
+  margin-bottom: 10px;
+}
+
+.remaining-height {
+  flex-grow: 1;
+  background-color: lightblue;
+  border: 1px solid blue;
+  position: relative;
+  overflow: auto;
+}
+
+.bottom-div {
+  margin-top: auto;
+  background-color: lightgreen;
+  border: 1px solid green;
+}
+
+
+</style>
+</html>

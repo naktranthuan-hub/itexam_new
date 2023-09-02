@@ -16,7 +16,10 @@
     settings.Name = "NoiDung";
     settings.CallbackRouteValues = new { Controller = "QTBaiHoc", Action = "HtmlEditorPartial" };
     settings.Width = System.Web.UI.WebControls.Unit.Percentage(100);
+    settings.Height = System.Web.UI.WebControls.Unit.Percentage(100);
     settings.ToolbarMode = HtmlEditorToolbarMode.Menu;
+
+    settings.Html = Model;
 
     settings.SettingsDialogs.InsertImageDialog.SettingsImageUpload.UploadCallbackRouteValues = new { Controller = "QTBaiHoc", Action = "HtmlEditorPartialImageUpload" };
     settings.SettingsDialogs.InsertImageDialog.SettingsImageUpload.UploadFolder = TracNghiemHocSinh.Areas.QuanTri.Controllers.BaiHocControllerHtmlEditorSettings.ImageUploadDirectory;

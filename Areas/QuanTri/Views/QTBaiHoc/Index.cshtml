@@ -4,5 +4,34 @@
     Layout = "~/Areas/QuanTri/Views/Shared/_LayoutForIFrame.cshtml";
 }
 <div class="container-fluid top-toolbar" style="width:98%; padding: 5px; border-bottom: solid #dddddd 2px">
-    <h2>Index</h2>
+    @(Html.DevExtreme().DataGrid<TracNghiemHocSinh.Controllers.APIQTBaiHocViewModel>()
+    .DataSource(ds => ds.WebApi()
+        .RouteName("APIQTBaiHocApi")
+        .LoadAction("Get")
+        .InsertAction("Post")
+        .UpdateAction("Put")
+        .DeleteAction("Delete")
+        .Key("BaiHocId")
+    )
+    .RemoteOperations(true)
+    .Columns(columns => {
+
+        columns.AddFor(m => m.TieuDe);
+
+        columns.AddFor(m => m.NoiDung);
+
+        columns.AddFor(m => m.CreateTime);
+
+        columns.AddFor(m => m.ModifyTime);
+
+        columns.AddFor(m => m.Show);
+
+        columns.AddFor(m => m.Views);
+    })
+    .Editing(e => e
+        .AllowAdding(true)
+        .AllowUpdating(true)
+        .AllowDeleting(true)
+    )
+)
 </div>

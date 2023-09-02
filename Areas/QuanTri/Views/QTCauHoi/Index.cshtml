@@ -9,6 +9,7 @@
     {
         isMobile = 1;
     }
+    
 
 }
 @section head_scripts{
@@ -204,28 +205,33 @@
                 g.AddSimpleFor(m => m.Id).CssClass("d-none");
                 g.AddSimpleFor(m => m.NoiDungPicPath);
                 g.AddSimpleFor(m => m.NoiDung).Editor(e => e.HtmlEditor().ID("NoiDung")
+                    //.ImageUpload(i => i.Tabs(tab => {
+                    //    tab.Add().Name(HtmlEditorImageUploadTab.File);
+                    //    tab.Add().Name(HtmlEditorImageUploadTab.Url);
+                    //    }))
                     .Toolbar(t => t.Items(
                     i =>
                     {
-                        i.Add().Name(HtmlEditorToolbarItem.Undo);
-                        i.Add().Name(HtmlEditorToolbarItem.Redo);
-                        i.Add().Name(HtmlEditorToolbarItem.Separator);
+                        i.Add().Name(DevExtreme.AspNet.Mvc.HtmlEditorToolbarItem.Undo);
+                        i.Add().Name(DevExtreme.AspNet.Mvc.HtmlEditorToolbarItem.Redo);
+                        i.Add().Name(DevExtreme.AspNet.Mvc.HtmlEditorToolbarItem.Separator);
                         i.Add().Name("Size").AcceptedValues(new[] { "8pt", "10pt", "12pt", "14pt", "18pt", "24pt", "36pt" });
-                        i.Add().Name(HtmlEditorToolbarItem.Separator);
-                        i.Add().Name(HtmlEditorToolbarItem.Bold);
-                        i.Add().Name(HtmlEditorToolbarItem.Italic);
-                        i.Add().Name(HtmlEditorToolbarItem.Strike);
-                        i.Add().Name(HtmlEditorToolbarItem.Underline);
-                        i.Add().Name(HtmlEditorToolbarItem.Separator);
-                        i.Add().Name(HtmlEditorToolbarItem.OrderedList);
-                        i.Add().Name(HtmlEditorToolbarItem.BulletList);
-                        i.Add().Name(HtmlEditorToolbarItem.Blockquote);
-                        i.Add().Name(HtmlEditorToolbarItem.Separator);
-                        i.Add().Name(HtmlEditorToolbarItem.Color);
-                        i.Add().Name(HtmlEditorToolbarItem.Separator);
-                        i.Add().Name(HtmlEditorToolbarItem.IncreaseIndent);
-                        i.Add().Name(HtmlEditorToolbarItem.DecreaseIndent);
-                        i.Add().Name(HtmlEditorToolbarItem.Variable);
+                        i.Add().Name(DevExtreme.AspNet.Mvc.HtmlEditorToolbarItem.Separator);
+                        i.Add().Name(DevExtreme.AspNet.Mvc.HtmlEditorToolbarItem.Bold);
+                        i.Add().Name(DevExtreme.AspNet.Mvc.HtmlEditorToolbarItem.Italic);
+                        i.Add().Name(DevExtreme.AspNet.Mvc.HtmlEditorToolbarItem.Strike);
+                        i.Add().Name(DevExtreme.AspNet.Mvc.HtmlEditorToolbarItem.Underline);
+                        i.Add().Name(DevExtreme.AspNet.Mvc.HtmlEditorToolbarItem.Separator);
+                        i.Add().Name(DevExtreme.AspNet.Mvc.HtmlEditorToolbarItem.OrderedList);
+                        i.Add().Name(DevExtreme.AspNet.Mvc.HtmlEditorToolbarItem.BulletList);
+                        i.Add().Name(DevExtreme.AspNet.Mvc.HtmlEditorToolbarItem.Blockquote);
+                        i.Add().Name(DevExtreme.AspNet.Mvc.HtmlEditorToolbarItem.Separator);
+                        i.Add().Name(DevExtreme.AspNet.Mvc.HtmlEditorToolbarItem.Color);
+                        i.Add().Name(DevExtreme.AspNet.Mvc.HtmlEditorToolbarItem.Separator);
+                        i.Add().Name(DevExtreme.AspNet.Mvc.HtmlEditorToolbarItem.IncreaseIndent);
+                        i.Add().Name(DevExtreme.AspNet.Mvc.HtmlEditorToolbarItem.DecreaseIndent);
+                        //i.Add().Name(DevExtreme.AspNet.Mvc.HtmlEditorToolbarItem.Image);
+                        i.Add().Name(DevExtreme.AspNet.Mvc.HtmlEditorToolbarItem.Variable);
                         //i.Add().Name("addBlank").Widget(w=>w.Button().Icon("box").Hint("Add blank - Thêm chỗ trống cho câu hỏi").OnClick("onClick_AddBlank"));
                     }
                 )).Variables(vr=>vr.DataSource(d=>d.Array().Data(new JS("['{blank}']")))));
@@ -253,7 +259,8 @@
         )
     )
 )
-@{ #region Code ít sửa chữa}
+@{
+                    #region Code ít sửa chữa}
 <div id="action-add"></div>
 <input id="fileUpload" type="file" accept="image/*" class="d-none" />
 @using (Html.DevExtreme().NamedTemplate("tempMaKyKT"))
@@ -274,7 +281,7 @@
             .OnSelectionChanged("function(e) { component.updateDimensions(); }")
     )
 }
-@using (Html.DevExtreme().NamedTemplate("tempDapAn"))
+    @using (Html.DevExtreme().NamedTemplate("tempDapAn"))
 {
     @(Html.DevExtreme().TagBox()
         .ID("tagBoxDapAn")
@@ -325,16 +332,17 @@
         </div>
     </div>
 </div>
-@{ #endregion code ít sửa chữa}
+@{
+        #endregion code ít sửa chữa}
 <script>
     @{
-        #region Những hàm tiến hành làm nhóm cho popup header filter của bộ câu hỏi
-    }
-    function mapGroup(item) {
-        console.log(item.items);
-        return item.items.map(function(it, idx){
+            #region Những hàm tiến hành làm nhóm cho popup header filter của bộ câu hỏi
+        }
+        function mapGroup(item) {
+            console.log(item.items);
+            return item.items.map(function(it, idx){
                 return {
-                    Value: it.Value,
+                Value: it.Value,
                     Text:it.Text,
                 }
             });
@@ -367,15 +375,16 @@
         TuLuan: 5,
         DragWord: 6,
     };
-    @{#region Những sự kiện mới được viết thêm hoặc thay thế }
-    function onClick_Edit(e) {
-        e.component.editRow(e.row.rowIndex);
-    }
-    function onClick_Delete(e) {
-        e.component.deleteRow(e.row.rowIndex);
-    }
-    function onClick_UpdateImg(e) {
-        var cauHoiID = e.row.key;
+    @{
+        #region Những sự kiện mới được viết thêm hoặc thay thế }
+        function onClick_Edit(e) {
+            e.component.editRow(e.row.rowIndex);
+        }
+        function onClick_Delete(e) {
+            e.component.deleteRow(e.row.rowIndex);
+        }
+        function onClick_UpdateImg(e) {
+            var cauHoiID = e.row.key;
             //Bước 1. Lấy thông tin của câu hỏi từ ajax
             //Bước 2. Chuyển thông tin vào modal
             //Bước 3. Hiển thị modal. Mọi thứ trong modal đã xử lý hết rồi nên chỉ cần hiển thị modal là được
@@ -383,12 +392,12 @@
             url: "@Url.Action("GetImgSrc", "QTCauHoi")",
             data: { id: cauHoiID },
             success: function (data) {
-                var i = { "src": @(Setting.GetImagePath)+data, "dataset": { "idcauhoi": cauHoiID } };
-                phongtohinh(i);
+                    var i = { "src": @(Setting.GetImagePath)+data, "dataset": { "idcauhoi": cauHoiID } };
+    phongtohinh(i);
             },
             error: function (er) {
-                console.log(er);
-            }
+        console.log(er);
+    }
         })
     }
     var sle_QuizType = 0;
@@ -451,7 +460,7 @@
     }
     function onNewRow(e) {
         e.data = {
-            Id: 0,
+        Id: 0,
             NoiDungPicPath:'NoImage.png',
         };
         getDataGridInstance().option().editing.popup.title = "Câu hỏi mới";
@@ -493,29 +502,30 @@
         setTextboxByQuizType(sle_QuizType);//Thực hiện khóa textbox
         set_DBDapAn(dapAn);
     }
-    @{#region Khu vực xử lý loại câu hỏi -  khi thay đổi loại câu hỏi}
-    function onChange_QuizType(e) {
-        resetAllTextBox();
-        var quizType = e.itemData != undefined ? e.itemData.value : e.value;
-        setTextboxByQuizType(quizType);
-        sle_QuizType = quizType;
-        set_DBDapAn();
-    }
-    //Thay đổi khóa hoặc không khóa những textbox trả lời tương ứng với từng loại câu hỏi
-    function setTextboxByQuizType(quizType) {
-        if (quizType == _quizType.MotLuaChon) {
+    @{
+        #region Khu vực xử lý loại câu hỏi -  khi thay đổi loại câu hỏi}
+        function onChange_QuizType(e) {
+            resetAllTextBox();
+            var quizType = e.itemData != undefined ? e.itemData.value : e.value;
+            setTextboxByQuizType(quizType);
+            sle_QuizType = quizType;
+            set_DBDapAn();
+        }
+        //Thay đổi khóa hoặc không khóa những textbox trả lời tương ứng với từng loại câu hỏi
+        function setTextboxByQuizType(quizType) {
+            if (quizType == _quizType.MotLuaChon) {
             $("input[id$='TraLoi5'").attr("disabled", "true");
             $("input[id$='TraLoi6'").attr("disabled", "true");
             $("input[id$='TraLoi7'").attr("disabled", "true");
             $("input[id$='TraLoi8'").attr("disabled", "true");
-        }
-        else if (quizType == _quizType.NhieuLuaChon || quizType == _quizType.GhepNoi) {
+            }
+            else if (quizType == _quizType.NhieuLuaChon || quizType == _quizType.GhepNoi) {
             $("input[id$='TraLoi5'").removeAttr("disabled");
             $("input[id$='TraLoi6'").removeAttr("disabled");
             $("input[id$='TraLoi7'").removeAttr("disabled");
             $("input[id$='TraLoi8'").removeAttr("disabled");
-        }
-        else if (quizType == _quizType.TuLuan) {
+            }
+            else if (quizType == _quizType.TuLuan) {
             $("input[id$='TraLoi1'").attr("disabled", "true");
             $("input[id$='TraLoi2'").attr("disabled", "true");
             $("input[id$='TraLoi3'").attr("disabled", "true");
@@ -529,12 +539,12 @@
             $("input[id$='TraLoi2'").attr("value", "TraLoi2");
             $("input[id$='TraLoi3'").attr("value", "TraLoi3");
             $("input[id$='TraLoi4'").attr("value", "TraLoi4");
-        }
-        else if (quizType == _quizType.SapXep) {
-            //Không cần xử lý ở đây!
-            //Cần xử lý chỗ thay đổi giá trị của đáp án
-        }
-        else if (quizType == _quizType.DragWord) {
+            }
+            else if (quizType == _quizType.SapXep) {
+                //Không cần xử lý ở đây!
+                //Cần xử lý chỗ thay đổi giá trị của đáp án
+            }
+            else if (quizType == _quizType.DragWord) {
             $("input[id$='TraLoi1'").removeAttr("disabled");
             $("input[id$='TraLoi2'").removeAttr("disabled");
             $("input[id$='TraLoi3'").removeAttr("disabled");
@@ -543,21 +553,21 @@
             $("input[id$='TraLoi6'").removeAttr("disabled");
             $("input[id$='TraLoi7'").removeAttr("disabled");
             $("input[id$='TraLoi8'").removeAttr("disabled");
-        }
+            }
 
-        for (var i = 1; i <= 8; i++) {
-            if (quizType == _quizType.GhepNoi) {
-                if (i >= 5) {
-                    var id = $(`input[id$='TraLoi${i}'`).attr("id");
+            for (var i = 1; i <= 8; i++) {
+                if (quizType == _quizType.GhepNoi) {
+                    if (i >= 5) {
+                        var id = $(`input[id$='TraLoi${i}'`).attr("id");
                     $("label[for='" + id + "']").text(`Ghép với ${i - 4}:`);
-                }
+    }
             }
             else {
-                if (i >= 5) {
-                    var id = $(`input[id$='TraLoi${i}'`).attr("id");
+        if (i >= 5) {
+            var id = $(`input[id$='TraLoi${i}'`).attr("id");
                     $("label[for='" + id + "']").text(`Trả lời ${i}:`);
-                }
-            }
+        }
+    }
         }
     }
     //Hàm dùng để mở số lượng textbox theo tổng số câu trả lời của loại câu hỏi Sắp xếp
@@ -621,45 +631,45 @@
     }
     @{ #endregion khu vực xử lý khi thêm loại câu hỏi}
     @{
-#region Xử lý hình ảnh}
-    function phongtohinh(img) {
-        var modalImg = document.getElementById("img01");
-        var captionText = document.getElementById("caption");
-        modal.style.display = "block";
-        modalImg.src = img.src;
-        modalImg.alt = "No image";
-        modalImg.dataset.idcauhoi = img.dataset.idcauhoi;
+            #region Xử lý hình ảnh}
+            function phongtohinh(img) {
+                var modalImg = document.getElementById("img01");
+                var captionText = document.getElementById("caption");
+                modal.style.display = "block";
+                modalImg.src = img.src;
+                modalImg.alt = "No image";
+                modalImg.dataset.idcauhoi = img.dataset.idcauhoi;
         $("#imgZoom").modal('show');
-    }
-    function onClick_DoiHinh() {
-        var $input = $("#fileUpload");
-        var modalImg = document.getElementById("img01");
-        var idCauHoi = modalImg.dataset.idcauhoi;
+            }
+            function onClick_DoiHinh() {
+                var $input = $("#fileUpload");
+                var modalImg = document.getElementById("img01");
+                var idCauHoi = modalImg.dataset.idcauhoi;
 
         $input.change(function () {
-            let file = this.files[0];
-            const reader = new FileReader();
-            reader.addEventListener("load", () => {
-                modalImg.src = reader.result;
+                    let file = this.files[0];
+                    const reader = new FileReader();
+                    reader.addEventListener("load", () => {
+                        modalImg.src = reader.result;
 
-            }, false);
-            if (file) {
-                reader.readAsDataURL(file);
+                    }, false);
+                    if (file) {
+                        reader.readAsDataURL(file);
                 $("#btnLuuHinh").removeAttr("disabled");
                 $(".img-thumbnail").attr("src", reader.result);
-            }
-        });
+                    }
+                });
         $input.trigger('click');
-    }
-    function onClick_btnLuuHinh() {
-        var $input = $("#fileUpload");
-        var modalImg = document.getElementById("img01");
-        var idCauHoi = modalImg.dataset.idcauhoi;
+        }
+        function onClick_btnLuuHinh() {
+            var $input = $("#fileUpload");
+            var modalImg = document.getElementById("img01");
+            var idCauHoi = modalImg.dataset.idcauhoi;
 
-        let file = $input[0].files[0];
-        var fileData = new FormData();
-        fileData.append("file", file);
-        fileData.append("idCauHoi", idCauHoi);
+            let file = $input[0].files[0];
+            var fileData = new FormData();
+            fileData.append("file", file);
+            fileData.append("idCauHoi", idCauHoi);
         $.ajax({
             url: "@Url.Action("CapNhatHinh")",
             type: "POST",
@@ -669,8 +679,8 @@
             async: true,
             success: function (result) {
                 $input.val("");
-                DevExpress.ui.notify("Hình ảnh lưu thành công", "success", 1000);
-                getDataGridInstance().refresh(false);
+                    DevExpress.ui.notify("Hình ảnh lưu thành công", "success", 1000);
+                    getDataGridInstance().refresh(false);
                 $("#btnLuuHinh").prop("disabled", true);@*//Khóa button lưu ảnh khi đã lưu thành công nhằm tránh việc người dùng bấm lưu 1 lần nữa mà không có chọn hình ảnh mới*@
             },
             error: function (xhr, err, mess) {
