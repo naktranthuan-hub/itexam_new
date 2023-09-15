@@ -163,7 +163,6 @@
     <Content Include="Areas\QuanTri\Css\adminPage.css" />
     <Content Include="Areas\QuanTri\Css\CustomForIFrame.css" />
     <Content Include="Areas\QuanTri\Css\loginpage.css" />
-    <Content Include="Areas\QuanTri\Css\style.css" />
     <Content Include="Areas\QuanTri\Data\background_form.gif" />
     <Content Include="bin\TracNghiemHocSinh.dll" />
     <Content Include="Content\AdminLTE\dist\css\adminlte.css" />
@@ -2385,7 +2384,6 @@
     <Content Include="Areas\QuanTri\Views\QTBaiHoc\HtmlEditorPartial - JS.cshtml" />
     <Content Include="Areas\QuanTri\Views\QTBaiHoc\HtmlEditorPartial.cshtml" />
     <Content Include="Areas\QuanTri\Views\QTBaiHoc\_FileManagerPartial.cshtml" />
-    <Content Include="Areas\QuanTri\Views\QTDangNhap\Index-bak.cshtml" />
     <None Include="dbTracNghiem\ORMDataModel.xpo" />
     <None Include="dbTracNghiem\ORMDataModel.xpo.diagram">
       <DependentUpon>ORMDataModel.xpo</DependentUpon>
@@ -2679,7 +2677,6 @@
     <Compile Include="Areas\QuanTri\Controllers\QTLopController.cs" />
     <Compile Include="Areas\QuanTri\QuanTriAreaRegistration.cs" />
     <Compile Include="Code\CNString.cs" />
-    <Compile Include="Controllers\APIQTBaiHocController.cs" />
     <Compile Include="Controllers\BaiHocController.cs" />
     <Compile Include="Controllers\CaptchaController.cs" />
     <Compile Include="Controllers\CauHoiController.cs" />

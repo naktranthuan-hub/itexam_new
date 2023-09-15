@@ -81,4 +81,11 @@ namespace TracNghiemHocSinh.Areas.QuanTri.Controllers
         }
 
     }
+    public class obResult
+    {
+        bool success;
+        string errorText;
+        object result;
+        object errorCode;
+    }
 }

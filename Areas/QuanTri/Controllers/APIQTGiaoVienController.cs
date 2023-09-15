@@ -25,7 +25,6 @@ namespace TracNghiemHocSinh.Controllers
         public string RoleType { get; set; }
         public string Email { get; set; }
         public string MaTruong { get; set; }
-        public bool WrongPass { get;set; }
     }
     public class APIQTPhanCong
     {

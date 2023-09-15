@@ -14,8 +14,6 @@
         ,new Script { ExtensionSuite = ExtensionSuite.Editors }
         //,new Script { ExtensionSuite= ExtensionSuite.NavigationAndLayout}
 )
-@model TracNghiemHocSinh.dbTracNghiem.tblBaiHoc
-
 <div id="top" class="ml-2 container-fluid">
     <div class="row">
         <div class="col-11 col-md-12 mx-auto">
@@ -23,31 +21,29 @@
             @using (Html.BeginForm(actionName: "Create", controllerName: "QTBaiHoc", method: FormMethod.Post, htmlAttributes: new { @id = "frmCreate-Baihoc", @enctype = "multipart/form-data" }))
             {
                 @Html.AntiForgeryToken();
-                @Html.HiddenFor(m=>m.BaiHocId)
+
                 <div class="row">
                     <label class="col-md-2 mt-2 form-label" for="TieuDe">Tiêu đề: </label>
                     <div class="col-md-10">
-                        @Html.TextBoxFor(m => m.TieuDe, new {@placeholder="Nhập tiêu đề bài học", @name="TieuDe", @class="form-control"})
-                        @*<input class="form-control" type="text" value="@Model.TieuDe" placeholder="Nhập tiêu đề bài học" name="TieuDe" />*@
+                        <input class="form-control" type="text" placeholder="Nhập tiêu đề bài học" name="TieuDe" />
                         @Html.ValidationMessage("TieuDe", new { @class = "text-danger dx-item-content dx-validationsummary-item-content" })
                     </div>
                 </div>
                 <div class="row">
-                    <label class="col-md-2 mt-0 mt-md-2 form-label" for="TieuDeImage">Hình tiêu đề: </label>
-                    @*<input style="display:none;" type="text" value="@Model.TieuDeImage" id="TieuDeImage" name="TieuDeImage" />*@
-                    @Html.TextBoxFor(m=>m.TieuDeImage,new {@id="TieuDeImage",@name="TieuDeImage",@style="display:none;"})
-                    <div class="col-md-10 mt-1">
-                        <button type="button" id="btnPreview" class="col-12 btn btn-outline-info" data-toggle="modal" data-target="#popPreviewImg">@(Model==null?"Chọn hình":Model.TieuDeImage==""?"Chọn hình":Model.TieuDeImage)</button>
+                    <label class="col-2 col-md-2 mt-0 mt-md-2 form-label" for="TieuDeImage">Hình tiêu đề: </label>
+                    <input style="display:none;" type="text" id="TieuDeImage" name="TieuDeImage" />
+                    <div class="col-10 col-md-10 mt-1">
+                        <button type="button" id="btnPreview" class="col-12 btn btn-outline-info" data-toggle="modal" data-target="#popPreviewImg">Chọn hình</button>
                     </div>
                 </div>
-                <div class="row row-noidung">
+                <div class="row">
                     <label class="col-md-2 mt-2 form-label" for="NoiDung">Nội dung: </label>
                     <div class="col-md-10 mt-2">
-                        @Html.Action("HtmlEditorPartial", "QTBaiHoc", new {htmlString = (Model == null ? "" : Model.NoiDung)})
+                        @Html.Action("HtmlEditorPartial", "QTBaiHoc")
                         @Html.ValidationMessage("NoiDung", new { @class = "text-danger dx-item-content dx-validationsummary-item-content" })
                     </div>
                 </div>
-                <div class="row row-button d-flex justify-content-end">
+                <div class="row d-flex justify-content-end">
                     <div class="pt-1 pr-3">
                         <button class="btn btn-outline-success bg-gardient" type="submit" form="frmCreate-Baihoc"><i class="fad fa-save"></i> Lưu bài học</button>
                     </div>
@@ -77,19 +73,19 @@
 <div class="hide-items" style="display:none">
     
 </div>
-@if (ViewBag.Show==true)
+@if (Model == true)
 {
     <script src="~/Content/AdminLTE/plugins/sweetalert2/sweetalert2.min.js"></script>
     <link href="~/Content/AdminLTE/plugins/sweetalert2/sweetalert2.min.css" rel="stylesheet" />
     <script>
         Swal.fire({
-            html: "Thao tác thành công",
+            html: "Đã thêm hoàn tất",
             showConfirmButton: false,
             toast: true,
             timer: 1500,
             backdrop: false,
             position: "bottom",
-            background: "var(--blue)",
+            background: "var(--traloidung)",
             width: "25%",
         });
     </script>

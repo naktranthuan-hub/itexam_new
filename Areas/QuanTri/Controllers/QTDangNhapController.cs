@@ -41,7 +41,7 @@ namespace TracNghiemHocSinh.Areas.QuanTri.Controllers
                 }
                 else
                 {
-                    ModelState.AddModelError("WrongPass", "Sai thông tin đăng nhập");
+                    ModelState.AddModelError("WrongInfo", "Sai thông tin đăng nhập");
                     return View(model);
                 }
             }
