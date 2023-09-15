@@ -1,0 +1,81 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body class="hold-transition sidebar-mini layout-navbar-fixed layout-footer-fixed">
+    <script src="~/Content/AdminLTE/plugins/jquery/jquery.min.js"></script>
+    <script src="~/Content/AdminLTE/plugins/bootstrap/js/bootstrap.bundle.js"></script>
+    <div class="vf-container">
+        @RenderBody()
+    </div>
+
+    @*@Scripts.Render("~/bundles/js")*@
+    <link href="~/Content/all-font-awesome.css" rel="stylesheet" async defer />
+    <link href="~/Content/bootstrap.min.css" rel="stylesheet" async defer />
+
+    <style>
+        html, body {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+        }
+
+        .vf-container {
+            height: 100%;
+        }
+
+            .vf-container .container-fluid {
+                display: flex;
+                flex-direction: column;
+                height: 100%;
+            }
+
+                .vf-container .container-fluid form {
+                    height: 100%;
+                    display: flex;
+                    flex-direction: column;
+                }
+
+        .fixed-height {
+            height: 100px; /* Adjust this to your desired fixed height */
+            background-color: lightgray;
+            border: 1px solid gray;
+            margin-bottom: 10px;
+        }
+
+        .full-height {
+            flex-grow: 1;
+            position: relative;
+            overflow: hidden;
+            background-color: lightgray;
+            border: 1px solid gray;
+        }
+
+            .full-height.transparent {
+                background-color: unset;
+                border: unset;
+            }
+
+            .full-height.margin-bottom {
+                margin-bottom: 5px;
+            }
+
+            .full-height.margin-top {
+                margin-top: 15px;
+            }
+
+            .full-height.margin {
+                margin-bottom: 5px;
+                margin-top: 15px;
+            }
+
+        .bottom-div {
+            margin-top: auto;
+            background-color: lightgreen;
+            border: 1px solid green;
+        }
+    </style>
+</body>
+</html>

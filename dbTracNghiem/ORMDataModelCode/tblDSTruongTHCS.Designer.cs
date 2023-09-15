@@ -46,12 +46,12 @@ namespace TracNghiemHocSinh.dbTracNghiem
             get { return fCap; }
             set { SetPropertyValue<int>(nameof(Cap), ref fCap, value); }
         }
-        [Association(@"tblCauHoiReferencestblDSTruongTHCS")]
-        public XPCollection<tblCauHoi> tblCauHois { get { return GetCollection<tblCauHoi>(nameof(tblCauHois)); } }
-        [Association(@"tblHocSinhReferencestblDSTruongTHCS")]
-        public XPCollection<tblHocSinh> tblHocSinhs { get { return GetCollection<tblHocSinh>(nameof(tblHocSinhs)); } }
         [Association(@"tblLopReferencestblDSTruongTHCS")]
         public XPCollection<tblLop> tblLops { get { return GetCollection<tblLop>(nameof(tblLops)); } }
+        [Association(@"tblHocSinhReferencestblDSTruongTHCS")]
+        public XPCollection<tblHocSinh> tblHocSinhs { get { return GetCollection<tblHocSinh>(nameof(tblHocSinhs)); } }
+        [Association(@"tblCauHoiReferencestblDSTruongTHCS")]
+        public XPCollection<tblCauHoi> tblCauHois { get { return GetCollection<tblCauHoi>(nameof(tblCauHois)); } }
         [Association(@"tblTaiKhoanGVReferencestblDSTruongTHCS")]
         public XPCollection<tblTaiKhoanGV> tblTaiKhoanGVs { get { return GetCollection<tblTaiKhoanGV>(nameof(tblTaiKhoanGVs)); } }
         [Association(@"tblKyKTReferencestblDSTruongTHCS")]

@@ -20,6 +20,7 @@ namespace TracNghiemHocSinh.dbTracNghiem
     public partial class GetKyKTbyHocSinhResult
     {
         public int MaKyKT { get; set; }
+        public short OrderNo { get; set; }
         public string TenKyKT { get; set; }
         public bool ChoPhepKT { get; set; }
         public string MatMa { get; set; }
@@ -27,6 +28,7 @@ namespace TracNghiemHocSinh.dbTracNghiem
         public short TongSoCauHoi { get; set; }
         public int ThoiGianLamBai { get; set; }
         public string MaTruong { get; set; }
+        public bool HienThiDiem { get; set; }
         public int DaLamBai { get; set; }
         public double Diem { get; set; }
     }

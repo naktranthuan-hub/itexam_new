@@ -1,386 +1,548 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<dataBaseObjectModel xmlns:dm0="http://schemas.microsoft.com/VisualStudio/2008/DslTools/Core" dslVersion="1.0.0.0" Id="ab01d7c6-1161-4426-a57d-45bd64c91f2c" namespace="TracNghiemHocSinh.dbTracNghiem" dataBaseShemaInfo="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" generateConnectionHelper="true" generateStoredProcedures="true" fieldNameCase="Unchanged" generateDefaultConstructors="false" generateClassesForViews="true" useNameOf="true" connectionStringName="dbConnect" createdInVersion="21.2.5.0" generateJsonSerializationContractResolver="false" generateServiceCollectionExtensions="false" lastModifiedInVersion="21.2.5.0" name="C:\USERS\MINH THUAN\DBTRACNGHIEM.MDF" xmlns="http://schemas.microsoft.com/dsltools/ORMDataModel">
+<dataBaseObjectModel xmlns:dm0="http://schemas.microsoft.com/VisualStudio/2008/DslTools/Core" dslVersion="1.0.0.0" Id="ab01d7c6-1161-4426-a57d-45bd64c91f2c" namespace="TracNghiemHocSinh.dbTracNghiem" dataBaseShemaInfo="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" generateConnectionHelper="true" generateStoredProcedures="true" fieldNameCase="Unchanged" generateDefaultConstructors="false" generateClassesForViews="true" useNameOf="true" connectionStringName="dbConnect" createdInVersion="21.2.5.0" generateJsonSerializationContractResolver="false" generateServiceCollectionExtensions="false" lastModifiedInVersion="21.2.5.0" name="C:\USERS\MINH THUAN\DBTRACNGHIEM.MDF" xmlns="http://schemas.microsoft.com/dsltools/ORMDataModel">
   <comments>
-    <dataBaseObjectModelHasComments Id="7ceb4a7e-ae98-4776-89b1-5ea40887ef98">
-      <comment Id="c8aa92df-5d42-49c7-8ac7-4d154c3a18fd" text="The 'iMaTruong_tblKyKT' index is ignored, because 'MaTruong' is an association key;&#xD;&#xA;The 'PK__tblKyKT__774B55DD097213D8' index is ignored, because 'MaKyKT' is a key" name="tblKyKTComment">
+    <dataBaseObjectModelHasComments Id="0a658979-55eb-4e79-8a6f-ec395a18f327">
+      <comment Id="f386e31c-a07d-46da-8448-f0e0e1905f4d" text="The 'iHocSinh_tblBangDiem' index is ignored, because 'HocSinh' is an association key;&#xD;&#xA;The 'iMaKyKT_tblBangDiem' index is ignored, because 'MaKyKT' is an association key;&#xD;&#xA;The 'PK__tblBangD__9D44FE48DEC7C009' index is ignored, because 'MaBangDiem' is a key" name="tblBangDiemComment">
         <subjects>
-          <commentReferencesSubjects Id="e52fe67d-95e5-48ef-9b0f-f2801b838e02">
-            <xpObjectMoniker Id="d657bf20-bb4f-42ed-940a-e9865a2aaf3e" />
+          <commentReferencesSubjects Id="35a8ca2f-7c07-4977-a054-c22aed779688">
+            <xpObjectMoniker Id="4d171814-fa5e-44c3-a9d5-dc1025d8e53b" />
+          </commentReferencesSubjects>
+        </subjects>
+      </comment>
+    </dataBaseObjectModelHasComments>
+    <dataBaseObjectModelHasComments Id="6e6636c4-456b-4328-863c-572636d614e6">
+      <comment Id="74ea016c-cd36-42e4-94ce-5539eaa994f8" text="The 'iMaCauHoi_tblBoCauHoi' index is ignored, because 'MaCauHoi' is an association key;&#xD;&#xA;The 'iMaKyKT_tblBoCauHoi' index is ignored, because 'MaKyKT' is an association key;&#xD;&#xA;The 'PK__tblBoCau__3214EC077062B368' index is ignored, because 'Id' is a key" name="tblBoCauHoiComment">
+        <subjects>
+          <commentReferencesSubjects Id="7a474708-8481-49af-8649-a581e6606ac1">
+            <xpObjectMoniker Id="2195743b-e5d4-4c15-90ef-9ff6efb7cd3a" />
+          </commentReferencesSubjects>
+        </subjects>
+      </comment>
+    </dataBaseObjectModelHasComments>
+    <dataBaseObjectModelHasComments Id="9d4a0acb-9124-4ed1-9b0c-f58d21bbd841">
+      <comment Id="69b36818-6a09-4e1a-a258-65ddc5b37513" text="The 'iMaTruong_tblCauHoi' index is ignored, because 'MaTruong' is an association key;&#xD;&#xA;The 'IX_tblCauHoi_MaCauHoi' index is ignored, because 'Id' is a key;&#xD;&#xA;The 'PK__tblCauHo__3214EC07012C1191' index is ignored, because 'Id' is a key" name="tblCauHoiComment">
+        <subjects>
+          <commentReferencesSubjects Id="8e9187f7-045d-474c-8137-d6280a0d2238">
+            <xpObjectMoniker Id="e265c877-d12b-4fb5-b686-8d8da2efacde" />
+          </commentReferencesSubjects>
+        </subjects>
+      </comment>
+    </dataBaseObjectModelHasComments>
+    <dataBaseObjectModelHasComments Id="2ad47dbf-b1f9-423e-b1b2-deb246c2e6ba">
+      <comment Id="827ce510-d471-43dc-8929-ced49701991c" text="The 'iMaBangDiem_tblChiTietBangDiem' index is ignored, because 'MaBangDiem' is an association key;&#xD;&#xA;The 'iMaCauHoi_tblChiTietBangDiem' index is ignored, because 'MaCauHoi' is an association key;&#xD;&#xA;The 'PK__tblChiTi__3214EC0743C44782' index is ignored, because 'Id' is a key" name="tblChiTietBangDiemComment">
+        <subjects>
+          <commentReferencesSubjects Id="a5556c42-3f9e-413c-8fab-d1473c2169d7">
+            <xpObjectMoniker Id="04e3adbd-5081-4155-9cfa-679e1b9d2cdc" />
+          </commentReferencesSubjects>
+        </subjects>
+      </comment>
+    </dataBaseObjectModelHasComments>
+    <dataBaseObjectModelHasComments Id="57eb93a4-10df-4cd2-aca0-eaf990c07bb0">
+      <comment Id="10a75548-156a-4cf2-b896-a2aa5b1c4b5d" text="The 'PK_tblConfig' index is ignored, because 'Id' is a key" name="tblConfigComment">
+        <subjects>
+          <commentReferencesSubjects Id="b81e6f7d-595e-482c-a921-d7b7479c3430">
+            <xpObjectMoniker Id="8316b396-6c4b-4606-8aca-23226ce36d29" />
+          </commentReferencesSubjects>
+        </subjects>
+      </comment>
+    </dataBaseObjectModelHasComments>
+    <dataBaseObjectModelHasComments Id="792f4944-d58c-44b4-8278-b634538336ae">
+      <comment Id="5a341d60-7524-481f-b909-a734e9063645" text="The 'PK__tblDSTru__5ECEF88A6F0333D6' index is ignored, because 'MaTruong' is a key" name="tblDSTruongTHCSComment">
+        <subjects>
+          <commentReferencesSubjects Id="a5352930-003a-4ea8-a2ec-4c12eb408820">
+            <xpObjectMoniker Id="254739a1-8536-4a6a-8f88-ae0903b3209e" />
+          </commentReferencesSubjects>
+        </subjects>
+      </comment>
+    </dataBaseObjectModelHasComments>
+    <dataBaseObjectModelHasComments Id="ded076ee-23ab-4f39-8359-861255ca1e54">
+      <comment Id="1a0a3d03-8b5c-400d-9df6-526ffb316b82" text="The 'iMaTruong_tblHocSinh' index is ignored, because 'MaTruong' is an association key;&#xD;&#xA;The 'PK__tblHocSi__3214EC070D8211D7' index is ignored, because 'Id' is a key" name="tblHocSinhComment">
+        <subjects>
+          <commentReferencesSubjects Id="70f7da4c-4d62-424e-829d-92bb6f14500f">
+            <xpObjectMoniker Id="5ed11bf9-7983-45bf-a48c-00c1ea8638b5" />
+          </commentReferencesSubjects>
+        </subjects>
+      </comment>
+    </dataBaseObjectModelHasComments>
+    <dataBaseObjectModelHasComments Id="662e79b7-d962-475d-90f5-70ba88767be3">
+      <comment Id="327343c3-347c-42a5-b9f1-9d17ca2824b2" text="The 'iMaTruong_tblKyKT' index is ignored, because 'MaTruong' is an association key;&#xD;&#xA;The 'IX_tblKyKT_MaKyKT' index is ignored, because 'MaKyKT' is a key;&#xD;&#xA;The 'PK__tblKyKT__774B55DD097213D8' index is ignored, because 'MaKyKT' is a key" name="tblKyKTComment">
+        <subjects>
+          <commentReferencesSubjects Id="a811f256-25d6-428f-a452-9fce546f3cd4">
+            <xpObjectMoniker Id="c7b9a640-665b-4460-8bbc-fd7c92017f23" />
+          </commentReferencesSubjects>
+        </subjects>
+      </comment>
+    </dataBaseObjectModelHasComments>
+    <dataBaseObjectModelHasComments Id="971cc8fc-82b2-4375-bd68-638ec506fda0">
+      <comment Id="91c72f91-1b16-4318-8c05-7bdabef54ba2" text="The 'iMaTruong_tblLop' index is ignored, because 'MaTruong' is an association key;&#xD;&#xA;The 'iTenTaiKhoan_tblLop' index is ignored, because 'TenTaiKhoan' is an association key;&#xD;&#xA;The 'PK__tblLop__3B98D27300BF40E1' index is ignored, because 'MaLop' is a key" name="tblLopComment">
+        <subjects>
+          <commentReferencesSubjects Id="6e1da118-e8fe-4c93-9820-dce70b82b50f">
+            <xpObjectMoniker Id="61234ee7-fc88-4bb0-83d8-36c4df02b56a" />
+          </commentReferencesSubjects>
+        </subjects>
+      </comment>
+    </dataBaseObjectModelHasComments>
+    <dataBaseObjectModelHasComments Id="376ccda6-1a09-4a5f-b829-069f280ec806">
+      <comment Id="64fb264d-f544-4406-8bf3-a83b335df242" text="The 'PK__tblPassc__3214EC07CB032A7D' index is ignored, because 'Id' is a key" name="tblPasscodeComment">
+        <subjects>
+          <commentReferencesSubjects Id="ba84812f-a533-4152-9578-2eeac1a05ecc">
+            <xpObjectMoniker Id="6f20b438-9827-422e-945e-653db4b67559" />
+          </commentReferencesSubjects>
+        </subjects>
+      </comment>
+    </dataBaseObjectModelHasComments>
+    <dataBaseObjectModelHasComments Id="f97de84c-24ce-4a57-a26e-4c8835395a04">
+      <comment Id="e332ef2b-740a-4efa-abe5-c3f9858c7edc" text="The 'PK__tblRoleT__730A57595F0CD733' index is ignored, because 'MaLoai' is a key" name="tblRoleTypeComment">
+        <subjects>
+          <commentReferencesSubjects Id="752f9929-3605-4b95-93bb-df6ee96f74ca">
+            <xpObjectMoniker Id="fd44bc26-8c77-4638-a6d6-6d06877f22c2" />
+          </commentReferencesSubjects>
+        </subjects>
+      </comment>
+    </dataBaseObjectModelHasComments>
+    <dataBaseObjectModelHasComments Id="38d34d8f-dcb3-4b8e-87a4-496ba77b46ce">
+      <comment Id="bfe6eb0a-d50c-437e-b926-90346a9c67fc" text="The 'iMaTruong_tblTaiKhoanGV' index is ignored, because 'MaTruong' is an association key;&#xD;&#xA;The 'PK__tblTaiKh__B106EAF925103C01' index is ignored, because 'TenTaiKhoan' is a key" name="tblTaiKhoanGVComment">
+        <subjects>
+          <commentReferencesSubjects Id="19cb0340-32fe-49da-907d-30648927d75a">
+            <xpObjectMoniker Id="be9e856d-d128-499c-9303-77ae2c6f2e7d" />
+          </commentReferencesSubjects>
+        </subjects>
+      </comment>
+    </dataBaseObjectModelHasComments>
+    <dataBaseObjectModelHasComments Id="8dfe42b5-e214-40b8-a5d9-3e9a7d00fe66">
+      <comment Id="b60af169-9449-43f3-b382-d5777b7d04d4" text="The 'PK__tblKhoi__3214EC27E3FD2E7B' index is ignored, because 'ID' is a key" name="tblKhoiComment">
+        <subjects>
+          <commentReferencesSubjects Id="f616a392-adab-4155-8e44-a63c0b647fe6">
+            <xpObjectMoniker Id="3bdb69b7-09b1-4b4a-aedc-78b23f38eaa8" />
+          </commentReferencesSubjects>
+        </subjects>
+      </comment>
+    </dataBaseObjectModelHasComments>
+    <dataBaseObjectModelHasComments Id="d9a1eef8-4d1d-4586-a871-7cbe5cca246b">
+      <comment Id="cddbe3d4-09cb-4603-ba86-b15a58282063" text="The 'PK__tblBaiHo__59827F3A374FC675' index is ignored, because 'BaiHocId' is a key" name="tblBaiHocComment">
+        <subjects>
+          <commentReferencesSubjects Id="d3d22dc6-5e87-46e9-bb48-0956152582ba">
+            <xpObjectMoniker Id="9ffe23d9-78b7-4011-b51c-f45c3b5b70d7" />
+          </commentReferencesSubjects>
+        </subjects>
+      </comment>
+    </dataBaseObjectModelHasComments>
+    <dataBaseObjectModelHasComments Id="71b55aad-8daa-4c0d-a55f-919badcf5b66">
+      <comment Id="115e70b4-e49c-4384-b373-0b875f2b5f24" text="The 'PK_tblChuDe' index is ignored, because 'ChuDeId' is a key" name="tblChuDeComment">
+        <subjects>
+          <commentReferencesSubjects Id="b4463ee9-36ba-4b16-aa8c-d0dc7acf4793">
+            <xpObjectMoniker Id="12e15bae-4067-4c4e-a762-d239533f7526" />
           </commentReferencesSubjects>
         </subjects>
       </comment>
     </dataBaseObjectModelHasComments>
   </comments>
   <storedProcedures>
-    <dataBaseObjectModelHasStoredProcedures Id="695feaad-4641-4d07-aeac-944569b17526">
-      <storedProcedure Id="5b1a1c3d-9c32-4091-ab36-f8856c6484e1" name="GetCauHoiByKyKT">
+    <dataBaseObjectModelHasStoredProcedures Id="e558cd92-f422-489a-84aa-54e2d025d5a5">
+      <storedProcedure Id="4e129e22-06a6-4dc2-8479-0cd9dd17e627" name="GetCauHoiByKyKT">
         <arguments>
-          <storedProcedureHasArguments Id="41d9ef37-93ae-4f32-84db-0a0a8e3699f0">
-            <argument Id="e65087dd-20c8-416d-938a-7db2487a84a0" name="makykt" virtualColumnType="String" />
+          <storedProcedureHasArguments Id="8e82c7c6-a9b2-4e15-ae88-3681f11120fd">
+            <argument Id="fed7655d-d313-4093-9c1a-d05e585f5203" name="makykt" virtualColumnType="String" />
           </storedProcedureHasArguments>
-          <storedProcedureHasArguments Id="dccf2028-64ce-473a-84ec-b8b84994fef5">
-            <argument Id="8a36dcd9-ff1d-4079-8516-5b4f7f9f1457" name="lop" virtualColumnType="String" />
+          <storedProcedureHasArguments Id="b492db03-21d8-49bb-8fd5-ab1b1272e180">
+            <argument Id="680491e3-0f06-43df-b907-1246b86623a2" name="lop" virtualColumnType="String" />
           </storedProcedureHasArguments>
         </arguments>
       </storedProcedure>
     </dataBaseObjectModelHasStoredProcedures>
-    <dataBaseObjectModelHasStoredProcedures Id="48b17254-f0a6-421d-b5fd-31660e7e2f2b">
-      <storedProcedure Id="4ff96424-d95a-4fdd-9154-44a28a29d055" name="GetCauHoiHuyenByKyKT">
+    <dataBaseObjectModelHasStoredProcedures Id="b155700a-bd58-4563-8a32-d23bb7280241">
+      <storedProcedure Id="8476c7dd-b535-46e8-bba3-84927574d192" name="GetCauHoiHuyenByKyKT">
         <arguments>
-          <storedProcedureHasArguments Id="3760cbab-285d-4c61-b9e4-0e02f5e590e4">
-            <argument Id="f58a8a69-82bf-450e-9777-5ab91e664db4" name="makykt" virtualColumnType="String" />
+          <storedProcedureHasArguments Id="335d205f-24d0-4426-8475-9fdd93fd53f8">
+            <argument Id="9792de2a-1317-49c1-abe8-6148201d6806" name="makykt" virtualColumnType="String" />
           </storedProcedureHasArguments>
-          <storedProcedureHasArguments Id="40438858-bc81-46bc-8c90-fdb0d2088303">
-            <argument Id="2b24ec67-6e99-47f5-a791-69b882a12e3d" name="lop" virtualColumnType="String" />
+          <storedProcedureHasArguments Id="0ac9ec8d-20d2-498c-a21d-c9c9366a8453">
+            <argument Id="12ee7a63-3548-4ed1-a584-618ef17b0274" name="lop" virtualColumnType="String" />
           </storedProcedureHasArguments>
         </arguments>
       </storedProcedure>
     </dataBaseObjectModelHasStoredProcedures>
-    <dataBaseObjectModelHasStoredProcedures Id="030ad1e8-321d-452d-ae15-c6d3ccb1421d">
-      <storedProcedure Id="41f82f61-6e2b-497a-9f33-c4171b4dd39a" name="GetDataBangDiem">
+    <dataBaseObjectModelHasStoredProcedures Id="51c9fccf-9c8d-4494-8c5b-f7b666c354c3">
+      <storedProcedure Id="2b22eebe-1112-4f5d-93ec-d61435c5a40e" name="GetDataBangDiem">
         <arguments>
-          <storedProcedureHasArguments Id="1f817cba-631e-4556-b981-8d50c98b7fe8">
-            <argument Id="1f09914f-6489-411a-a289-582d3115f8ea" name="matruong" virtualColumnType="String" />
+          <storedProcedureHasArguments Id="71c188cf-7cb8-450b-bfa3-73857d334bfb">
+            <argument Id="b5bc0650-78ee-4e56-8836-50dc2fd01253" name="matruong" virtualColumnType="String" />
           </storedProcedureHasArguments>
-          <storedProcedureHasArguments Id="ac38f5e2-c5f7-4210-a549-a0eaa7be4653">
-            <argument Id="78abfcec-5964-4344-bd01-fe9b9495020d" name="tentaikhoangv" virtualColumnType="String" />
+          <storedProcedureHasArguments Id="664046bd-6167-4f37-991f-d215059ca109">
+            <argument Id="286f1805-ea3f-448b-839e-adad601507b3" name="tentaikhoangv" virtualColumnType="String" />
           </storedProcedureHasArguments>
-          <storedProcedureHasArguments Id="7e929ffc-1cd3-4d9f-adf1-6ef8c1fcae3c">
-            <argument Id="ad110e62-43ac-454c-9a54-50ac42cdbe0c" name="lop" virtualColumnType="String" />
+          <storedProcedureHasArguments Id="550463da-3723-4e8e-8d03-801f2e4bdb8e">
+            <argument Id="8c579b83-b3b9-46c5-ad7b-375f50cad540" name="lop" virtualColumnType="String" />
           </storedProcedureHasArguments>
         </arguments>
       </storedProcedure>
     </dataBaseObjectModelHasStoredProcedures>
-    <dataBaseObjectModelHasStoredProcedures Id="5b2589a6-0a1a-49a2-a97a-034c7818423c">
-      <storedProcedure Id="7a863f1e-0e7a-4637-99c5-a5da010bb54e" name="LamBaiLai">
+    <dataBaseObjectModelHasStoredProcedures Id="599d00b5-79b1-40be-9ba7-23b3568839bb">
+      <storedProcedure Id="e97b031f-6167-4609-8152-462589654bf5" name="LamBaiLai">
         <arguments>
-          <storedProcedureHasArguments Id="91978046-a714-4311-bc0a-58542c05bc52">
-            <argument Id="5422323f-fbf0-4014-9c6f-f134269b7006" name="mabangdiem" columnType="Int32" virtualColumnType="Int32" />
+          <storedProcedureHasArguments Id="bfb75a61-0ff9-46fd-b7fa-dfe84cee5703">
+            <argument Id="7a14abae-ed33-4b8f-bbdc-892cfe79d594" name="mabangdiem" columnType="Int32" virtualColumnType="Int32" />
           </storedProcedureHasArguments>
         </arguments>
       </storedProcedure>
     </dataBaseObjectModelHasStoredProcedures>
-    <dataBaseObjectModelHasStoredProcedures Id="1ef70f24-8dca-4295-a5a8-9f781f377524">
-      <storedProcedure Id="3f03413e-0352-427b-8922-9e49f73ea478" name="XoaDiem">
+    <dataBaseObjectModelHasStoredProcedures Id="7815576c-d338-4b47-8c24-68669ff787f2">
+      <storedProcedure Id="f8554187-c9fb-44af-a8c3-88b197e7447d" name="XoaDiem">
         <arguments>
-          <storedProcedureHasArguments Id="b82b5198-8ef5-49be-8f17-29ac235b66c2">
-            <argument Id="80ab1506-0bbf-41f8-a158-4671bc6c804d" name="mabangdiem" columnType="Int32" virtualColumnType="Int32" />
+          <storedProcedureHasArguments Id="de3be424-a3ab-49e4-9b6f-b8814c146f9f">
+            <argument Id="58fb2788-daeb-42fe-a5a8-c7fe44cd2063" name="mabangdiem" columnType="Int32" virtualColumnType="Int32" />
           </storedProcedureHasArguments>
         </arguments>
       </storedProcedure>
     </dataBaseObjectModelHasStoredProcedures>
-    <dataBaseObjectModelHasStoredProcedures Id="ae8282bd-4582-47a4-bfd0-3c843d0de8ff">
-      <storedProcedure Id="a24cc9f6-e9e8-403a-be4b-450cacaa6665" name="XoaDiemHuyen">
+    <dataBaseObjectModelHasStoredProcedures Id="754e1d03-c40e-434f-a4b5-8e0034261d92">
+      <storedProcedure Id="0913e4eb-8198-4582-8d7b-e20be50475ac" name="XoaDiemHuyen">
         <arguments>
-          <storedProcedureHasArguments Id="b59ff972-d551-41d1-89ff-242076a24b29">
-            <argument Id="08a31843-3aab-409e-9cd2-30235c904627" name="mabangdiem" columnType="Int32" virtualColumnType="Int32" />
+          <storedProcedureHasArguments Id="00b69890-73c1-4f7f-912f-e655d5847136">
+            <argument Id="2f0db999-5f50-4d2f-bea0-407775a958c6" name="mabangdiem" columnType="Int32" virtualColumnType="Int32" />
           </storedProcedureHasArguments>
         </arguments>
       </storedProcedure>
     </dataBaseObjectModelHasStoredProcedures>
-    <dataBaseObjectModelHasStoredProcedures Id="0fd20edd-b757-4586-8308-2430ed3287e7">
-      <storedProcedure Id="ee6a9f94-6e06-45a0-8746-688529f728ca" name="GetBangDiemByGV_MaKyKT_pro">
+    <dataBaseObjectModelHasStoredProcedures Id="2d226a69-a73b-4db1-923c-af1337c35d4e">
+      <storedProcedure Id="62730535-87e6-423e-a466-e456a0adea82" name="GetBangDiemByGV_pro">
         <arguments>
-          <storedProcedureHasArguments Id="1e957a14-a1a9-4e8c-ba3f-d9c0fd98a5d5">
-            <argument Id="fbb32bb7-7104-473b-a078-5b58034d8236" name="tenTaiKhoan" virtualColumnType="String" />
+          <storedProcedureHasArguments Id="a5c188f0-887d-42a8-a808-7ffe3876ea97">
+            <argument Id="f2c95788-38ce-457a-ac67-6d92ec99dfc4" name="tenTaiKhoan" virtualColumnType="String" />
           </storedProcedureHasArguments>
-          <storedProcedureHasArguments Id="3006b1bd-5803-4e60-8fb5-b84179d42c17">
-            <argument Id="24d5db44-384d-4a37-b660-f82c48a00413" name="makykt" virtualColumnType="String" />
+          <storedProcedureHasArguments Id="473b48a0-32b8-4f6c-bf42-6146870aa81a">
+            <argument Id="e7a8a501-98cc-4d6e-bbf1-24dd0e33f86b" name="matruong" virtualColumnType="String" />
           </storedProcedureHasArguments>
         </arguments>
       </storedProcedure>
     </dataBaseObjectModelHasStoredProcedures>
-    <dataBaseObjectModelHasStoredProcedures Id="5cf03245-c3f0-45a6-b2f8-4a1d97df6419">
-      <storedProcedure Id="6c609ac5-5344-4bdb-8409-84413703ce21" name="GetBangDiemByLop_MaKyKT_pro">
+    <dataBaseObjectModelHasStoredProcedures Id="8a41d637-fa42-4be3-98df-2533cb5cbb97">
+      <storedProcedure Id="0de22d3e-7e88-47bc-aa17-d1500d996bdf" name="GetBangDiemByGV_MaKyKT_pro">
         <arguments>
-          <storedProcedureHasArguments Id="e9953d36-dbab-41e8-91a8-944cbf1f50a1">
-            <argument Id="e81c693c-ff3c-460e-9494-390960836fb5" name="tenLop" virtualColumnType="String" />
+          <storedProcedureHasArguments Id="aa904686-6ede-4501-a563-e28df14f1b32">
+            <argument Id="38198bb3-6578-42a9-8570-22c2d6d28e71" name="tenTaiKhoan" virtualColumnType="String" />
           </storedProcedureHasArguments>
-          <storedProcedureHasArguments Id="adad8862-532e-4df1-8583-c95c2016bf2b">
-            <argument Id="973694f0-c46c-4690-9c7b-53ea3f517964" name="makykt" virtualColumnType="String" />
+          <storedProcedureHasArguments Id="3bf2330a-082c-46f9-bcc5-df01de3212ba">
+            <argument Id="d9a1f586-02ca-4e4b-9407-cb9f697448cc" name="makykt" virtualColumnType="String" />
           </storedProcedureHasArguments>
         </arguments>
       </storedProcedure>
     </dataBaseObjectModelHasStoredProcedures>
-    <dataBaseObjectModelHasStoredProcedures Id="ec34dff0-6433-437c-9c8c-e534f9a4b504">
-      <storedProcedure Id="8b43c3a3-5f0c-4049-aedd-e72edfc1fce0" name="GetBangDiemByGV_pro">
+    <dataBaseObjectModelHasStoredProcedures Id="6c0249bf-ffa9-4a7a-afdf-1745803e26cf">
+      <storedProcedure Id="bf36f981-7ef0-4501-8694-6d8b9f55d7a0" name="GetBangDiemByLop_MaKyKT_pro">
         <arguments>
-          <storedProcedureHasArguments Id="b55ff74a-26c3-4161-9047-61a30230cefd">
-            <argument Id="993d1dbf-efab-4f6f-a1da-8ca47678c0fa" name="tenTaiKhoan" virtualColumnType="String" />
+          <storedProcedureHasArguments Id="2a279c73-40a0-4950-936c-d2c0053b8071">
+            <argument Id="5c8b3c1d-92bf-4efd-a9dd-a1cb407fd047" name="tenLop" virtualColumnType="String" />
           </storedProcedureHasArguments>
-          <storedProcedureHasArguments Id="53c44862-de3a-4222-873a-b55cc3ef61fd">
-            <argument Id="459c56a3-a5ee-4745-bc82-9a55f4c58e32" name="matruong" virtualColumnType="String" />
+          <storedProcedureHasArguments Id="562a195c-0adb-4142-8e4d-5177b44791bc">
+            <argument Id="1e74e573-10c2-4f9c-826a-78c568948318" name="makykt" virtualColumnType="String" />
           </storedProcedureHasArguments>
         </arguments>
       </storedProcedure>
     </dataBaseObjectModelHasStoredProcedures>
-    <dataBaseObjectModelHasStoredProcedures Id="4649cfd6-f660-4d25-ad06-89a7d5c0bb31">
-      <storedProcedure Id="87558106-776f-441a-bbe4-c70bcefe061b" name="GetCauHoiByKyKT2">
+    <dataBaseObjectModelHasStoredProcedures Id="c4470bbe-a503-45e8-b5c1-1c040f9c6008">
+      <storedProcedure Id="6d636402-5568-429a-b95c-8231fabc6366" name="GetCauHoiByKyKT2">
         <arguments>
-          <storedProcedureHasArguments Id="ab3b4bac-e024-4c19-a2bf-bef81a7b917c">
-            <argument Id="8a5324b4-4de0-4d8c-9865-16152bdeb098" name="makykt" virtualColumnType="String" />
+          <storedProcedureHasArguments Id="388484de-189e-494c-8503-42d34bcdfab7">
+            <argument Id="4329cba9-eb10-4909-9ae5-f1429413f6ee" name="makykt" virtualColumnType="String" />
           </storedProcedureHasArguments>
-          <storedProcedureHasArguments Id="8b90218b-dce9-464f-bab6-f7c13140d340">
-            <argument Id="25140baf-bd79-4621-8cf0-7ea3e1c575dc" name="lop" virtualColumnType="String" />
+          <storedProcedureHasArguments Id="10705037-da64-46ac-b967-8afd56530545">
+            <argument Id="82f71d87-1b96-4214-b35c-fc2d0f36f6e0" name="lop" virtualColumnType="String" />
           </storedProcedureHasArguments>
         </arguments>
       </storedProcedure>
     </dataBaseObjectModelHasStoredProcedures>
-    <dataBaseObjectModelHasStoredProcedures Id="1f09010d-46db-4bd7-92c2-af97bafee568">
-      <storedProcedure Id="e134a4e4-c6b3-4301-ba89-c6a492884833" name="GetKyKTbyHocSinh">
+    <dataBaseObjectModelHasStoredProcedures Id="d0bcbe3a-f238-447e-a0e7-c03c5eb1c822">
+      <storedProcedure Id="71fc7b4f-606c-4fa2-a160-ea790a36424d" name="GetKyKTbyHocSinh">
         <generalXpObject>
-          <storedProcedureReferencesGeneralXpObject Id="594ece31-894d-45f4-bc0d-11ca47118ce3">
-            <resultXpObjectMoniker Id="8609e588-ff24-483e-b4aa-3f7342015ac9" />
+          <storedProcedureReferencesGeneralXpObject Id="8066e20f-7c55-44de-8262-b0baf7767215">
+            <resultXpObjectMoniker Id="0a9f1027-1a88-40a8-8917-78f868a437ec" />
           </storedProcedureReferencesGeneralXpObject>
         </generalXpObject>
         <arguments>
-          <storedProcedureHasArguments Id="2c0d2735-c5ec-4e07-b7a1-5ce69cfa175f">
-            <argument Id="bdec1d33-ce00-4ae1-a69c-c3a4708345a7" name="mahocsinh" columnType="Int32" virtualColumnType="Int32" />
+          <storedProcedureHasArguments Id="14ae4c87-db4a-4d25-b27d-cfbfec2f5310">
+            <argument Id="ed1b5eab-e2b2-4cd1-b9ca-56db9563e875" name="mahocsinh" columnType="Int32" virtualColumnType="Int32" />
           </storedProcedureHasArguments>
-          <storedProcedureHasArguments Id="ae8d6a48-ed6d-45fe-870d-486889d2452c">
-            <argument Id="ba7c171c-cd19-4916-b8ab-190c208080fe" name="matruong" virtualColumnType="String" />
+          <storedProcedureHasArguments Id="cb773728-33de-481c-b864-99d380afd4cd">
+            <argument Id="e8400cd4-57fc-4802-8739-5194737020aa" name="matruong" virtualColumnType="String" />
           </storedProcedureHasArguments>
         </arguments>
       </storedProcedure>
     </dataBaseObjectModelHasStoredProcedures>
-    <dataBaseObjectModelHasStoredProcedures Id="2448c11a-5b17-465b-9ebc-5703d9ccba73">
-      <storedProcedure Id="936d22b0-da8d-4a99-bfe5-c533fb7ea462" name="GetChiTietBangDiemByHS_TenKyKT">
+    <dataBaseObjectModelHasStoredProcedures Id="5a2ce590-6f03-4ce5-9e1c-9b12d2493ba6">
+      <storedProcedure Id="0b7bc194-01b9-4723-a2f5-016ca035f9c5" name="GetChiTietBangDiemByHS_TenKyKT">
         <generalXpObject>
-          <storedProcedureReferencesGeneralXpObject Id="9d384f7e-8d48-4155-9cbb-3306508eefc5">
-            <resultXpObjectMoniker Id="c0106271-93bb-4418-8401-79a3b0b97c48" />
+          <storedProcedureReferencesGeneralXpObject Id="1d03df9e-79a7-480f-a12c-d299a772cac8">
+            <resultXpObjectMoniker Id="3cca67c7-6682-48cb-8b29-5d4e2a10ebbe" />
           </storedProcedureReferencesGeneralXpObject>
         </generalXpObject>
         <arguments>
-          <storedProcedureHasArguments Id="3584fae5-1266-47a3-8821-bc2ecd9b48e7">
-            <argument Id="efb5bcd9-388c-4d80-81b4-f3dafeba2b4f" name="maHocSinh" columnType="Int32" virtualColumnType="Int32" />
+          <storedProcedureHasArguments Id="c8232130-50f2-40c9-b9a2-fea80f57de55">
+            <argument Id="ff0ed1b3-dd45-4699-9ec4-a7752485a08e" name="maHocSinh" columnType="Int32" virtualColumnType="Int32" />
           </storedProcedureHasArguments>
-          <storedProcedureHasArguments Id="8c31331d-369a-4896-b2e5-862c20aa167e">
-            <argument Id="f75d763c-e627-4b18-9a72-b10c0aed693e" name="tenKyKT" virtualColumnType="String" />
-          </storedProcedureHasArguments>
-        </arguments>
-      </storedProcedure>
-    </dataBaseObjectModelHasStoredProcedures>
-    <dataBaseObjectModelHasStoredProcedures Id="8ba21534-1118-4594-92b0-0513e8714b40">
-      <storedProcedure Id="14867aa2-937b-40d6-9340-d4b6a778331c" name="GetBaiLamByLop_MaKyKT_pro">
-        <arguments>
-          <storedProcedureHasArguments Id="3c311882-785a-4f4f-b620-4c068b8fffb4">
-            <argument Id="c2dd0439-282f-4086-a0f6-c45abbfb992b" name="tenLop" virtualColumnType="String" />
-          </storedProcedureHasArguments>
-          <storedProcedureHasArguments Id="a0440799-3b9e-4ea4-831b-cafa7d46bee5">
-            <argument Id="6aa6071e-fd45-4d26-9049-f977fc88b34b" name="makykt" virtualColumnType="String" />
+          <storedProcedureHasArguments Id="697ccef2-a12b-4f00-a6ad-ae421ea66024">
+            <argument Id="65cf5cd4-4b90-4bb5-915a-6348465005fd" name="tenKyKT" virtualColumnType="String" />
           </storedProcedureHasArguments>
         </arguments>
       </storedProcedure>
     </dataBaseObjectModelHasStoredProcedures>
-    <dataBaseObjectModelHasStoredProcedures Id="f2f49e1f-3107-480d-857b-9d6fc7bcdef5">
-      <storedProcedure Id="96abb880-10fb-4f5f-b3a4-1a5b7faf6b59" name="GetBaiLamByGV_MaKyKT_pro">
+    <dataBaseObjectModelHasStoredProcedures Id="1c6eab2c-a9c1-40e4-9a79-9c8984aa8714">
+      <storedProcedure Id="2133375f-4493-4be8-920a-2e4d85f4bde3" name="GetBaiLamByLop_MaKyKT_pro">
         <arguments>
-          <storedProcedureHasArguments Id="8a37d1a3-84ea-4826-b775-c6366250907a">
-            <argument Id="53d4d982-a962-406f-96fe-c02cf10f60b6" name="tenTaiKhoan" virtualColumnType="String" />
+          <storedProcedureHasArguments Id="943ad1d4-f848-4b13-b083-2dd435fa5ad1">
+            <argument Id="644b7329-f5b5-42b3-9197-4cdd1a2f70fb" name="tenLop" virtualColumnType="String" />
           </storedProcedureHasArguments>
-          <storedProcedureHasArguments Id="7c0da45a-691a-4a54-aed7-ee1c262365a0">
-            <argument Id="0d7c012a-63dc-476f-9b43-99d6acdf165d" name="makykt" virtualColumnType="String" />
+          <storedProcedureHasArguments Id="40379079-c4ad-4441-8c67-328eb7999ac5">
+            <argument Id="f41d1f36-8f38-4834-a93f-75528f505e29" name="makykt" virtualColumnType="String" />
           </storedProcedureHasArguments>
         </arguments>
       </storedProcedure>
     </dataBaseObjectModelHasStoredProcedures>
-    <dataBaseObjectModelHasStoredProcedures Id="9fc6b048-93ef-4da9-88a5-99b9ae23020a">
-      <storedProcedure Id="9adee5aa-84bf-48b9-abf0-c58f38f46900" name="TinhDiemBaiLamTuLuan_byLop_pro">
+    <dataBaseObjectModelHasStoredProcedures Id="738f3d80-08ce-48ca-b0ea-3070262d6ede">
+      <storedProcedure Id="cfd723f7-97ec-4a6c-b0f8-8769c41a7922" name="GetBaiLamByGV_MaKyKT_pro">
         <arguments>
-          <storedProcedureHasArguments Id="cfb82fac-1b7e-4113-b7b9-be95249c1051">
-            <argument Id="acb0ffd5-7611-403f-9c5b-ff9f765489d1" name="KyKTId" virtualColumnType="String" />
+          <storedProcedureHasArguments Id="06c69808-6052-4406-9bc7-87fac04c5453">
+            <argument Id="cde6792e-f3f9-4e71-9a9c-c86b0bcf6498" name="tenTaiKhoan" virtualColumnType="String" />
           </storedProcedureHasArguments>
-          <storedProcedureHasArguments Id="6ec0a52c-011e-414e-92d6-b34965aa5f02">
-            <argument Id="57436b52-47d6-4d8e-91fb-59a75bdca538" name="Lop" virtualColumnType="String" />
+          <storedProcedureHasArguments Id="375c0a40-9c09-4d9a-bb9f-d9f25f3374f7">
+            <argument Id="18f02d86-6947-4fc0-9cee-ff5439e0b1ca" name="makykt" virtualColumnType="String" />
           </storedProcedureHasArguments>
         </arguments>
       </storedProcedure>
     </dataBaseObjectModelHasStoredProcedures>
-    <dataBaseObjectModelHasStoredProcedures Id="264007e2-a893-45c5-ba33-ffdc6cf30c32">
-      <storedProcedure Id="6b6e17b8-7cc5-4f46-b21f-f09e712ec830" name="GetBoCauHoi_byMaCauHoi_pro">
+    <dataBaseObjectModelHasStoredProcedures Id="6ec1f236-6bd0-438a-b9f8-78d957b39236">
+      <storedProcedure Id="c3494858-8c1c-4173-a777-90321034330c" name="TinhDiemBaiLamTuLuan_pro">
         <arguments>
-          <storedProcedureHasArguments Id="0fd745dd-690c-4368-bca7-87328a158b93">
-            <argument Id="a6442e7d-a09e-4e68-a288-bbb7485fb764" name="maCauHoi" virtualColumnType="String" />
+          <storedProcedureHasArguments Id="a188e824-b0bf-4b7a-8835-7bf7a792bff8">
+            <argument Id="e66c397a-69ed-4d1d-8804-9e705527ad2b" name="KyKTId" virtualColumnType="String" />
+          </storedProcedureHasArguments>
+          <storedProcedureHasArguments Id="f90e67da-e5a9-4eb4-93bf-652071375fd0">
+            <argument Id="029ca91a-a92e-4476-9312-0dac94c78a21" name="Lop" virtualColumnType="String" />
+          </storedProcedureHasArguments>
+        </arguments>
+      </storedProcedure>
+    </dataBaseObjectModelHasStoredProcedures>
+    <dataBaseObjectModelHasStoredProcedures Id="0a230cb0-b9c3-4e75-aa97-8add4ad15f9f">
+      <storedProcedure Id="2d8cd968-7954-4c5e-8b2b-75ac481ba912" name="TinhDiemBaiLamTuLuan_byLop_pro">
+        <arguments>
+          <storedProcedureHasArguments Id="4afa39fe-85c8-4427-a181-8b12a4acdd83">
+            <argument Id="cbfb350a-0d46-472c-9992-497d41b78e1d" name="KyKTId" virtualColumnType="String" />
+          </storedProcedureHasArguments>
+          <storedProcedureHasArguments Id="29eb4e13-c4db-472d-a7d2-0263cb470b6e">
+            <argument Id="d128ed9e-fbb6-4deb-8da7-76a062026a12" name="Lop" virtualColumnType="String" />
+          </storedProcedureHasArguments>
+        </arguments>
+      </storedProcedure>
+    </dataBaseObjectModelHasStoredProcedures>
+    <dataBaseObjectModelHasStoredProcedures Id="4822c454-377c-43d9-9b94-694ff67ec533">
+      <storedProcedure Id="5f18b0f8-68ac-44f4-b443-0f08a0c5b4f1" name="GetBoCauHoi_byMaCauHoi_pro">
+        <arguments>
+          <storedProcedureHasArguments Id="17703836-abde-4386-befb-e0508f2fe03a">
+            <argument Id="10e09474-ce6b-4c09-ae55-8d5ed7e8df3f" name="maCauHoi" virtualColumnType="String" />
+          </storedProcedureHasArguments>
+        </arguments>
+      </storedProcedure>
+    </dataBaseObjectModelHasStoredProcedures>
+    <dataBaseObjectModelHasStoredProcedures Id="db26be2b-bd9d-44aa-81e8-ba5f5143d379">
+      <storedProcedure Id="66344e61-7e67-4c37-86ad-ff49482dfce2" name="XuLyNamHocMoi">
+        <arguments>
+          <storedProcedureHasArguments Id="2077475a-9632-4054-91c1-1d1fe802298e">
+            <argument Id="ad3ba183-c1e0-4cda-b910-716cf4d9355e" name="bak" columnType="Boolean" virtualColumnType="Boolean" />
+          </storedProcedureHasArguments>
+          <storedProcedureHasArguments Id="d1da9f39-92fa-47c0-963c-d8f32934c1e0">
+            <argument Id="779581f1-b893-4690-9171-dc604f7eaf3c" name="namhoc" virtualColumnType="String" />
+          </storedProcedureHasArguments>
+        </arguments>
+      </storedProcedure>
+    </dataBaseObjectModelHasStoredProcedures>
+    <dataBaseObjectModelHasStoredProcedures Id="5a30177d-b1f8-4992-8a86-941d132a3bd0">
+      <storedProcedure Id="2ca8b228-20b6-427f-ae96-455ede38df15" name="myProcedure">
+        <arguments>
+          <storedProcedureHasArguments Id="1848699c-1209-4204-8750-01ff047fb5fb">
+            <argument Id="7e35e623-aaa3-4185-8aab-ce2ca2d4149c" name="param1" columnType="Int32" virtualColumnType="Int32" />
+          </storedProcedureHasArguments>
+          <storedProcedureHasArguments Id="93aeb09e-79c0-4189-b5b2-88edfed0a3d4">
+            <argument Id="29bd3a4e-1e45-4d2a-821f-e7cc5cd6bb67" name="param2" columnType="Int32" virtualColumnType="Int32" />
           </storedProcedureHasArguments>
         </arguments>
       </storedProcedure>
     </dataBaseObjectModelHasStoredProcedures>
   </storedProcedures>
   <classes>
-    <dataBaseObjectModelHasClasses Id="f0b7e19e-239c-4b1e-b4be-ab261c3ba18f">
-      <xpObject Id="f478978b-f11b-4cc6-8cc3-b242ea882cf1" name="tblBangDiem" baseClass="XPLiteObject" userFileName="tblBangDiem" designerFileName="tblBangDiem.Designer" className="tblBangDiem" initialName="tblBangDiem" virtualBaseClass="XPLiteObject" persistent="tblBangDiem" virtualName="tblBangDiem">
+    <dataBaseObjectModelHasClasses Id="b72c17ba-79c4-48e8-8547-440c64498d60">
+      <xpObject Id="4d171814-fa5e-44c3-a9d5-dc1025d8e53b" name="tblBangDiem" baseClass="XPLiteObject" userFileName="tblBangDiem" designerFileName="tblBangDiem.Designer" className="tblBangDiem" initialName="tblBangDiem" virtualBaseClass="XPLiteObject" persistent="tblBangDiem" virtualName="tblBangDiem">
         <fields>
-          <generalXpObjectHasFields Id="92af4fce-25a5-4958-8ae6-c30513fc4b0a">
-            <field Id="3e5e05d2-337f-41d8-816e-ea56c7098ba6" name="MaBangDiem" columnType="Int32" initialName="MaBangDiem" key="true" isIdentity="true" persistent="MaBangDiem" virtualColumnType="Int32" delayedUpdateModifiedOnly="false" />
+          <generalXpObjectHasFields Id="c6394efa-97e4-4217-b701-ec659cac9267">
+            <field Id="e6d22cfd-0f43-4de3-817e-e4d0df96f4c8" name="MaBangDiem" columnType="Int32" initialName="MaBangDiem" key="true" isIdentity="true" persistent="MaBangDiem" virtualColumnType="Int32" delayedUpdateModifiedOnly="false" />
           </generalXpObjectHasFields>
-          <generalXpObjectHasFields Id="9cc2e225-c15d-4183-9587-de47ced08532">
-            <field Id="269f9796-173d-42f3-ba33-3ad108b3ce1b" name="Diem" columnType="Double" initialName="Diem" persistent="Diem" virtualColumnType="Double" delayedUpdateModifiedOnly="false" />
+          <generalXpObjectHasFields Id="fa4dd79c-0a46-450b-9fbd-64302eff4c19">
+            <field Id="53e0c542-8498-4ef3-af08-250f0ca1c910" name="Diem" columnType="Double" initialName="Diem" persistent="Diem" virtualColumnType="Double" delayedUpdateModifiedOnly="false" />
           </generalXpObjectHasFields>
-          <generalXpObjectHasFields Id="a50ba82d-4584-4960-9e4f-faf0da7ae55f">
-            <field Id="bd31b7b7-4c6f-4198-b4b4-b088bddb811c" name="ThoiGianConLai" columnType="Int32" initialName="ThoiGianConLai" persistent="ThoiGianConLai" virtualColumnType="Int32" delayedUpdateModifiedOnly="false" />
+          <generalXpObjectHasFields Id="8c185c56-fc44-4c0c-8095-bcac7c31cca5">
+            <field Id="6fdabff1-8a5f-429c-b323-1b0ae5ba3da9" name="ThoiGianConLai" columnType="Int32" initialName="ThoiGianConLai" persistent="ThoiGianConLai" virtualColumnType="Int32" delayedUpdateModifiedOnly="false" />
           </generalXpObjectHasFields>
-          <generalXpObjectHasFields Id="a6d91220-73f5-4a9c-9997-bbc06985e0e4">
-            <field Id="b34784b7-09c1-4488-93ba-7f6353cab5f0" name="TenMayTinh" initialName="TenMayTinh" persistent="TenMayTinh" virtualColumnType="String" delayedUpdateModifiedOnly="false" />
+          <generalXpObjectHasFields Id="cf526f88-c986-4037-a1dd-45ca58662137">
+            <field Id="598c30de-95c6-4a8b-a73a-45d2ca03d2a6" name="TenMayTinh" initialName="TenMayTinh" persistent="TenMayTinh" virtualColumnType="String" delayedUpdateModifiedOnly="false" />
           </generalXpObjectHasFields>
-          <generalXpObjectHasFields Id="8e08a8be-88f2-4062-a623-3b4a2fea84d9">
-            <field Id="f7377275-eee5-4cfc-a4b5-9b9857eaeb92" name="SoLanLamBai" columnType="Int32" initialName="SoLanLamBai" persistent="SoLanLamBai" virtualColumnType="Int32" delayedUpdateModifiedOnly="false" />
+          <generalXpObjectHasFields Id="f8a87484-4a0a-430c-a33b-d4296224cd01">
+            <field Id="637b6af7-e0a0-4a37-9923-33b2ea53eeab" name="SoLanLamBai" columnType="Int32" initialName="SoLanLamBai" persistent="SoLanLamBai" virtualColumnType="Int32" delayedUpdateModifiedOnly="false" />
           </generalXpObjectHasFields>
-          <generalXpObjectHasFields Id="28fa5465-8b02-4671-971c-29f79c1b77c3">
-            <field Id="90475d69-ed8b-403f-8e3f-3a8cbe8a5ee8" name="DaHoanThanh" columnType="Boolean" initialName="DaHoanThanh" persistent="DaHoanThanh" virtualColumnType="Boolean" delayedUpdateModifiedOnly="false" defaultValue="Boolean#False" dbDefaultValue="((0))" />
+          <generalXpObjectHasFields Id="fd7ee3c1-1b3f-4efe-8a1b-6bb3f868c364">
+            <field Id="1c4f4577-5331-42df-a202-93223a63ade0" name="DaHoanThanh" columnType="Boolean" initialName="DaHoanThanh" persistent="DaHoanThanh" virtualColumnType="Boolean" delayedUpdateModifiedOnly="false" defaultValue="Boolean#False" dbDefaultValue="((0))" />
           </generalXpObjectHasFields>
-          <generalXpObjectHasFields Id="a8053d8a-93ba-4f44-85c9-6ac943af837a">
-            <field Id="766b66f1-e685-46b4-abfa-54f4b7607334" name="HocSinh" columnType="Int32" initialName="HocSinh" persistent="HocSinh" virtualColumnType="tblHocSinh" logicalType="tblHocSinh" delayedUpdateModifiedOnly="false" />
+          <generalXpObjectHasFields Id="85d3467c-3464-4d69-9fb2-cb11bc5ab59c">
+            <field Id="42baee47-6f64-44dd-be0e-cb3e2a4e3655" name="HocSinh" columnType="Int32" initialName="HocSinh" persistent="HocSinh" virtualColumnType="tblHocSinh" logicalType="tblHocSinh" delayedUpdateModifiedOnly="false" />
           </generalXpObjectHasFields>
-          <generalXpObjectHasFields Id="f6294ece-25d1-4f69-b1a1-e65485c8e991">
-            <field Id="2424e60a-2865-4de0-ab0f-230f0864a990" name="MaKyKT" columnType="Int32" initialName="MaKyKT" persistent="MaKyKT" virtualColumnType="tblKyKT" logicalType="tblKyKT" delayedUpdateModifiedOnly="false" />
+          <generalXpObjectHasFields Id="3d5c9007-5506-4bf6-ac85-2b838e37f55f">
+            <field Id="1037da27-4dff-4396-b8af-831968c601d1" name="MaKyKT" columnType="Int32" initialName="MaKyKT" persistent="MaKyKT" virtualColumnType="tblKyKT" logicalType="tblKyKT" delayedUpdateModifiedOnly="false" />
           </generalXpObjectHasFields>
         </fields>
         <saTargets>
-          <simpleAssociation Id="9005a650-497e-41c5-9e16-0c1eee0235fe" sourceCollectionName="tblChiTietBangDiems" name="tblChiTietBangDiemReferencestblBangDiem" targetFieldName="MaBangDiem">
-            <xpObjectMoniker Id="0a980bb0-286b-470e-b6c4-e6795d1bd6ad" />
+          <simpleAssociation Id="433c8534-af02-4fb4-a0fa-97a5f9a96eaf" sourceCollectionName="tblChiTietBangDiems" name="tblChiTietBangDiemReferencestblBangDiem" targetFieldName="MaBangDiem">
+            <xpObjectMoniker Id="04e3adbd-5081-4155-9cfa-679e1b9d2cdc" />
           </simpleAssociation>
         </saTargets>
         <collectionFields>
-          <xpObjectHasCollectionFields Id="77cf0bae-c431-4d80-a1ed-a0f6f0a41f06">
-            <collectionField Id="62b83bdf-f984-4071-8e58-ee1007389aa0" name="tblChiTietBangDiems" />
+          <xpObjectHasCollectionFields Id="c5409d4b-7ac0-42a3-825e-eb9dcb514afe">
+            <collectionField Id="d65abe2c-e9e1-4d8a-b0a8-7a4b6e62e261" name="tblChiTietBangDiems" />
           </xpObjectHasCollectionFields>
         </collectionFields>
       </xpObject>
     </dataBaseObjectModelHasClasses>
-    <dataBaseObjectModelHasClasses Id="111744ad-4e41-42c5-80a1-e9dd5828becf">
-      <xpObject Id="2dd80bf0-9161-4d8b-88d4-7bdeebca17af" name="tblBoCauHoi" baseClass="XPLiteObject" userFileName="tblBoCauHoi" designerFileName="tblBoCauHoi.Designer" className="tblBoCauHoi" initialName="tblBoCauHoi" virtualBaseClass="XPLiteObject" persistent="tblBoCauHoi" virtualName="tblBoCauHoi">
+    <dataBaseObjectModelHasClasses Id="5c3ff46e-ee79-4a9e-b206-e80030e811e9">
+      <xpObject Id="2195743b-e5d4-4c15-90ef-9ff6efb7cd3a" name="tblBoCauHoi" baseClass="XPLiteObject" userFileName="tblBoCauHoi" designerFileName="tblBoCauHoi.Designer" className="tblBoCauHoi" initialName="tblBoCauHoi" virtualBaseClass="XPLiteObject" persistent="tblBoCauHoi" virtualName="tblBoCauHoi">
         <fields>
-          <generalXpObjectHasFields Id="8197db6d-05cb-41fd-a737-aec85bfac473">
-            <field Id="b8813d1d-d4ef-4b50-95ff-5020410d1496" name="Id" columnType="Int32" initialName="Id" key="true" isIdentity="true" persistent="Id" virtualColumnType="Int32" delayedUpdateModifiedOnly="false" />
+          <generalXpObjectHasFields Id="a583fa9c-cdfa-4cbe-8600-669d13dd092a">
+            <field Id="8b76d822-0d0e-44fe-b4ff-2d357e0a8ac9" name="Id" columnType="Int32" initialName="Id" key="true" isIdentity="true" persistent="Id" virtualColumnType="Int32" delayedUpdateModifiedOnly="false" />
           </generalXpObjectHasFields>
-          <generalXpObjectHasFields Id="e4fa3c42-e3de-41d4-8951-d4d6417d0ef7">
-            <field Id="2ba47f15-ff76-4c79-8380-333a0ea56262" name="MaCauHoi" columnType="Int32" initialName="MaCauHoi" persistent="MaCauHoi" virtualColumnType="tblCauHoi" logicalType="tblCauHoi" delayedUpdateModifiedOnly="false" />
+          <generalXpObjectHasFields Id="8668e711-75a8-4272-b02c-f7280f235c07">
+            <field Id="eeb70eb0-37b8-4496-80d3-1ca0e15f3e36" name="MaCauHoi" columnType="Int32" initialName="MaCauHoi" persistent="MaCauHoi" virtualColumnType="tblCauHoi" logicalType="tblCauHoi" delayedUpdateModifiedOnly="false" />
           </generalXpObjectHasFields>
-          <generalXpObjectHasFields Id="4ea739ac-4ac1-463b-90c2-114fb3a7814e">
-            <field Id="33a5b59a-2099-4b5e-b0a4-17e177765719" name="MaKyKT" columnType="Int32" initialName="MaKyKT" persistent="MaKyKT" virtualColumnType="tblKyKT" logicalType="tblKyKT" delayedUpdateModifiedOnly="false" />
+          <generalXpObjectHasFields Id="72744935-2c7d-4a44-b6a2-7c866ec10da9">
+            <field Id="250a41c1-1062-465a-9f29-3637910f18ba" name="MaKyKT" columnType="Int32" initialName="MaKyKT" persistent="MaKyKT" virtualColumnType="tblKyKT" logicalType="tblKyKT" delayedUpdateModifiedOnly="false" />
           </generalXpObjectHasFields>
         </fields>
       </xpObject>
     </dataBaseObjectModelHasClasses>
-    <dataBaseObjectModelHasClasses Id="2f3d8a2f-5808-4ea6-89ef-df088a7230e2">
-      <xpObject Id="ef7bad61-5634-4757-af15-fafcc53de597" name="tblCauHoi" baseClass="XPLiteObject" userFileName="tblCauHoi" designerFileName="tblCauHoi.Designer" className="tblCauHoi" initialName="tblCauHoi" virtualBaseClass="XPLiteObject" persistent="tblCauHoi" virtualName="tblCauHoi">
+    <dataBaseObjectModelHasClasses Id="44b296be-4fd5-4e09-b22a-988bf34d5582">
+      <xpObject Id="e265c877-d12b-4fb5-b686-8d8da2efacde" name="tblCauHoi" baseClass="XPLiteObject" userFileName="tblCauHoi" designerFileName="tblCauHoi.Designer" className="tblCauHoi" initialName="tblCauHoi" virtualBaseClass="XPLiteObject" persistent="tblCauHoi" virtualName="tblCauHoi">
         <fields>
-          <generalXpObjectHasFields Id="d19b3ff7-cb15-4403-8ddd-95afd88d5264">
-            <field Id="f159a30e-e134-465d-8cd0-b922cfbf3f78" name="Id" columnType="Int32" initialName="Id" key="true" isIdentity="true" persistent="Id" virtualColumnType="Int32" delayedUpdateModifiedOnly="false" />
+          <generalXpObjectHasFields Id="6dec105f-a17e-49bd-9c7a-6a9f2cdd4ebc">
+            <field Id="09be8dfb-c780-4f46-9340-f3abaec68460" name="Id" columnType="Int32" initialName="Id" key="true" isIdentity="true" persistent="Id" virtualColumnType="Int32" delayedUpdateModifiedOnly="false" />
           </generalXpObjectHasFields>
-          <generalXpObjectHasFields Id="a9f5321e-c2c8-403d-bd90-06bf3e546b57">
-            <field Id="bd66a59a-3c64-4d8c-9f6c-bfaa94c7e477" name="NoiDung" initialName="NoiDung" persistent="NoiDung" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="Unlimited" />
+          <generalXpObjectHasFields Id="907e7dcf-c058-4820-a1a0-1f01139ea3ae">
+            <field Id="4fab9d40-23ee-4cf3-aac0-11ec3d36d9a2" name="NoiDung" initialName="NoiDung" persistent="NoiDung" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="Unlimited" />
           </generalXpObjectHasFields>
-          <generalXpObjectHasFields Id="f7fae373-a416-4b10-9a17-f5c081e92de7">
-            <field Id="974723d7-c464-419f-9f4e-a91c66223e6d" name="TraLoi1" initialName="TraLoi1" persistent="TraLoi1" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="Unlimited" />
+          <generalXpObjectHasFields Id="552383f1-0bce-4c76-8f29-bea14f3f3979">
+            <field Id="81833343-18fc-4c13-a87e-8ca024ca7092" name="TraLoi1" initialName="TraLoi1" persistent="TraLoi1" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="Unlimited" />
           </generalXpObjectHasFields>
-          <generalXpObjectHasFields Id="8e6e5a47-ee16-4e28-84c4-4a4f93b0ee0f">
-            <field Id="be8d6d35-2c3a-47c8-a89e-7547b135080a" name="TraLoi2" initialName="TraLoi2" persistent="TraLoi2" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="Unlimited" />
+          <generalXpObjectHasFields Id="21fe4b75-ab28-4913-a370-6d90752ec29b">
+            <field Id="a8d7c53b-bfa2-4236-a0a3-76b7188392be" name="TraLoi2" initialName="TraLoi2" persistent="TraLoi2" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="Unlimited" />
           </generalXpObjectHasFields>
-          <generalXpObjectHasFields Id="ff0cf4d6-bb5f-4927-9bc8-0355839e20d4">
-            <field Id="98f54224-1505-4dbe-a365-43111bcaef42" name="TraLoi3" initialName="TraLoi3" persistent="TraLoi3" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="Unlimited" />
+          <generalXpObjectHasFields Id="5df74cd5-4a44-496e-8c15-23ba9856c8dd">
+            <field Id="3efe14ff-f9ae-4bac-adc2-38607067b404" name="TraLoi3" initialName="TraLoi3" persistent="TraLoi3" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="Unlimited" />
           </generalXpObjectHasFields>
-          <generalXpObjectHasFields Id="a0f6a96b-3745-4093-88aa-f2cea5d4aa6e">
-            <field Id="fe6062d8-1b7f-4c40-a075-5ca1a8a0c37a" name="TraLoi4" initialName="TraLoi4" persistent="TraLoi4" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="Unlimited" />
+          <generalXpObjectHasFields Id="c013412a-00d8-4880-8f3a-8612460f1566">
+            <field Id="2fbc4af6-81f6-4853-86c6-f0f99944732b" name="TraLoi4" initialName="TraLoi4" persistent="TraLoi4" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="Unlimited" />
           </generalXpObjectHasFields>
-          <generalXpObjectHasFields Id="03248ecb-4509-474c-a1c5-09e3ac204a41">
-            <field Id="efd12b61-59df-4d5d-ac66-e50f5f3add30" name="TraLoi5" initialName="TraLoi5" persistent="TraLoi5" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="Unlimited" />
+          <generalXpObjectHasFields Id="73cc40f0-7018-4c3b-b378-96eaddf900e8">
+            <field Id="bd587dc1-dbe7-4e34-ad3a-797f23712689" name="TraLoi5" initialName="TraLoi5" persistent="TraLoi5" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="Unlimited" />
           </generalXpObjectHasFields>
-          <generalXpObjectHasFields Id="741c35e8-73d3-4b94-87c0-733f5a00c4ba">
-            <field Id="4d85d3d5-6ce1-4c8e-9e2a-f12129926c53" name="TraLoi6" initialName="TraLoi6" persistent="TraLoi6" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="Unlimited" />
+          <generalXpObjectHasFields Id="70166cd7-3d52-456d-b36b-feb7c50d1435">
+            <field Id="fd53f6cc-6e6c-40c0-b8a3-d6283c5444c1" name="TraLoi6" initialName="TraLoi6" persistent="TraLoi6" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="Unlimited" />
           </generalXpObjectHasFields>
-          <generalXpObjectHasFields Id="f86d2caa-0235-45dc-b493-cff5ccc6ab65">
-            <field Id="0e6529a9-38e2-4c79-8e65-4024e686fd10" name="TraLoi7" initialName="TraLoi7" persistent="TraLoi7" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="Unlimited" />
+          <generalXpObjectHasFields Id="c2b1e4e2-6bef-4f14-9b4c-2c1664a26e11">
+            <field Id="7899076b-fc94-4a39-afc6-d835ae86fbf6" name="TraLoi7" initialName="TraLoi7" persistent="TraLoi7" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="Unlimited" />
           </generalXpObjectHasFields>
-          <generalXpObjectHasFields Id="393a4f87-f268-48a9-910a-665e203b3a03">
-            <field Id="3b9ce63e-d95b-4d1d-a3c0-cf891c85f834" name="TraLoi8" initialName="TraLoi8" persistent="TraLoi8" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="Unlimited" />
+          <generalXpObjectHasFields Id="3929187d-fcd7-46ae-a0bd-bdbf66b62199">
+            <field Id="a0179784-d4f0-4749-898a-cc99d25ac6e5" name="TraLoi8" initialName="TraLoi8" persistent="TraLoi8" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="Unlimited" />
           </generalXpObjectHasFields>
-          <generalXpObjectHasFields Id="1672f5c2-abf4-4cda-83ec-21171b987972">
-            <field Id="54e40409-fc6d-46fa-be20-08ba4645fa5a" name="MaTruong" initialName="MaTruong" persistent="MaTruong" virtualColumnType="tblDSTruongTHCS" logicalType="tblDSTruongTHCS" delayedUpdateModifiedOnly="false" size="10" />
+          <generalXpObjectHasFields Id="814284cc-023c-4167-a0bb-68d227399e70">
+            <field Id="67e02a05-ee5f-40cf-9a73-0fa294aad427" name="MaTruong" initialName="MaTruong" persistent="MaTruong" virtualColumnType="tblDSTruongTHCS" logicalType="tblDSTruongTHCS" delayedUpdateModifiedOnly="false" size="10" />
           </generalXpObjectHasFields>
-          <generalXpObjectHasFields Id="0cb5f9b9-305e-464b-b159-ea43f6c2a9c0">
-            <field Id="f2b6f0ca-9e19-473a-a696-a9b97997f7b9" name="DapAn" initialName="DapAn" persistent="DapAn" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="Unlimited" />
+          <generalXpObjectHasFields Id="c77e6310-23d9-43da-b5da-68229f8c8c47">
+            <field Id="4af3bc7f-d081-4609-b0f8-c6dab0a5bfa3" name="DapAn" initialName="DapAn" persistent="DapAn" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="Unlimited" />
           </generalXpObjectHasFields>
-          <generalXpObjectHasFields Id="7e4b72ca-34a9-4eb4-924f-63b0b6e6d6c4">
-            <field Id="eb3c2991-e4b2-47ac-a887-8a979f57bec0" name="Lop" initialName="Lop" persistent="Lop" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="10" defaultValue="String#6" dbDefaultValue="((6))" />
+          <generalXpObjectHasFields Id="fa06708e-6f08-42c3-8b8b-176ff74e70f7">
+            <field Id="5447a111-e896-4c7c-9857-f20299cb7b28" name="Lop" initialName="Lop" persistent="Lop" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="10" defaultValue="String#6" dbDefaultValue="((6))" />
           </generalXpObjectHasFields>
-          <generalXpObjectHasFields Id="69ef2473-b364-4b7d-bde9-1a9c3152b608">
-            <field Id="08ddff09-f800-4a79-aa7d-93ac446b6fbe" name="quizType" columnType="Int16" initialName="quizType" persistent="quizType" virtualColumnType="Int16" delayedUpdateModifiedOnly="false" defaultValue="Int16#1" dbDefaultValue="((1))" />
+          <generalXpObjectHasFields Id="cf29a2b7-a1d4-44a1-90c1-1daf8a502ae1">
+            <field Id="60ec14e8-8733-4421-886c-1aa50f648b42" name="quizType" columnType="Int16" initialName="quizType" persistent="quizType" virtualColumnType="Int16" delayedUpdateModifiedOnly="false" defaultValue="Int16#1" dbDefaultValue="((1))" />
           </generalXpObjectHasFields>
-          <generalXpObjectHasFields Id="5b94e81c-6353-4476-96c9-beac27afed70">
-            <field Id="ecc8af99-1d24-4637-8544-62babc7715b1" name="NoiDungPicPath" initialName="NoiDungPicPath" persistent="NoiDungPicPath" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="Unlimited" />
+          <generalXpObjectHasFields Id="4e855df9-2656-444b-a7c7-f6236f8e39e4">
+            <field Id="73cf0707-1dbf-4123-9466-b32827214555" name="NoiDungPicPath" initialName="NoiDungPicPath" persistent="NoiDungPicPath" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="Unlimited" />
           </generalXpObjectHasFields>
-          <generalXpObjectHasFields Id="b2285370-ebd5-4a13-99b4-9dde2378d797">
-            <field Id="5826573b-3140-45c4-99d9-6e172db31f87" name="TraLoi1PicPath" initialName="TraLoi1PicPath" persistent="TraLoi1PicPath" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="Unlimited" />
+          <generalXpObjectHasFields Id="fd7f7ea3-0a7e-4caa-bd59-6ebc04af31c5">
+            <field Id="526e4096-286f-422f-a688-595214aaad4b" name="TraLoi1PicPath" initialName="TraLoi1PicPath" persistent="TraLoi1PicPath" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="Unlimited" />
           </generalXpObjectHasFields>
-          <generalXpObjectHasFields Id="bf06ccef-d2ae-4031-a94a-7cc0b4a29fbd">
-            <field Id="1a95eb17-6150-457e-8559-cadc01c4d906" name="TraLoi2PicPath" initialName="TraLoi2PicPath" persistent="TraLoi2PicPath" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="Unlimited" />
+          <generalXpObjectHasFields Id="4e98c0c6-f07e-4344-8d09-fc8a4004eaf1">
+            <field Id="18679a9a-23a3-4c5a-95c6-1c9ed3df88a4" name="TraLoi2PicPath" initialName="TraLoi2PicPath" persistent="TraLoi2PicPath" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="Unlimited" />
           </generalXpObjectHasFields>
-          <generalXpObjectHasFields Id="2917a9dc-eaf6-4906-b471-36454c8eed83">
-            <field Id="dc34571b-3e70-43b8-8561-a3888311142c" name="TraLoi3PicPath" initialName="TraLoi3PicPath" persistent="TraLoi3PicPath" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="Unlimited" />
+          <generalXpObjectHasFields Id="5adaf38b-be18-4243-aca2-ddf1c66afb3b">
+            <field Id="72dc572a-ae4a-4714-ab49-faf1e6ed6076" name="TraLoi3PicPath" initialName="TraLoi3PicPath" persistent="TraLoi3PicPath" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="Unlimited" />
           </generalXpObjectHasFields>
-          <generalXpObjectHasFields Id="b6431169-1927-40bc-84b6-686d73776e30">
-            <field Id="7c14ba07-3b0d-4522-8fe9-7b35b48ca7c9" name="TraLoi4PicPath" initialName="TraLoi4PicPath" persistent="TraLoi4PicPath" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="Unlimited" />
+          <generalXpObjectHasFields Id="b77cc47a-4ccf-467a-8d3e-f8018adc1eba">
+            <field Id="e248f32a-7928-4cf2-a097-66a90e02b64d" name="TraLoi4PicPath" initialName="TraLoi4PicPath" persistent="TraLoi4PicPath" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="Unlimited" />
           </generalXpObjectHasFields>
         </fields>
         <saTargets>
-          <simpleAssociation Id="2562b3e7-f839-44f1-a458-2919a9e8fdba" sourceCollectionName="tblBoCauHois" name="tblBoCauHoiReferencestblCauHoi" targetFieldName="MaCauHoi">
-            <xpObjectMoniker Id="2dd80bf0-9161-4d8b-88d4-7bdeebca17af" />
+          <simpleAssociation Id="587a1358-91c2-403b-98a9-830f83cb43c7" sourceCollectionName="tblBoCauHois" name="tblBoCauHoiReferencestblCauHoi" targetFieldName="MaCauHoi">
+            <xpObjectMoniker Id="2195743b-e5d4-4c15-90ef-9ff6efb7cd3a" />
           </simpleAssociation>
-          <simpleAssociation Id="aeb8aee0-21b1-4392-8589-c5d21ae17a7d" sourceCollectionName="tblChiTietBangDiems" name="tblChiTietBangDiemReferencestblCauHoi" targetFieldName="MaCauHoi">
-            <xpObjectMoniker Id="0a980bb0-286b-470e-b6c4-e6795d1bd6ad" />
+          <simpleAssociation Id="e86febc7-3b4a-4fe3-bfcc-d8b34bf44f54" sourceCollectionName="tblChiTietBangDiems" name="tblChiTietBangDiemReferencestblCauHoi" targetFieldName="MaCauHoi">
+            <xpObjectMoniker Id="04e3adbd-5081-4155-9cfa-679e1b9d2cdc" />
           </simpleAssociation>
         </saTargets>
         <collectionFields>
-          <xpObjectHasCollectionFields Id="1c957910-0084-4132-bd0e-7d98beac5e51">
-            <collectionField Id="9b21b12b-3cc5-41da-9932-b34137f71713" name="tblBoCauHois" />
+          <xpObjectHasCollectionFields Id="5c815f6c-f4d5-498e-8329-fa23e03df6eb">
+            <collectionField Id="e80c4a8f-a5c5-4d6b-8de4-3826f64893ae" name="tblBoCauHois" />
           </xpObjectHasCollectionFields>
-          <xpObjectHasCollectionFields Id="3cb86044-0cec-4b0e-b3cc-656745c7c96a">
-            <collectionField Id="1ff754be-0ef3-477f-872f-dcffcc13155b" name="tblChiTietBangDiems" />
+          <xpObjectHasCollectionFields Id="ac4fb14c-89ae-448c-8db6-80184f61f202">
+            <collectionField Id="cb7dc9ec-4e3c-4322-86f6-8a7433f1740d" name="tblChiTietBangDiems" />
           </xpObjectHasCollectionFields>
         </collectionFields>
       </xpObject>
     </dataBaseObjectModelHasClasses>
-    <dataBaseObjectModelHasClasses Id="97b05e8c-ddf6-46d1-bfde-99a266d63709">
-      <xpObject Id="0a980bb0-286b-470e-b6c4-e6795d1bd6ad" name="tblChiTietBangDiem" baseClass="XPLiteObject" userFileName="tblChiTietBangDiem" designerFileName="tblChiTietBangDiem.Designer" className="tblChiTietBangDiem" initialName="tblChiTietBangDiem" virtualBaseClass="XPLiteObject" persistent="tblChiTietBangDiem" virtualName="tblChiTietBangDiem">
+    <dataBaseObjectModelHasClasses Id="c5cd2831-468c-4aa0-8bf8-ba47cafb2ff8">
+      <xpObject Id="04e3adbd-5081-4155-9cfa-679e1b9d2cdc" name="tblChiTietBangDiem" baseClass="XPLiteObject" userFileName="tblChiTietBangDiem" designerFileName="tblChiTietBangDiem.Designer" className="tblChiTietBangDiem" initialName="tblChiTietBangDiem" virtualBaseClass="XPLiteObject" persistent="tblChiTietBangDiem" virtualName="tblChiTietBangDiem">
         <fields>
-          <generalXpObjectHasFields Id="fdd4c165-e6f0-459d-88cc-3e9d916ce7dd">
-            <field Id="4c1b5371-b9f4-41f8-b0c3-960c15dab610" name="Id" columnType="Int32" initialName="Id" key="true" isIdentity="true" persistent="Id" virtualColumnType="Int32" delayedUpdateModifiedOnly="false" />
+          <generalXpObjectHasFields Id="39b8f88d-8806-4a4f-ba8e-87906b84c85a">
+            <field Id="9d956494-c061-4777-873f-1cc88b971e33" name="Id" columnType="Int32" initialName="Id" key="true" isIdentity="true" persistent="Id" virtualColumnType="Int32" delayedUpdateModifiedOnly="false" />
           </generalXpObjectHasFields>
-          <generalXpObjectHasFields Id="c7175620-5ff8-4c2f-9475-1cf1912bec18">
-            <field Id="b25cf304-6fb3-499c-854c-848c444505e0" name="MaCauHoi" columnType="Int32" initialName="MaCauHoi" persistent="MaCauHoi" virtualColumnType="tblCauHoi" logicalType="tblCauHoi" delayedUpdateModifiedOnly="false" />
+          <generalXpObjectHasFields Id="84429131-9a91-45c4-8b0a-f37e5d87d578">
+            <field Id="6b07fca3-eaa0-4689-ad24-75b72a36af43" name="MaCauHoi" columnType="Int32" initialName="MaCauHoi" persistent="MaCauHoi" virtualColumnType="tblCauHoi" logicalType="tblCauHoi" delayedUpdateModifiedOnly="false" />
           </generalXpObjectHasFields>
-          <generalXpObjectHasFields Id="ddb90097-48e6-4851-a3c5-302ba184d7a0">
-            <field Id="a74b743f-110e-4346-b801-da0b30bdbad3" name="DapAnHocSinhChon" initialName="DapAnHocSinhChon" persistent="DapAnHocSinhChon" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="Unlimited" />
+          <generalXpObjectHasFields Id="cd769e4f-2fe2-4ee2-9680-31ce7c3dc2e3">
+            <field Id="606b684c-7807-4054-9fd2-6ff495b83c93" name="DapAnHocSinhChon" initialName="DapAnHocSinhChon" persistent="DapAnHocSinhChon" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="Unlimited" />
           </generalXpObjectHasFields>
-          <generalXpObjectHasFields Id="e21daedf-aa0a-49c0-93ce-7cbe7f9b6616">
-            <field Id="ab9a1ad5-4a64-416b-a4bd-bbbff682b7e5" name="HoanThanh" columnType="Boolean" initialName="HoanThanh" persistent="HoanThanh" virtualColumnType="Boolean" delayedUpdateModifiedOnly="false" defaultValue="Boolean#False" dbDefaultValue="((0))" />
+          <generalXpObjectHasFields Id="130846c8-c087-492b-9ab3-df8d30c96ad1">
+            <field Id="f5a029fe-c1de-471a-8c5c-9a35662f6ff1" name="HoanThanh" columnType="Boolean" initialName="HoanThanh" persistent="HoanThanh" virtualColumnType="Boolean" delayedUpdateModifiedOnly="false" defaultValue="Boolean#False" dbDefaultValue="((0))" />
           </generalXpObjectHasFields>
-          <generalXpObjectHasFields Id="94cdbca6-d589-4131-8de5-3db307ff198c">
-            <field Id="0391c531-538e-4ed0-a5a1-03d9a343c23a" name="MaBangDiem" columnType="Int32" initialName="MaBangDiem" persistent="MaBangDiem" virtualColumnType="tblBangDiem" logicalType="tblBangDiem" delayedUpdateModifiedOnly="false" />
+          <generalXpObjectHasFields Id="a9554158-4e82-48d9-bcbe-72994c3223ab">
+            <field Id="f7bac2f4-a26e-447c-a55a-23186888b4d8" name="MaBangDiem" columnType="Int32" initialName="MaBangDiem" persistent="MaBangDiem" virtualColumnType="tblBangDiem" logicalType="tblBangDiem" delayedUpdateModifiedOnly="false" />
           </generalXpObjectHasFields>
-          <generalXpObjectHasFields Id="8297df07-b9d3-470d-8d8b-d4d247070942">
-            <field Id="7e691938-a89c-48ce-9b7e-ef7d2291a9a2" name="MaKyKT" columnType="Int32" initialName="MaKyKT" persistent="MaKyKT" virtualColumnType="Int32" delayedUpdateModifiedOnly="false" />
+          <generalXpObjectHasFields Id="6235a107-072b-485f-8e64-048e88877dfa">
+            <field Id="a3c8a66b-d748-4571-a572-d0830ccea354" name="MaKyKT" columnType="Int32" initialName="MaKyKT" persistent="MaKyKT" virtualColumnType="Int32" delayedUpdateModifiedOnly="false" />
           </generalXpObjectHasFields>
-          <generalXpObjectHasFields Id="2fac9e2a-9d73-498f-960e-f4b4aeaf2fd1">
-            <field Id="28aa202c-2d91-499e-ab12-591b3c4e97a4" name="DapAnTrongCauHoi_bak" initialName="DapAnTrongCauHoi_bak" persistent="DapAnTrongCauHoi_bak" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="Unlimited" />
+          <generalXpObjectHasFields Id="40ff1744-d1b7-4478-951a-de1a20438748">
+            <field Id="2a983335-b3b6-4f60-a98c-79c3d4593d99" name="DapAnTrongCauHoi_bak" initialName="DapAnTrongCauHoi_bak" persistent="DapAnTrongCauHoi_bak" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="Unlimited" />
           </generalXpObjectHasFields>
-          <generalXpObjectHasFields Id="47cb268e-dde9-480c-b6de-87c3945bf598">
-            <field Id="04f6c5a8-123a-4071-b484-d51547cd8eb3" name="quizType" columnType="Int16" initialName="quizType" persistent="quizType" virtualColumnType="Int16" delayedUpdateModifiedOnly="false" defaultValue="Int16#0" dbDefaultValue="((0))" />
+          <generalXpObjectHasFields Id="1f686979-258f-4bbf-8836-ef5e01daabed">
+            <field Id="85f0ef7f-2442-48d5-b401-89c7ed079295" name="quizType" columnType="Int16" initialName="quizType" persistent="quizType" virtualColumnType="Int16" delayedUpdateModifiedOnly="false" defaultValue="Int16#0" dbDefaultValue="((0))" />
           </generalXpObjectHasFields>
-          <generalXpObjectHasFields Id="db269830-b082-49d8-8ea3-c7d2077c8f91">
-            <field Id="53c9579c-594c-47b9-92ba-e7fcf440ca9e" name="DiemChiTiet" columnType="Double" initialName="DiemChiTiet" persistent="DiemChiTiet" virtualColumnType="Double" delayedUpdateModifiedOnly="false" />
+          <generalXpObjectHasFields Id="d9514a87-1960-483c-a779-c57b147bed9b">
+            <field Id="bde7d7a2-8875-415e-8492-e7ca0ed39fcd" name="DiemChiTiet" columnType="Double" initialName="DiemChiTiet" persistent="DiemChiTiet" virtualColumnType="Double" delayedUpdateModifiedOnly="false" />
           </generalXpObjectHasFields>
-          <generalXpObjectHasFields Id="3961bade-f6db-45bd-aa0e-75b2f80a6303">
-            <field Id="0565daf1-baca-4c65-9d61-feef893ba250" name="NhanXetCuaGV" initialName="NhanXetCuaGV" persistent="NhanXetCuaGV" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="Unlimited" defaultValue="String#Không có nhận xét" dbDefaultValue="(N'Không có nhận xét')" />
+          <generalXpObjectHasFields Id="f95877f6-2ba1-4585-80e7-f520c0964e14">
+            <field Id="3beb1c76-74ad-4659-8107-220f4ea989dd" name="NhanXetCuaGV" initialName="NhanXetCuaGV" persistent="NhanXetCuaGV" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="Unlimited" defaultValue="String#Không có nhận xét" dbDefaultValue="(N'Không có nhận xét')" />
           </generalXpObjectHasFields>
         </fields>
         <indexes>
-          <xpObjectHasIndexes Id="51b67f90-fbb3-4bc3-a277-2854f0558294">
-            <index Id="c8865de3-e5e9-4b73-9934-094af90b25fe" name="IX_tblChiTietBangDiem_MaKyKT">
+          <xpObjectHasIndexes Id="ed43dc12-af81-44ec-b631-822c74133d8c">
+            <index Id="ce2c24f9-4c93-4319-8450-17576cf1a945" name="IX_tblChiTietBangDiem_MaKyKT">
               <fieldsInIndex>
-                <indexReferencesFields Id="ce3fa658-adf0-485d-bfa4-7855b66be324">
-                  <fieldMoniker Id="7e691938-a89c-48ce-9b7e-ef7d2291a9a2" />
+                <indexReferencesFields Id="1e8f6c45-03b5-42f9-9882-50e20f024a0f">
+                  <fieldMoniker Id="a3c8a66b-d748-4571-a572-d0830ccea354" />
                 </indexReferencesFields>
               </fieldsInIndex>
             </index>
@@ -388,509 +550,470 @@
         </indexes>
       </xpObject>
     </dataBaseObjectModelHasClasses>
-    <dataBaseObjectModelHasClasses Id="bfac188f-90f5-42f3-ab09-08533730a140">
-      <xpObject Id="3e74b830-86b4-4e5f-80e8-40fcbfe22b11" name="tblConfig" baseClass="XPLiteObject" userFileName="tblConfig" designerFileName="tblConfig.Designer" className="tblConfig" initialName="tblConfig" virtualBaseClass="XPLiteObject" persistent="tblConfig" virtualName="tblConfig">
+    <dataBaseObjectModelHasClasses Id="1c53856d-57f6-4df5-ad10-f4fb7e168903">
+      <xpObject Id="8316b396-6c4b-4606-8aca-23226ce36d29" name="tblConfig" baseClass="XPLiteObject" userFileName="tblConfig" designerFileName="tblConfig.Designer" className="tblConfig" initialName="tblConfig" virtualBaseClass="XPLiteObject" persistent="tblConfig" virtualName="tblConfig">
         <fields>
-          <generalXpObjectHasFields Id="14317ea5-cb31-49e5-aa59-192ab8d5421a">
-            <field Id="322f61e1-8f87-42b2-a367-3bdb88e275f2" name="Id" columnType="Int32" initialName="Id" key="true" isIdentity="true" persistent="Id" virtualColumnType="Int32" delayedUpdateModifiedOnly="false" />
+          <generalXpObjectHasFields Id="e5411755-cdea-486e-97b4-1adcc421937f">
+            <field Id="c5f611d8-013e-465b-996a-466349572c12" name="Id" columnType="Int32" initialName="Id" key="true" isIdentity="true" persistent="Id" virtualColumnType="Int32" delayedUpdateModifiedOnly="false" />
           </generalXpObjectHasFields>
-          <generalXpObjectHasFields Id="98630ac9-c3cd-4ec4-baf5-248e5c3f3e1c">
-            <field Id="644c6335-3c42-4d60-b34a-6c879065c526" name="NoiDung" initialName="NoiDung" persistent="NoiDung" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="50" />
+          <generalXpObjectHasFields Id="ef990730-a325-4cc3-876b-3a8181184178">
+            <field Id="cdaa488c-0e5e-44ac-b628-575d8f8c437f" name="NoiDung" initialName="NoiDung" persistent="NoiDung" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="50" />
           </generalXpObjectHasFields>
-          <generalXpObjectHasFields Id="8ab60b7a-93d6-4ef8-afd9-bb5db4267657">
-            <field Id="c469176c-05c9-49c8-be76-6d58b24acf48" name="GiaTri" initialName="GiaTri" persistent="GiaTri" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="50" />
+          <generalXpObjectHasFields Id="9171e1fc-4b19-4a7c-b554-5ec2c0a46752">
+            <field Id="2cf94bab-69dd-41d7-88e0-7696d3e8fa4a" name="GiaTri" initialName="GiaTri" persistent="GiaTri" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="50" />
           </generalXpObjectHasFields>
         </fields>
       </xpObject>
     </dataBaseObjectModelHasClasses>
-    <dataBaseObjectModelHasClasses Id="70aa3bac-4436-46b5-96b3-2b2166507c3a">
-      <xpObject Id="5e7544e5-37cd-499a-8062-1b14b6efb690" name="tblDSTruongTHCS" baseClass="XPLiteObject" userFileName="tblDSTruongTHCS" designerFileName="tblDSTruongTHCS.Designer" className="tblDSTruongTHCS" initialName="tblDSTruongTHCS" virtualBaseClass="XPLiteObject" persistent="tblDSTruongTHCS" virtualName="tblDSTruongTHCS">
+    <dataBaseObjectModelHasClasses Id="0125bef2-237e-4f74-ad81-7613112d3b77">
+      <xpObject Id="254739a1-8536-4a6a-8f88-ae0903b3209e" name="tblDSTruongTHCS" baseClass="XPLiteObject" userFileName="tblDSTruongTHCS" designerFileName="tblDSTruongTHCS.Designer" className="tblDSTruongTHCS" initialName="tblDSTruongTHCS" virtualBaseClass="XPLiteObject" persistent="tblDSTruongTHCS" virtualName="tblDSTruongTHCS">
         <fields>
-          <generalXpObjectHasFields Id="30ebdb1f-226a-40f0-b9d9-cce1ea060b28">
-            <field Id="da480967-c920-4ee8-8070-1f21aaf3c790" name="MaTruong" initialName="MaTruong" key="true" persistent="MaTruong" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="10" />
+          <generalXpObjectHasFields Id="f54c1f6c-0447-4a3d-911a-2a396971d9ee">
+            <field Id="897c8d96-40e1-4c59-9224-fe303bd2c62e" name="MaTruong" initialName="MaTruong" key="true" persistent="MaTruong" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="10" />
           </generalXpObjectHasFields>
-          <generalXpObjectHasFields Id="8dab6994-fb04-454f-8f40-89a761dea653">
-            <field Id="b454d944-9f4b-42df-9123-cbff5392f7fe" name="TenTruong" initialName="TenTruong" persistent="TenTruong" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="Unlimited" />
+          <generalXpObjectHasFields Id="731a7da2-985d-4e3f-8255-b7400b53a14d">
+            <field Id="e1017fb1-4ded-4613-b5bf-0246aaf539be" name="TenTruong" initialName="TenTruong" persistent="TenTruong" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="Unlimited" />
           </generalXpObjectHasFields>
-          <generalXpObjectHasFields Id="315bab66-9e20-43ba-bf0c-2a928e598070">
-            <field Id="844bfd3e-965f-4ad3-9444-34c0ef646927" name="Show" columnType="Boolean" initialName="Show" persistent="Show" virtualColumnType="Boolean" delayedUpdateModifiedOnly="false" defaultValue="Boolean#False" dbDefaultValue="((0))" />
+          <generalXpObjectHasFields Id="82b3e22d-2b94-48aa-af3a-a052e59f4152">
+            <field Id="8b4b543f-ba40-4320-972f-9df6b4c91cd5" name="Show" columnType="Boolean" initialName="Show" persistent="Show" virtualColumnType="Boolean" delayedUpdateModifiedOnly="false" defaultValue="Boolean#False" dbDefaultValue="((0))" />
           </generalXpObjectHasFields>
-          <generalXpObjectHasFields Id="b0d31fa0-ee79-44af-8f2f-17cd5c81bae0">
-            <field Id="4ca1e456-17e7-45bc-b35b-03bcd2e00fab" name="Cap" columnType="Int32" initialName="Cap" persistent="Cap" virtualColumnType="Int32" delayedUpdateModifiedOnly="false" />
+          <generalXpObjectHasFields Id="792b3ab5-74dc-4fbb-a559-b8f59b9741df">
+            <field Id="9084d427-3145-48bb-a017-6f8a48d80126" name="Cap" columnType="Int32" initialName="Cap" persistent="Cap" virtualColumnType="Int32" delayedUpdateModifiedOnly="false" />
           </generalXpObjectHasFields>
         </fields>
         <saTargets>
-          <simpleAssociation Id="bc2313b4-7817-4186-b337-017379e15c39" sourceCollectionName="tblCauHois" name="tblCauHoiReferencestblDSTruongTHCS" targetFieldName="MaTruong">
-            <xpObjectMoniker Id="ef7bad61-5634-4757-af15-fafcc53de597" />
+          <simpleAssociation Id="8dd05afe-b9bc-41a9-b2e8-670172e23a49" sourceCollectionName="tblCauHois" name="tblCauHoiReferencestblDSTruongTHCS" targetFieldName="MaTruong">
+            <xpObjectMoniker Id="e265c877-d12b-4fb5-b686-8d8da2efacde" />
           </simpleAssociation>
-          <simpleAssociation Id="3388b292-0b3f-4911-9db0-97831627cf2c" sourceCollectionName="tblHocSinhs" name="tblHocSinhReferencestblDSTruongTHCS" targetFieldName="MaTruong">
-            <xpObjectMoniker Id="5a785672-db66-4185-a492-4f755a46c7e3" />
+          <simpleAssociation Id="274e7fab-d20b-465e-8c9a-4200e478531a" sourceCollectionName="tblHocSinhs" name="tblHocSinhReferencestblDSTruongTHCS" targetFieldName="MaTruong">
+            <xpObjectMoniker Id="5ed11bf9-7983-45bf-a48c-00c1ea8638b5" />
           </simpleAssociation>
-          <simpleAssociation Id="5fdaa5f8-e98c-4f74-a73c-c79f4f866145" sourceCollectionName="tblLops" name="tblLopReferencestblDSTruongTHCS" targetFieldName="MaTruong">
-            <xpObjectMoniker Id="6b3a8cfa-0c11-48c7-99a5-89cfb07b6e5a" />
+          <simpleAssociation Id="a3cd2a67-0432-4b99-9f95-bb85893e1d10" sourceCollectionName="tblKyKTs" name="tblKyKTReferencestblDSTruongTHCS" targetFieldName="MaTruong">
+            <xpObjectMoniker Id="c7b9a640-665b-4460-8bbc-fd7c92017f23" />
           </simpleAssociation>
-          <simpleAssociation Id="23283745-dbfd-4333-8cc6-e893d4dce288" sourceCollectionName="tblTaiKhoanGVs" name="tblTaiKhoanGVReferencestblDSTruongTHCS" targetFieldName="MaTruong">
-            <xpObjectMoniker Id="1e85786a-b281-4a6d-9f03-251507ad0ea4" />
+          <simpleAssociation Id="433516e1-2116-4b8a-aeb7-efdefbd977f0" sourceCollectionName="tblLops" name="tblLopReferencestblDSTruongTHCS" targetFieldName="MaTruong">
+            <xpObjectMoniker Id="61234ee7-fc88-4bb0-83d8-36c4df02b56a" />
           </simpleAssociation>
-          <simpleAssociation Id="f8f3e64e-2a7a-4ec0-9a42-384c62556cd5" sourceCollectionName="tblKyKTs" name="tblKyKTReferencestblDSTruongTHCS" targetFieldName="MaTruong">
-            <xpObjectMoniker Id="d657bf20-bb4f-42ed-940a-e9865a2aaf3e" />
+          <simpleAssociation Id="de7ac7c8-ddc2-4fc5-a7a3-1b42821f2e7d" sourceCollectionName="tblTaiKhoanGVs" name="tblTaiKhoanGVReferencestblDSTruongTHCS" targetFieldName="MaTruong">
+            <xpObjectMoniker Id="be9e856d-d128-499c-9303-77ae2c6f2e7d" />
           </simpleAssociation>
         </saTargets>
         <collectionFields>
-          <xpObjectHasCollectionFields Id="94b00f69-ee45-49ed-a15d-896f80fdab1b">
-            <collectionField Id="eeaf25cb-6ff8-4310-8252-208cbedc0f26" name="tblCauHois" />
+          <xpObjectHasCollectionFields Id="4208aae6-6a25-4a5e-a086-6e29f536849b">
+            <collectionField Id="5f7fed00-c85b-4acc-95d6-57f105cb0568" name="tblCauHois" />
           </xpObjectHasCollectionFields>
-          <xpObjectHasCollectionFields Id="43339240-cc6f-43aa-80ac-fffa8785ef2a">
-            <collectionField Id="d6a4b7fe-9231-4ffd-af7f-da0bd5b3a45e" name="tblHocSinhs" />
+          <xpObjectHasCollectionFields Id="360a665e-18e6-44b7-ab06-64c8f72e18b2">
+            <collectionField Id="7eae5023-947d-49af-bade-12facde02997" name="tblHocSinhs" />
           </xpObjectHasCollectionFields>
-          <xpObjectHasCollectionFields Id="831af91f-4ee1-4651-97f3-ff2885291488">
-            <collectionField Id="022190a0-7dbb-420d-af74-3be718d44163" name="tblLops" />
+          <xpObjectHasCollectionFields Id="e5261ebd-5c5f-4d53-be4a-137bf242ba47">
+            <collectionField Id="f1333713-2664-4740-afd1-41c2d640aea3" name="tblKyKTs" />
           </xpObjectHasCollectionFields>
-          <xpObjectHasCollectionFields Id="a5e5114b-d1d1-4b2e-bdb8-9675f5e1afc8">
-            <collectionField Id="4d1f5f23-29c7-47d1-bc2d-6cfac8859044" name="tblTaiKhoanGVs" />
+          <xpObjectHasCollectionFields Id="71daf787-31c8-4c55-b52e-0d6f03c58ff6">
+            <collectionField Id="3a8d10dd-b204-4346-bb98-4f9824f3be13" name="tblLops" />
           </xpObjectHasCollectionFields>
-          <xpObjectHasCollectionFields Id="e5d3cdb2-312e-43ea-a096-f1df9fdbc53a">
-            <collectionField Id="bdecd16f-3351-4714-aa89-c4366066a536" name="tblKyKTs" />
+          <xpObjectHasCollectionFields Id="f6a79697-1acb-4f86-92b5-78a1fbce035e">
+            <collectionField Id="14b67aad-cc72-4a32-9336-ff79fb3cc521" name="tblTaiKhoanGVs" />
           </xpObjectHasCollectionFields>
         </collectionFields>
       </xpObject>
     </dataBaseObjectModelHasClasses>
-    <dataBaseObjectModelHasClasses Id="b07b1660-c587-47a0-9db4-5b486e38b113">
-      <xpObject Id="5a785672-db66-4185-a492-4f755a46c7e3" name="tblHocSinh" baseClass="XPLiteObject" userFileName="tblHocSinh" designerFileName="tblHocSinh.Designer" className="tblHocSinh" initialName="tblHocSinh" virtualBaseClass="XPLiteObject" persistent="tblHocSinh" virtualName="tblHocSinh">
+    <dataBaseObjectModelHasClasses Id="d7e2e3e2-0cc8-4712-9584-928e3563bade">
+      <xpObject Id="5ed11bf9-7983-45bf-a48c-00c1ea8638b5" name="tblHocSinh" baseClass="XPLiteObject" userFileName="tblHocSinh" designerFileName="tblHocSinh.Designer" className="tblHocSinh" initialName="tblHocSinh" virtualBaseClass="XPLiteObject" persistent="tblHocSinh" virtualName="tblHocSinh">
         <fields>
-          <generalXpObjectHasFields Id="e031c46a-6f73-4ee0-9b73-9a3cabfb4e6d">
-            <field Id="0db4e74d-e587-4b59-98a0-88efd4ac3339" name="Id" columnType="Int32" initialName="Id" key="true" isIdentity="true" persistent="Id" virtualColumnType="Int32" delayedUpdateModifiedOnly="false" />
+          <generalXpObjectHasFields Id="f3e0b812-20ec-42e1-b6ef-cd50a4f2c77e">
+            <field Id="4b75eec9-893c-486d-8781-417bc5529862" name="Id" columnType="Int32" initialName="Id" key="true" isIdentity="true" persistent="Id" virtualColumnType="Int32" delayedUpdateModifiedOnly="false" />
           </generalXpObjectHasFields>
-          <generalXpObjectHasFields Id="dc41184c-a883-412b-b16a-baadfb8f41fa">
-            <field Id="24dce9e1-b2b5-4bc5-b37a-6ca530905375" name="STTTrongLop" columnType="Int32" initialName="STTTrongLop" persistent="STTTrongLop" virtualColumnType="Int32" delayedUpdateModifiedOnly="false" defaultValue="Int32#0" dbDefaultValue="((0))" />
+          <generalXpObjectHasFields Id="fb8f8a60-bece-4d87-9202-7752b006c2b5">
+            <field Id="4c8edd2b-c48d-406e-839f-2913bb0729ca" name="STTTrongLop" columnType="Int32" initialName="STTTrongLop" persistent="STTTrongLop" virtualColumnType="Int32" delayedUpdateModifiedOnly="false" defaultValue="Int32#0" dbDefaultValue="((0))" />
           </generalXpObjectHasFields>
-          <generalXpObjectHasFields Id="48c299c1-1f63-45af-a6f4-b6b5a1ea55ff">
-            <field Id="ad895f39-528b-4e9b-811c-62a00d52d4ca" name="HoTen" initialName="HoTen" persistent="HoTen" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="Unlimited" />
+          <generalXpObjectHasFields Id="3ac8118d-dc71-47b0-9e8a-27cc2f881ff5">
+            <field Id="b0d5097f-0d4a-4f45-a642-193f81c71d09" name="HoTen" initialName="HoTen" persistent="HoTen" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="Unlimited" />
           </generalXpObjectHasFields>
-          <generalXpObjectHasFields Id="cd7d6f83-b57c-4adb-b230-a410b001d3c4">
-            <field Id="7069f317-ec03-4be9-b53d-497ad3df4a35" name="Lop" initialName="Lop" persistent="Lop" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="15" />
+          <generalXpObjectHasFields Id="3989e027-a982-4fd3-9780-94f0e69e9ad1">
+            <field Id="d207f76e-be44-4b66-8d50-224ca4ba686f" name="Lop" initialName="Lop" persistent="Lop" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="15" />
           </generalXpObjectHasFields>
-          <generalXpObjectHasFields Id="71ba8781-e416-4f30-ad41-e718d27ed7e4">
-            <field Id="fcbb1916-def0-4fad-a5a8-18f0425769bb" name="DaDangNhap" columnType="Boolean" initialName="DaDangNhap" persistent="DaDangNhap" virtualColumnType="Boolean" delayedUpdateModifiedOnly="false" defaultValue="Boolean#False" dbDefaultValue="((0))" />
+          <generalXpObjectHasFields Id="ce750c3a-a310-44b1-8992-d60dfc69a1a9">
+            <field Id="18e7bc21-d4db-43ee-a7f7-2c5bea292ba2" name="DaDangNhap" columnType="Boolean" initialName="DaDangNhap" persistent="DaDangNhap" virtualColumnType="Boolean" delayedUpdateModifiedOnly="false" defaultValue="Boolean#False" dbDefaultValue="((0))" />
           </generalXpObjectHasFields>
-          <generalXpObjectHasFields Id="ab131f92-dbd9-485f-b107-0d0044688faf">
-            <field Id="0e2d25e2-051d-4057-8876-3798e003c78d" name="DaKiemTra" columnType="Boolean" initialName="DaKiemTra" persistent="DaKiemTra" virtualColumnType="Boolean" delayedUpdateModifiedOnly="false" defaultValue="Boolean#False" dbDefaultValue="((0))" />
+          <generalXpObjectHasFields Id="ad494be9-530d-47cd-946e-55f24c8300ac">
+            <field Id="3f0739cc-b8f3-4455-ac4b-6e0f4b1cc45b" name="DaKiemTra" columnType="Boolean" initialName="DaKiemTra" persistent="DaKiemTra" virtualColumnType="Boolean" delayedUpdateModifiedOnly="false" defaultValue="Boolean#False" dbDefaultValue="((0))" />
           </generalXpObjectHasFields>
-          <generalXpObjectHasFields Id="c408d96e-61c2-4888-963c-4d99c2f78a24">
-            <field Id="d08434d1-98de-4427-8525-8cd9db6bc1b5" name="MaTruong" initialName="MaTruong" persistent="MaTruong" virtualColumnType="tblDSTruongTHCS" logicalType="tblDSTruongTHCS" delayedUpdateModifiedOnly="false" size="10" />
+          <generalXpObjectHasFields Id="9f8057f8-3243-4a13-be71-7b9a11ee129a">
+            <field Id="0ee84c9c-a19b-4d41-b848-c9fd7f2357e4" name="MaTruong" initialName="MaTruong" persistent="MaTruong" virtualColumnType="tblDSTruongTHCS" logicalType="tblDSTruongTHCS" delayedUpdateModifiedOnly="false" size="10" />
           </generalXpObjectHasFields>
-          <generalXpObjectHasFields Id="2d8946af-667d-44f1-9702-267da0b81de5">
-            <field Id="15d64709-1a11-400c-91e6-f8c6100ff401" name="MatKhau" initialName="MatKhau" persistent="MatKhau" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="50" defaultValue="String#12345" dbDefaultValue="('12345')" />
+          <generalXpObjectHasFields Id="198f71cc-cadc-486e-9af7-63e03ecb5934">
+            <field Id="51a23266-ea9f-4709-a392-f7c2dc85bd7c" name="MatKhau" initialName="MatKhau" persistent="MatKhau" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="50" defaultValue="String#12345" dbDefaultValue="('12345')" />
           </generalXpObjectHasFields>
-          <generalXpObjectHasFields Id="f3d95732-b20e-42da-8e68-3f07fe5e0a76">
-            <field Id="aff7699f-3e07-493b-a545-08261fefb97d" name="RoleType" initialName="RoleType" persistent="RoleType" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="2" defaultValue="String#hs" dbDefaultValue="('hs')" />
+          <generalXpObjectHasFields Id="7e5ded6b-2b8e-4916-8500-baee29713190">
+            <field Id="d88d2690-fc68-4322-b202-b10329d26c99" name="RoleType" initialName="RoleType" persistent="RoleType" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="2" defaultValue="String#hs" dbDefaultValue="('hs')" />
           </generalXpObjectHasFields>
-          <generalXpObjectHasFields Id="8548ceb0-125e-415a-9335-b442dfc0c67d">
-            <field Id="ef4b4a70-b60c-4869-aff6-12e677b2ea98" name="Email" initialName="Email" persistent="Email" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="Unlimited" defaultValue="String#hs@gmail.com" dbDefaultValue="('hs@gmail.com')" />
+          <generalXpObjectHasFields Id="2b375a5a-2f04-40d5-861c-bec260acda52">
+            <field Id="5fb97168-cc50-4c7a-9c60-64ef794b03f0" name="Email" initialName="Email" persistent="Email" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="Unlimited" defaultValue="String#hs@gmail.com" dbDefaultValue="('hs@gmail.com')" />
           </generalXpObjectHasFields>
         </fields>
         <saTargets>
-          <simpleAssociation Id="19e7cb60-86e8-466b-a27d-aa244ff36aa8" sourceCollectionName="tblBangDiems" name="tblBangDiemReferencestblHocSinh" targetFieldName="HocSinh">
-            <xpObjectMoniker Id="f478978b-f11b-4cc6-8cc3-b242ea882cf1" />
+          <simpleAssociation Id="ce0614da-d696-484e-ae77-f427931df216" sourceCollectionName="tblBangDiems" name="tblBangDiemReferencestblHocSinh" targetFieldName="HocSinh">
+            <xpObjectMoniker Id="4d171814-fa5e-44c3-a9d5-dc1025d8e53b" />
           </simpleAssociation>
         </saTargets>
         <collectionFields>
-          <xpObjectHasCollectionFields Id="e7824ec5-33ae-49dc-a622-6194544decb2">
-            <collectionField Id="b3cab3de-518b-4ec4-8b68-cae464924f14" name="tblBangDiems" />
+          <xpObjectHasCollectionFields Id="e5156106-498d-4701-a289-2c33cb4e94ac">
+            <collectionField Id="7a747507-a537-4766-9e9d-34d2c2106ca9" name="tblBangDiems" />
           </xpObjectHasCollectionFields>
         </collectionFields>
       </xpObject>
     </dataBaseObjectModelHasClasses>
-    <dataBaseObjectModelHasClasses Id="8f48622f-ac58-4b86-bbf3-7f03bc8e84ce">
-      <xpObject Id="6b3a8cfa-0c11-48c7-99a5-89cfb07b6e5a" name="tblLop" baseClass="XPLiteObject" userFileName="tblLop" designerFileName="tblLop.Designer" className="tblLop" initialName="tblLop" virtualBaseClass="XPLiteObject" persistent="tblLop" virtualName="tblLop">
+    <dataBaseObjectModelHasClasses Id="b9972fe3-cc4e-4b0c-864a-097bc4910e61">
+      <xpObject Id="c7b9a640-665b-4460-8bbc-fd7c92017f23" name="tblKyKT" baseClass="XPLiteObject" userFileName="tblKyKT" designerFileName="tblKyKT.Designer" className="tblKyKT" initialName="tblKyKT" virtualBaseClass="XPLiteObject" persistent="tblKyKT" virtualName="tblKyKT">
         <fields>
-          <generalXpObjectHasFields Id="8baf0d58-d42a-49d2-a1ce-7951a0364c7b">
-            <field Id="9a3c7550-f427-493c-a78c-414cec766c17" name="MaLop" columnType="Int32" initialName="MaLop" key="true" isIdentity="true" persistent="MaLop" virtualColumnType="Int32" delayedUpdateModifiedOnly="false" />
+          <generalXpObjectHasFields Id="7ef06e97-f4d2-490e-86a0-ef5bf70cce88">
+            <field Id="96320206-40f7-478c-a8b6-b7d24b5e9610" name="MaKyKT" columnType="Int32" initialName="MaKyKT" key="true" isIdentity="true" persistent="MaKyKT" virtualColumnType="Int32" delayedUpdateModifiedOnly="false" />
           </generalXpObjectHasFields>
-          <generalXpObjectHasFields Id="52d6a5b8-f0e6-4f06-ab2e-165422b07b16">
-            <field Id="f5d6e212-c87f-45f4-b95c-60ca44383246" name="TenLop" initialName="TenLop" persistent="TenLop" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="50" />
+          <generalXpObjectHasFields Id="04db4260-4253-4dbc-8568-98ca32706500">
+            <field Id="7f28269d-d504-472f-a6d7-11412efc4dc7" name="TenKyKT" initialName="TenKyKT" persistent="TenKyKT" virtualColumnType="String" delayedUpdateModifiedOnly="false" />
           </generalXpObjectHasFields>
-          <generalXpObjectHasFields Id="bd4e0c43-26b5-409e-9ab3-442b6b773c5a">
-            <field Id="40fdf81c-2060-4989-bfb9-fb69e653430b" name="Khoi" columnType="Int32" initialName="Khoi" persistent="Khoi" virtualColumnType="Int32" delayedUpdateModifiedOnly="false" />
+          <generalXpObjectHasFields Id="7481daa4-4296-428a-81f3-d5bb72da6adf">
+            <field Id="5a3b6c05-9c53-4c48-9baa-429112855fb7" name="ChoPhepKT" columnType="Boolean" initialName="ChoPhepKT" persistent="ChoPhepKT" virtualColumnType="Boolean" delayedUpdateModifiedOnly="false" defaultValue="Boolean#True" dbDefaultValue="('true')" />
           </generalXpObjectHasFields>
-          <generalXpObjectHasFields Id="647cd6ec-9dd5-485c-b9a3-661de2f779cd">
-            <field Id="456b2e61-0688-4e22-a0e2-bb1ea490f773" name="TenTaiKhoan" initialName="TenTaiKhoan" persistent="TenTaiKhoan" virtualColumnType="tblTaiKhoanGV" logicalType="tblTaiKhoanGV" delayedUpdateModifiedOnly="false" size="50" />
+          <generalXpObjectHasFields Id="d10aaedd-7758-4823-80e8-1776c5be6a25">
+            <field Id="59b3ef29-acaa-4df8-9ccb-3e5254dd39dd" name="MatMa" initialName="MatMa" persistent="MatMa" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="50" defaultValue="String#123456" dbDefaultValue="('123456')" />
           </generalXpObjectHasFields>
-          <generalXpObjectHasFields Id="d8318c90-2183-4132-b3bf-d37c943f9af8">
-            <field Id="0ebf3b0f-03c1-40ed-a605-c47faeb060e7" name="MaTruong" initialName="MaTruong" persistent="MaTruong" virtualColumnType="tblDSTruongTHCS" logicalType="tblDSTruongTHCS" delayedUpdateModifiedOnly="false" size="10" />
+          <generalXpObjectHasFields Id="5d9ad0b2-461a-4b57-9070-c71c2c78c93f">
+            <field Id="7bd1e0c1-46db-49f5-a8e7-b3b86d6a8701" name="HeSo" columnType="Int16" initialName="HeSo" persistent="HeSo" virtualColumnType="Int16" delayedUpdateModifiedOnly="false" defaultValue="Int16#1" dbDefaultValue="((1))" />
           </generalXpObjectHasFields>
-        </fields>
-      </xpObject>
-    </dataBaseObjectModelHasClasses>
-    <dataBaseObjectModelHasClasses Id="9a7805e2-7ee2-4b1a-bf07-17505aa9e11d">
-      <xpObject Id="d8d980ea-9bc2-46b0-96ff-da1cf6b5a4bd" name="tblPasscode" baseClass="XPLiteObject" userFileName="tblPasscode" designerFileName="tblPasscode.Designer" className="tblPasscode" initialName="tblPasscode" virtualBaseClass="XPLiteObject" persistent="tblPasscode" virtualName="tblPasscode">
-        <fields>
-          <generalXpObjectHasFields Id="1144f493-9dc3-460e-bc4b-eeaf54d660d4">
-            <field Id="c2ec4ce3-f5b0-4df7-abbd-9e429a702fb4" name="Id" columnType="Int32" initialName="Id" key="true" isIdentity="true" persistent="Id" virtualColumnType="Int32" delayedUpdateModifiedOnly="false" />
+          <generalXpObjectHasFields Id="f01aea50-e249-42bc-a6bf-9f18b7be433f">
+            <field Id="11d30fd5-9081-4e02-b8dc-780fe9e47500" name="TongSoCauHoi" columnType="Int16" initialName="TongSoCauHoi" persistent="TongSoCauHoi" virtualColumnType="Int16" delayedUpdateModifiedOnly="false" defaultValue="Int16#10" dbDefaultValue="((10))" />
           </generalXpObjectHasFields>
-          <generalXpObjectHasFields Id="ee25216a-5073-448b-8e39-9ecd4f3f58da">
-            <field Id="4048f200-216b-4e0a-8f1a-a958186fba84" name="Passcode" initialName="Passcode" persistent="Passcode" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="10" />
+          <generalXpObjectHasFields Id="82526022-a40e-4469-a71a-812eb485d6ea">
+            <field Id="38a7b459-1ced-40f0-8ab3-fe258bcb3d82" name="MaTruong" initialName="MaTruong" persistent="MaTruong" virtualColumnType="tblDSTruongTHCS" logicalType="tblDSTruongTHCS" delayedUpdateModifiedOnly="false" size="10" />
           </generalXpObjectHasFields>
-          <generalXpObjectHasFields Id="1a56457c-772f-4de1-9a43-179d78683731">
-            <field Id="acfa6268-3f36-425d-a41e-a3920359105d" name="Available" columnType="Boolean" initialName="Available" persistent="Available" virtualColumnType="Boolean" delayedUpdateModifiedOnly="false" defaultValue="Boolean#True" dbDefaultValue="((1))" />
+          <generalXpObjectHasFields Id="66883d89-54d6-4d24-b200-320013659443">
+            <field Id="b03dd1f8-d0f0-4cf5-9a96-fdb79462c4e8" name="ThoiGianLamBai" columnType="Int32" initialName="ThoiGianLamBai" persistent="ThoiGianLamBai" virtualColumnType="Int32" delayedUpdateModifiedOnly="false" defaultValue="Int32#15" dbDefaultValue="((15))" />
           </generalXpObjectHasFields>
-        </fields>
-      </xpObject>
-    </dataBaseObjectModelHasClasses>
-    <dataBaseObjectModelHasClasses Id="8912acf5-fae3-4d77-a554-1337ee8accd3">
-      <xpObject Id="56ed050a-31a9-4b67-adcf-0d97ec449406" name="tblRoleType" baseClass="XPLiteObject" userFileName="tblRoleType" designerFileName="tblRoleType.Designer" className="tblRoleType" initialName="tblRoleType" virtualBaseClass="XPLiteObject" persistent="tblRoleType" virtualName="tblRoleType">
-        <fields>
-          <generalXpObjectHasFields Id="08f3f36c-dadd-4054-abff-6edfe825ab6f">
-            <field Id="d2a90000-5db7-469d-a6da-1288a998a14c" name="MaLoai" initialName="MaLoai" key="true" persistent="MaLoai" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="50" />
+          <generalXpObjectHasFields Id="c9440de9-4c33-49c4-8168-2ae378c365ad">
+            <field Id="f247c0d7-d9e3-4702-a940-ab32eb2cfd06" name="TronTL" columnType="Boolean" initialName="TronTL" persistent="TronTL" virtualColumnType="Boolean" delayedUpdateModifiedOnly="false" defaultValue="Boolean#False" dbDefaultValue="('false')" />
           </generalXpObjectHasFields>
-          <generalXpObjectHasFields Id="f93709e4-6552-414c-a52b-9b6f07f86aea">
-            <field Id="89854279-797f-40e8-a349-cabd7101c9b7" name="TenLoai" initialName="TenLoai" persistent="TenLoai" virtualColumnType="String" delayedUpdateModifiedOnly="false" />
+          <generalXpObjectHasFields Id="83ebaffe-0a36-4c42-bfdc-9f6fcb5f4dfd">
+            <field Id="793ba141-2ae0-4bbe-92b1-0dd3c2be0fdf" name="OrderNo" columnType="Int16" initialName="OrderNo" persistent="OrderNo" virtualColumnType="Int16" delayedUpdateModifiedOnly="false" defaultValue="Int16#1" dbDefaultValue="((1))" />
           </generalXpObjectHasFields>
-        </fields>
-      </xpObject>
-    </dataBaseObjectModelHasClasses>
-    <dataBaseObjectModelHasClasses Id="8f914d7f-0929-4833-9ce7-413bf85f17ee">
-      <xpObject Id="1e85786a-b281-4a6d-9f03-251507ad0ea4" name="tblTaiKhoanGV" baseClass="XPLiteObject" userFileName="tblTaiKhoanGV" designerFileName="tblTaiKhoanGV.Designer" className="tblTaiKhoanGV" initialName="tblTaiKhoanGV" virtualBaseClass="XPLiteObject" persistent="tblTaiKhoanGV" virtualName="tblTaiKhoanGV">
-        <fields>
-          <generalXpObjectHasFields Id="694b0c0c-f8da-4d34-ad6f-8a2c4e1c000c">
-            <field Id="7824aaec-93d1-4f68-a799-8fb36646af0c" name="TenTaiKhoan" initialName="TenTaiKhoan" key="true" persistent="TenTaiKhoan" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="50" />
+          <generalXpObjectHasFields Id="5dca4f42-1ffa-4623-9b45-393b59a3db6a">
+            <field Id="b20e162e-fab8-4bd9-87f0-7171c06e2b16" name="LienKetNgoai" columnType="Boolean" initialName="LienKetNgoai" persistent="LienKetNgoai" virtualColumnType="Boolean" delayedUpdateModifiedOnly="false" defaultValue="Boolean#False" dbDefaultValue="((0))" />
           </generalXpObjectHasFields>
-          <generalXpObjectHasFields Id="323aa76a-7714-49e8-bcb6-b9aa6215af7e">
-            <field Id="2a52275e-2f19-47ff-82ef-a818c57144f8" name="TenHienThi" initialName="TenHienThi" persistent="TenHienThi" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="250" />
+          <generalXpObjectHasFields Id="dfa2208a-9af6-4249-b4ad-1ea380367103">
+            <field Id="ecedcdd1-70a7-45cc-86a1-4d537c9e8a03" name="LinkLienKet" initialName="LinkLienKet" persistent="LinkLienKet" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="250" />
           </generalXpObjectHasFields>
-          <generalXpObjectHasFields Id="d436d56b-5678-4d76-ba40-21ea5b8616a1">
-            <field Id="910d64ac-5003-4996-a232-76cc94ac8da5" name="MatKhau" initialName="MatKhau" persistent="MatKhau" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="Unlimited" />
+          <generalXpObjectHasFields Id="1ae8fe52-2e8e-4ff5-8ea9-fd97ed80a0b9">
+            <field Id="ed1fe99a-b6c0-4eea-9d70-68c3adb52586" name="Show" columnType="Boolean" initialName="Show" persistent="Show" virtualColumnType="Boolean" delayedUpdateModifiedOnly="false" defaultValue="Boolean#True" dbDefaultValue="((1))" />
           </generalXpObjectHasFields>
-          <generalXpObjectHasFields Id="e26f55bc-4a6a-44d8-92c4-c9b8adfb3de1">
-            <field Id="f771500d-b5f2-46da-a79e-cb20a9521abe" name="RoleType" initialName="RoleType" persistent="RoleType" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="50" defaultValue="String#-1" dbDefaultValue="((-1))" />
+          <generalXpObjectHasFields Id="d45951e5-4562-4b95-8f90-4faae91bdfd4">
+            <field Id="6fb6c11a-0605-4952-b087-da94bc12aa65" name="LuaChonPhanLoaiCauHoi" initialName="LuaChonPhanLoaiCauHoi" persistent="LuaChonPhanLoaiCauHoi" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="Unlimited" />
           </generalXpObjectHasFields>
-          <generalXpObjectHasFields Id="bf17b5f3-2c28-4a96-8a5e-a70a04c21ef5">
-            <field Id="9338edbc-966f-4e99-a76e-1819d8ad9f6b" name="Email" initialName="Email" persistent="Email" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="250" />
+          <generalXpObjectHasFields Id="8a140750-db0d-494f-9fa1-3620f3733540">
+            <field Id="e7a8ca70-256b-4bcb-b63e-dcd504ee5a71" name="KhoiLop" initialName="KhoiLop" persistent="KhoiLop" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="50" defaultValue="String#6,7,8,9" dbDefaultValue="('6,7,8,9')" />
           </generalXpObjectHasFields>
-          <generalXpObjectHasFields Id="cf87ad34-d83e-41b8-b3b6-7372692aa13b">
-            <field Id="14bbcc8d-e980-413d-b316-95aae46b1147" name="MaTruong" initialName="MaTruong" persistent="MaTruong" virtualColumnType="tblDSTruongTHCS" logicalType="tblDSTruongTHCS" delayedUpdateModifiedOnly="false" size="10" />
+          <generalXpObjectHasFields Id="7e1b2d7b-266f-4cad-a3ea-8162dae21d0c">
+            <field Id="372c2d25-d509-48ea-9800-f938a93f138c" name="HienThiDiem" columnType="Boolean" initialName="HienThiDiem" persistent="HienThiDiem" virtualColumnType="Boolean" delayedUpdateModifiedOnly="false" defaultValue="Boolean#True" dbDefaultValue="('true')" />
           </generalXpObjectHasFields>
         </fields>
         <saTargets>
-          <simpleAssociation Id="b969ce99-54a4-4e1a-82fc-71c4e61a8f01" sourceCollectionName="tblLops" name="tblLopReferencestblTaiKhoanGV" targetFieldName="TenTaiKhoan">
-            <xpObjectMoniker Id="6b3a8cfa-0c11-48c7-99a5-89cfb07b6e5a" />
+          <simpleAssociation Id="fdc0ddf9-fc14-4320-b8f6-757b6bcc8ca7" sourceCollectionName="tblBangDiems" name="tblBangDiemReferencestblKyKT" targetFieldName="MaKyKT">
+            <xpObjectMoniker Id="4d171814-fa5e-44c3-a9d5-dc1025d8e53b" />
+          </simpleAssociation>
+          <simpleAssociation Id="ef05813c-0c24-4797-9402-f073e7add1a8" sourceCollectionName="tblBoCauHois" name="tblBoCauHoiReferencestblKyKT" targetFieldName="MaKyKT">
+            <xpObjectMoniker Id="2195743b-e5d4-4c15-90ef-9ff6efb7cd3a" />
           </simpleAssociation>
         </saTargets>
         <collectionFields>
-          <xpObjectHasCollectionFields Id="cdcf07c1-ea0c-46de-8cdd-9c7e171d1944">
-            <collectionField Id="ef9278da-03e3-4ff8-bb3b-fdc43a3f83e3" name="tblLops" />
+          <xpObjectHasCollectionFields Id="35fc2976-eebd-44fa-b136-433eed393d0f">
+            <collectionField Id="d4fc69d1-b20c-444f-bfe5-cb1fd7a69c7f" name="tblBangDiems" />
+          </xpObjectHasCollectionFields>
+          <xpObjectHasCollectionFields Id="7ce41536-bcb4-4496-9f5f-f59abdd13316">
+            <collectionField Id="6cfd1719-2721-4ba4-b8a3-448d3f1bb24a" name="tblBoCauHois" />
           </xpObjectHasCollectionFields>
         </collectionFields>
       </xpObject>
     </dataBaseObjectModelHasClasses>
-    <dataBaseObjectModelHasClasses Id="ad627071-a967-44e5-ab3d-b81353963068">
-      <resultXpObject Id="03835615-8614-4a12-a935-c72f0185879a" name="GetKyKTbyHocSinhResult" virtualName="GetKyKTbyHocSinhResult">
+    <dataBaseObjectModelHasClasses Id="072f5554-6671-499d-aaf9-719916c22879">
+      <xpObject Id="61234ee7-fc88-4bb0-83d8-36c4df02b56a" name="tblLop" baseClass="XPLiteObject" userFileName="tblLop" designerFileName="tblLop.Designer" className="tblLop" initialName="tblLop" virtualBaseClass="XPLiteObject" persistent="tblLop" virtualName="tblLop">
         <fields>
-          <generalXpObjectHasFields Id="d15a9df3-3937-4271-aa23-9a58156c141f">
-            <simpleField Id="a1b3c086-cbc4-4c1c-b70b-d7c2935ae307" name="MaKyKT" columnType="Int32" virtualColumnType="Int32" persistent="MaKyKT" />
+          <generalXpObjectHasFields Id="158ba99d-6610-4898-977b-7e63aff44b4b">
+            <field Id="f41125a9-c98d-465c-8077-ff9e2d699425" name="MaLop" columnType="Int32" initialName="MaLop" key="true" isIdentity="true" persistent="MaLop" virtualColumnType="Int32" delayedUpdateModifiedOnly="false" />
           </generalXpObjectHasFields>
-          <generalXpObjectHasFields Id="b9d78e8e-5777-4c36-90f9-a33539f9fc6a">
-            <simpleField Id="5997b31d-80c3-4e75-9210-efc5692991a0" name="TenKyKT" virtualColumnType="String" persistent="TenKyKT" />
+          <generalXpObjectHasFields Id="5c216b47-ccdc-4213-baa8-ece3053e0150">
+            <field Id="6cfbe3d3-88b7-4ee6-aa7f-c0ea47c1b2cb" name="TenLop" initialName="TenLop" persistent="TenLop" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="50" />
           </generalXpObjectHasFields>
-          <generalXpObjectHasFields Id="2af72cb5-4bde-4a15-aff0-4333aea27230">
-            <simpleField Id="ed6ddd91-42cd-4de0-b4da-1ae08573e070" name="ChoPhepKT" columnType="Boolean" virtualColumnType="Boolean" persistent="ChoPhepKT" />
+          <generalXpObjectHasFields Id="a659900c-4666-4ac5-8b14-fd32a60534f7">
+            <field Id="0af2f05e-d4f6-4dd3-a24a-bce65779f5c4" name="Khoi" columnType="Int32" initialName="Khoi" persistent="Khoi" virtualColumnType="Int32" delayedUpdateModifiedOnly="false" />
           </generalXpObjectHasFields>
-          <generalXpObjectHasFields Id="8f5f28e2-2cdc-421f-b824-45a921c4c111">
-            <simpleField Id="a19ee63a-7a5a-4b5d-b4a9-4cbb7fc784a9" name="MatMa" virtualColumnType="String" persistent="MatMa" />
+          <generalXpObjectHasFields Id="51800f8b-f7a7-4a44-bdbf-fd2890a60bfd">
+            <field Id="e4b362d3-4e24-4c8a-becd-d1154448a425" name="TenTaiKhoan" initialName="TenTaiKhoan" persistent="TenTaiKhoan" virtualColumnType="tblTaiKhoanGV" logicalType="tblTaiKhoanGV" delayedUpdateModifiedOnly="false" size="50" />
           </generalXpObjectHasFields>
-          <generalXpObjectHasFields Id="9c43db5f-24fd-4d1b-963e-2028fcba919a">
-            <simpleField Id="67aa09cf-1b60-4a74-b623-baef7dad1d35" name="HeSo" columnType="Int16" virtualColumnType="Int16" persistent="HeSo" />
-          </generalXpObjectHasFields>
-          <generalXpObjectHasFields Id="9090d4e8-f584-4bc5-a9bd-25cc1cdc465a">
-            <simpleField Id="096d0a6b-ce7f-4754-be72-9cb32fb0e241" name="TongSoCauHoi" columnType="Int16" virtualColumnType="Int16" persistent="TongSoCauHoi" />
-          </generalXpObjectHasFields>
-          <generalXpObjectHasFields Id="43f3424b-9019-48e1-ba48-ba8ce9868902">
-            <simpleField Id="d1c1fa40-0df1-4543-bf6c-1ce235bd9deb" name="ThoiGianLamBai" columnType="Int32" virtualColumnType="Int32" persistent="ThoiGianLamBai" />
-          </generalXpObjectHasFields>
-          <generalXpObjectHasFields Id="4f0ab69e-69f0-4733-83bc-0da3ad259c32">
-            <simpleField Id="e1f18f7f-6afc-4197-a798-a1aa70356172" name="MaTruong" virtualColumnType="String" persistent="MaTruong" />
-          </generalXpObjectHasFields>
-          <generalXpObjectHasFields Id="39d6aeb4-e54c-4de2-80f4-57493832a0bd">
-            <simpleField Id="239d8e84-3b88-4ebb-8852-f36c3fdaa14b" name="DaLamBai" columnType="Int32" virtualColumnType="Int32" persistent="DaLamBai" />
-          </generalXpObjectHasFields>
-          <generalXpObjectHasFields Id="e205d4db-3a21-4b76-892a-1d7bbddd1a7c">
-            <simpleField Id="20a34b5c-0237-4d5d-8c24-7a972e1f735b" name="Diem" columnType="Double" virtualColumnType="Double" persistent="Diem" />
+          <generalXpObjectHasFields Id="982380f3-7b39-49db-b191-828405aa2221">
+            <field Id="1ca187e9-e058-4092-845b-0ef8417a736a" name="MaTruong" initialName="MaTruong" persistent="MaTruong" virtualColumnType="tblDSTruongTHCS" logicalType="tblDSTruongTHCS" delayedUpdateModifiedOnly="false" size="10" />
           </generalXpObjectHasFields>
         </fields>
-      </resultXpObject>
+      </xpObject>
     </dataBaseObjectModelHasClasses>
-    <dataBaseObjectModelHasClasses Id="b5b90bf9-7cdc-4d7d-8039-c60d2ca4a120">
-      <resultXpObject Id="c0106271-93bb-4418-8401-79a3b0b97c48" name="GetChiTietBangDiemByHS_TenKyKTResult" virtualName="GetChiTietBangDiemByHS_TenKyKTResult">
+    <dataBaseObjectModelHasClasses Id="ddb10dab-48c6-44c2-9bce-d4858529982f">
+      <xpObject Id="6f20b438-9827-422e-945e-653db4b67559" name="tblPasscode" baseClass="XPLiteObject" userFileName="tblPasscode" designerFileName="tblPasscode.Designer" className="tblPasscode" initialName="tblPasscode" virtualBaseClass="XPLiteObject" persistent="tblPasscode" virtualName="tblPasscode">
         <fields>
-          <generalXpObjectHasFields Id="040b8506-ec81-4fd0-a407-1a7a1cefcaf0">
-            <simpleField Id="4b22565d-adbd-4271-8225-a3ae8762fff7" name="HoTen" virtualColumnType="String" persistent="HoTen" />
+          <generalXpObjectHasFields Id="0fa23f03-1290-455c-8442-91b77611beb3">
+            <field Id="bf11e702-6262-40c3-98b4-bb6a4b6b98da" name="Id" columnType="Int32" initialName="Id" key="true" isIdentity="true" persistent="Id" virtualColumnType="Int32" delayedUpdateModifiedOnly="false" />
           </generalXpObjectHasFields>
-          <generalXpObjectHasFields Id="5407ffea-0ceb-4c8b-8f91-1384398fc950">
-            <simpleField Id="27fd832a-abd2-47a5-9f1a-bd479c101e51" name="MaBangDiem" columnType="Int32" virtualColumnType="Int32" persistent="MaBangDiem" />
+          <generalXpObjectHasFields Id="a2ab7bc6-933e-4817-b672-cd8c827ddb24">
+            <field Id="e48c7976-4ecf-4d90-b735-465706bbc412" name="Passcode" initialName="Passcode" persistent="Passcode" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="10" />
           </generalXpObjectHasFields>
-          <generalXpObjectHasFields Id="807b4aac-2e30-45f1-a2a2-ada19ebddcd4">
-            <simpleField Id="31860fe0-eb06-4f42-a1c0-25dfc96d841f" name="Id" columnType="Int32" virtualColumnType="Int32" persistent="Id" />
-          </generalXpObjectHasFields>
-          <generalXpObjectHasFields Id="596114c4-8bdc-4d9c-bc8e-130ca1302e4d">
-            <simpleField Id="1ea29e63-94e2-4f42-b2a0-acffe93a763d" name="Dung_Sai" columnType="Boolean" virtualColumnType="Boolean" persistent="Dung_Sai" />
-          </generalXpObjectHasFields>
-          <generalXpObjectHasFields Id="2c137372-ec2b-4978-8fa8-531a548b6d48">
-            <simpleField Id="85d3c20c-1c41-4cfc-b602-4e81c177deaa" name="MaCauHoi" columnType="Int32" virtualColumnType="Int32" persistent="MaCauHoi" />
-          </generalXpObjectHasFields>
-          <generalXpObjectHasFields Id="3afd5d7c-059b-44e9-bc98-0676d912e7e0">
-            <simpleField Id="7cc33bca-f84d-49b0-96ca-d166792be66e" name="TraLoi1" virtualColumnType="String" persistent="TraLoi1" />
-          </generalXpObjectHasFields>
-          <generalXpObjectHasFields Id="63df5a86-b801-4e6e-9f22-4085b6783fdc">
-            <simpleField Id="3c8dfa78-6444-440e-afae-551e656afdaf" name="TraLoi2" virtualColumnType="String" persistent="TraLoi2" />
-          </generalXpObjectHasFields>
-          <generalXpObjectHasFields Id="2d0c9c6f-2ad0-423b-be3d-497bc2ea6a10">
-            <simpleField Id="39ffeca9-1ef1-4b58-b573-cb7fec341527" name="TraLoi3" virtualColumnType="String" persistent="TraLoi3" />
-          </generalXpObjectHasFields>
-          <generalXpObjectHasFields Id="0adeeec0-2572-4fe7-9a07-e800db748a65">
-            <simpleField Id="a0a66494-033b-4551-86bd-eab89841a05a" name="TraLoi4" virtualColumnType="String" persistent="TraLoi4" />
-          </generalXpObjectHasFields>
-          <generalXpObjectHasFields Id="130b52d0-eec4-4e18-92c1-b289abf193e9">
-            <simpleField Id="e30c1346-694f-4934-a8d8-e21c77d48523" name="TraLoi5" virtualColumnType="String" persistent="TraLoi5" />
-          </generalXpObjectHasFields>
-          <generalXpObjectHasFields Id="bcf33ca5-eb6e-4a8b-906a-8ee1e250c16c">
-            <simpleField Id="69e4a3ae-bb87-46db-ad47-32dc71ba1708" name="TraLoi6" virtualColumnType="String" persistent="TraLoi6" />
-          </generalXpObjectHasFields>
-          <generalXpObjectHasFields Id="b5754869-bf46-4adf-8883-465093660f68">
-            <simpleField Id="271d1b69-4a5f-48de-a6d7-f470ba3a7cf2" name="TraLoi7" virtualColumnType="String" persistent="TraLoi7" />
-          </generalXpObjectHasFields>
-          <generalXpObjectHasFields Id="f35d4b78-06dd-47e2-b1d7-029d118c03a6">
-            <simpleField Id="553098b4-c058-478a-b657-6e9456146830" name="TraLoi8" virtualColumnType="String" persistent="TraLoi8" />
-          </generalXpObjectHasFields>
-          <generalXpObjectHasFields Id="c733aa1e-1299-4e2a-88ac-c1ec763c473b">
-            <simpleField Id="ddd38b6d-2fda-4bdb-9c76-89cfe5ed84f8" name="quizType" columnType="Int16" virtualColumnType="Int16" persistent="quizType" />
-          </generalXpObjectHasFields>
-          <generalXpObjectHasFields Id="91ec4232-f86f-4523-837f-412f1c96a6b3">
-            <simpleField Id="e021a227-c857-4673-b048-6a28c8aae4c8" name="NoiDung" virtualColumnType="String" persistent="NoiDung" />
-          </generalXpObjectHasFields>
-          <generalXpObjectHasFields Id="b421a120-0ad0-405a-bab4-ef1350643f03">
-            <simpleField Id="ae6cb0b3-5d32-4c1a-8d21-dd6f537e42c2" name="DapAnHocSinhChon" virtualColumnType="String" persistent="DapAnHocSinhChon" />
-          </generalXpObjectHasFields>
-          <generalXpObjectHasFields Id="00ca6feb-e4e7-4ed8-91a1-4aafc0762728">
-            <simpleField Id="fa559284-9bd1-4941-aaba-c028336a34e0" name="DapAn" virtualColumnType="String" persistent="DapAn" />
+          <generalXpObjectHasFields Id="6ca04337-e9b3-47ee-b2e8-1d2df1a019ce">
+            <field Id="9a628d70-ad68-43e4-9c61-0e53547f41df" name="Available" columnType="Boolean" initialName="Available" persistent="Available" virtualColumnType="Boolean" delayedUpdateModifiedOnly="false" defaultValue="Boolean#True" dbDefaultValue="((1))" />
           </generalXpObjectHasFields>
         </fields>
-      </resultXpObject>
+      </xpObject>
     </dataBaseObjectModelHasClasses>
-    <dataBaseObjectModelHasClasses Id="ed16ebbf-0be3-4836-881f-8f9c5e0d7cbe">
-      <xpObject Id="d657bf20-bb4f-42ed-940a-e9865a2aaf3e" name="tblKyKT" baseClass="XPLiteObject" userFileName="tblKyKT" designerFileName="tblKyKT.Designer" className="tblKyKT" initialName="tblKyKT" virtualBaseClass="XPLiteObject" persistent="tblKyKT" virtualName="tblKyKT">
+    <dataBaseObjectModelHasClasses Id="dc419ba8-0088-41d0-9b3d-20e8f5e700e0">
+      <xpObject Id="fd44bc26-8c77-4638-a6d6-6d06877f22c2" name="tblRoleType" baseClass="XPLiteObject" userFileName="tblRoleType" designerFileName="tblRoleType.Designer" className="tblRoleType" initialName="tblRoleType" virtualBaseClass="XPLiteObject" persistent="tblRoleType" virtualName="tblRoleType">
         <fields>
-          <generalXpObjectHasFields Id="ebcf5274-c801-4cc6-beb3-09b848180357">
-            <field Id="aac8188a-c58d-4c06-aa09-8bd3fc695983" name="MaKyKT" columnType="Int32" initialName="MaKyKT" key="true" isIdentity="true" persistent="MaKyKT" virtualColumnType="Int32" delayedUpdateModifiedOnly="false" />
+          <generalXpObjectHasFields Id="81e6f452-11c4-4c74-8040-fe77f142cafa">
+            <field Id="34089af9-8fa8-4322-9d52-988860c0c625" name="MaLoai" initialName="MaLoai" key="true" persistent="MaLoai" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="50" />
           </generalXpObjectHasFields>
-          <generalXpObjectHasFields Id="64cf3697-dd1f-4464-b8d1-7d9e5791dc35">
-            <field Id="4537d77a-3faf-430f-8577-190a26bed539" name="TenKyKT" initialName="TenKyKT" persistent="TenKyKT" virtualColumnType="String" delayedUpdateModifiedOnly="false" />
+          <generalXpObjectHasFields Id="0be7de07-81f4-4628-be4c-8cf665d15405">
+            <field Id="1b4b2ffb-2859-4aae-9ddd-202bd2041fe4" name="TenLoai" initialName="TenLoai" persistent="TenLoai" virtualColumnType="String" delayedUpdateModifiedOnly="false" />
           </generalXpObjectHasFields>
-          <generalXpObjectHasFields Id="44717103-864f-4873-a390-bc8c64dfac0a">
-            <field Id="ee56831e-8cf8-4d81-96c7-ef723b90ef14" name="ChoPhepKT" columnType="Boolean" initialName="ChoPhepKT" persistent="ChoPhepKT" virtualColumnType="Boolean" delayedUpdateModifiedOnly="false" defaultValue="Boolean#True" dbDefaultValue="('true')" />
+        </fields>
+      </xpObject>
+    </dataBaseObjectModelHasClasses>
+    <dataBaseObjectModelHasClasses Id="e8990315-22d5-4522-a22b-74c29c4ac0af">
+      <xpObject Id="be9e856d-d128-499c-9303-77ae2c6f2e7d" name="tblTaiKhoanGV" baseClass="XPLiteObject" userFileName="tblTaiKhoanGV" designerFileName="tblTaiKhoanGV.Designer" className="tblTaiKhoanGV" initialName="tblTaiKhoanGV" virtualBaseClass="XPLiteObject" persistent="tblTaiKhoanGV" virtualName="tblTaiKhoanGV">
+        <fields>
+          <generalXpObjectHasFields Id="53d23d77-12fd-4e4e-bc9e-5936d00fb3d5">
+            <field Id="5efc8fda-e9cc-4d91-9373-d372f752f9da" name="TenTaiKhoan" initialName="TenTaiKhoan" key="true" persistent="TenTaiKhoan" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="50" />
           </generalXpObjectHasFields>
-          <generalXpObjectHasFields Id="cb722009-043d-465c-9d14-d9e8e5ddb4b2">
-            <field Id="157bd652-344b-4d41-9cef-7244769cd644" name="MatMa" initialName="MatMa" persistent="MatMa" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="50" defaultValue="String#123456" dbDefaultValue="('123456')" />
+          <generalXpObjectHasFields Id="fd093ad3-50e3-4a7b-bfb1-8d639d6e8002">
+            <field Id="a6ffd967-fbb5-4d98-92e9-14345c7f35ad" name="TenHienThi" initialName="TenHienThi" persistent="TenHienThi" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="250" />
           </generalXpObjectHasFields>
-          <generalXpObjectHasFields Id="a2746b1c-140a-4a23-982c-651b0c04ab30">
-            <field Id="7da8fff6-9c20-4b58-a952-a5ecf7a01d44" name="HeSo" columnType="Int16" initialName="HeSo" persistent="HeSo" virtualColumnType="Int16" delayedUpdateModifiedOnly="false" defaultValue="Int16#1" dbDefaultValue="((1))" />
+          <generalXpObjectHasFields Id="304e0a38-649b-4760-b662-1bb1bb95720a">
+            <field Id="34aa5061-abc3-4e42-ac2b-1c144159af1d" name="MatKhau" initialName="MatKhau" persistent="MatKhau" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="Unlimited" />
           </generalXpObjectHasFields>
-          <generalXpObjectHasFields Id="341e9c5e-b484-4e85-a1db-1e75a6827788">
-            <field Id="ee27a175-7ff5-423d-9d1b-d9e9fabf7077" name="TongSoCauHoi" columnType="Int16" initialName="TongSoCauHoi" persistent="TongSoCauHoi" virtualColumnType="Int16" delayedUpdateModifiedOnly="false" defaultValue="Int16#10" dbDefaultValue="((10))" />
+          <generalXpObjectHasFields Id="2925db38-0c3d-4389-88e0-4304733a9d4d">
+            <field Id="52a60a4a-7006-4de0-a478-3c3df63976bb" name="RoleType" initialName="RoleType" persistent="RoleType" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="50" defaultValue="String#-1" dbDefaultValue="((-1))" />
           </generalXpObjectHasFields>
-          <generalXpObjectHasFields Id="d0d03d4b-57b0-4d36-9464-282894ea7bd1">
-            <field Id="2d879411-1a95-4b18-afba-13d1e654fafb" name="MaTruong" initialName="MaTruong" persistent="MaTruong" virtualColumnType="tblDSTruongTHCS" logicalType="tblDSTruongTHCS" delayedUpdateModifiedOnly="false" size="10" />
+          <generalXpObjectHasFields Id="ad184a1a-f707-4aca-8445-ed3b84944cb0">
+            <field Id="c7b08152-aa4e-47e3-adde-f7dd46032c61" name="Email" initialName="Email" persistent="Email" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="250" />
           </generalXpObjectHasFields>
-          <generalXpObjectHasFields Id="ccf5314e-f778-42f8-acb8-fd3d6dc55f6b">
-            <field Id="9deb0f59-5b82-4cfc-8216-cacf040b4bc6" name="ThoiGianLamBai" columnType="Int32" initialName="ThoiGianLamBai" persistent="ThoiGianLamBai" virtualColumnType="Int32" delayedUpdateModifiedOnly="false" defaultValue="Int32#15" dbDefaultValue="((15))" />
-          </generalXpObjectHasFields>
-          <generalXpObjectHasFields Id="86c39ad9-d27b-4c7a-86ff-e27f66663150">
-            <field Id="4e52f6db-0de7-4218-86ce-21225105cb92" name="TronTL" columnType="Boolean" initialName="TronTL" persistent="TronTL" virtualColumnType="Boolean" delayedUpdateModifiedOnly="false" defaultValue="Boolean#False" dbDefaultValue="('false')" />
-          </generalXpObjectHasFields>
-          <generalXpObjectHasFields Id="28acb4c4-c3f6-442e-b213-078367021467">
-            <field Id="d743514d-c4cc-44dc-b0bf-865a915c56ea" name="OrderNo" columnType="Int16" initialName="OrderNo" persistent="OrderNo" virtualColumnType="Int16" delayedUpdateModifiedOnly="false" defaultValue="Int16#1" dbDefaultValue="((1))" />
-          </generalXpObjectHasFields>
-          <generalXpObjectHasFields Id="eb012f58-cf4a-4369-a2e6-5a6178ef3426">
-            <field Id="558c8793-d3b0-4bad-82a1-67222507aaaa" name="LienKetNgoai" columnType="Boolean" initialName="LienKetNgoai" persistent="LienKetNgoai" virtualColumnType="Boolean" delayedUpdateModifiedOnly="false" defaultValue="Boolean#False" dbDefaultValue="((0))" />
-          </generalXpObjectHasFields>
-          <generalXpObjectHasFields Id="96f3237c-4a6a-49c8-9bf8-d4a6b235dfc6">
-            <field Id="370565b3-7b08-4425-9170-4e09097ad126" name="LinkLienKet" initialName="LinkLienKet" persistent="LinkLienKet" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="250" />
-          </generalXpObjectHasFields>
-          <generalXpObjectHasFields Id="275bbd4d-b256-4ccd-b599-f50151e54fda">
-            <field Id="6b758a32-8e14-4492-82d8-4840e743d3db" name="Show" columnType="Boolean" initialName="Show" persistent="Show" virtualColumnType="Boolean" delayedUpdateModifiedOnly="false" defaultValue="Boolean#True" dbDefaultValue="((1))" />
-          </generalXpObjectHasFields>
-          <generalXpObjectHasFields Id="e1531eaa-0d96-4e55-80a6-2b823bbd3c5d">
-            <field Id="09f16173-b0ce-41dc-884c-cfc5615359bd" name="LuaChonPhanLoaiCauHoi" initialName="LuaChonPhanLoaiCauHoi" persistent="LuaChonPhanLoaiCauHoi" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="Unlimited" />
-          </generalXpObjectHasFields>
-          <generalXpObjectHasFields Id="9df2d7e9-b72e-4dcb-b665-9e2dc4750c74">
-            <field Id="b8fd8416-474c-4334-8b57-23ee3e83a064" name="KhoiLop" initialName="KhoiLop" persistent="KhoiLop" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="50" defaultValue="String#6,7,8,9" dbDefaultValue="('6,7,8,9')" />
-          </generalXpObjectHasFields>
-          <generalXpObjectHasFields Id="2a993fba-b4d9-491e-b7f5-65ff95659672">
-            <field Id="24ce9d20-e96a-4e00-9833-7c3b5c0c464f" name="HienThiDiem" columnType="Boolean" initialName="HienThiDiem" persistent="HienThiDiem" virtualColumnType="Boolean" delayedUpdateModifiedOnly="false" defaultValue="Boolean#True" dbDefaultValue="('true')" />
+          <generalXpObjectHasFields Id="b5a53bed-6a96-4a38-a22b-cc7533584bd9">
+            <field Id="d9798438-b8f8-4faa-9856-32d22ec5673e" name="MaTruong" initialName="MaTruong" persistent="MaTruong" virtualColumnType="tblDSTruongTHCS" logicalType="tblDSTruongTHCS" delayedUpdateModifiedOnly="false" size="10" />
           </generalXpObjectHasFields>
         </fields>
         <saTargets>
-          <simpleAssociation Id="bc83e56a-03b2-44eb-93f7-d7af96dca982" sourceCollectionName="tblBangDiems" name="tblBangDiemReferencestblKyKT" targetFieldName="MaKyKT">
-            <xpObjectMoniker Id="f478978b-f11b-4cc6-8cc3-b242ea882cf1" />
-          </simpleAssociation>
-          <simpleAssociation Id="d1c8e8ea-01e0-4d83-933c-c9484ac55a35" sourceCollectionName="tblBoCauHois" name="tblBoCauHoiReferencestblKyKT" targetFieldName="MaKyKT">
-            <xpObjectMoniker Id="2dd80bf0-9161-4d8b-88d4-7bdeebca17af" />
+          <simpleAssociation Id="5eb44b4e-ad05-4eda-8570-646dd99bfc4e" sourceCollectionName="tblLops" name="tblLopReferencestblTaiKhoanGV" targetFieldName="TenTaiKhoan">
+            <xpObjectMoniker Id="61234ee7-fc88-4bb0-83d8-36c4df02b56a" />
           </simpleAssociation>
         </saTargets>
         <collectionFields>
-          <xpObjectHasCollectionFields Id="4e035db7-6639-4316-8b89-d80ebfb757ed">
-            <collectionField Id="dcb9b49c-208b-4ef2-8f59-ecfade7d9e7c" name="tblBangDiems" />
-          </xpObjectHasCollectionFields>
-          <xpObjectHasCollectionFields Id="5d0c6c79-361c-4db9-b004-0032def3b611">
-            <collectionField Id="01685b95-bd87-4804-8d5c-92bb9d773e04" name="tblBoCauHois" />
+          <xpObjectHasCollectionFields Id="6f16d366-259a-43b1-b03e-5d0071c2b983">
+            <collectionField Id="891b9cd9-3f8c-4572-8439-1d9addc7c7f6" name="tblLops" />
           </xpObjectHasCollectionFields>
         </collectionFields>
       </xpObject>
     </dataBaseObjectModelHasClasses>
-    <dataBaseObjectModelHasClasses Id="9cc1b3aa-4da0-4493-922e-35b16f7e1505">
-      <resultXpObject Id="758a0995-5e01-4852-aa14-bfecfeb94be7" name="GetKyKTbyHocSinhResult1" virtualName="GetKyKTbyHocSinhResult1">
+    <dataBaseObjectModelHasClasses Id="0e692c56-d320-407d-83f5-29f9b42600e9">
+      <xpObject Id="3bdb69b7-09b1-4b4a-aedc-78b23f38eaa8" name="tblKhoi" baseClass="XPLiteObject" userFileName="tblKhoi" designerFileName="tblKhoi.Designer" className="tblKhoi" initialName="tblKhoi" virtualBaseClass="XPLiteObject" persistent="tblKhoi" virtualName="tblKhoi">
         <fields>
-          <generalXpObjectHasFields Id="fe77cc96-5cf3-47a0-a32d-cf6ff4486c35">
-            <simpleField Id="9049febd-88bc-4d39-b593-397ae9bc94d3" name="MaKyKT" columnType="Int32" virtualColumnType="Int32" persistent="MaKyKT" />
+          <generalXpObjectHasFields Id="0e1105b5-503a-42d5-949f-adc81d6aeaee">
+            <field Id="f38d5e7e-1b87-4787-a204-fe5c9660e4ff" name="ID" columnType="Int32" initialName="ID" key="true" isIdentity="true" persistent="ID" virtualColumnType="Int32" delayedUpdateModifiedOnly="false" />
           </generalXpObjectHasFields>
-          <generalXpObjectHasFields Id="68297505-3146-429d-b54e-40895fba0eb0">
-            <simpleField Id="bb9dc40b-eebb-4616-b80b-2692c724cf50" name="TenKyKT" virtualColumnType="String" persistent="TenKyKT" />
+          <generalXpObjectHasFields Id="1b0283c0-7d45-4d3f-a525-c8221a36ed20">
+            <field Id="01e7b7aa-f10d-4390-a9d1-fd86e321cb03" name="Cap" columnType="Int32" initialName="Cap" persistent="Cap" virtualColumnType="Int32" delayedUpdateModifiedOnly="false" />
           </generalXpObjectHasFields>
-          <generalXpObjectHasFields Id="80b9734e-e04b-43c2-8d99-1ad2a736d67b">
-            <simpleField Id="c9991d76-8f36-453c-bbcc-455448f99639" name="ChoPhepKT" columnType="Boolean" virtualColumnType="Boolean" persistent="ChoPhepKT" />
-          </generalXpObjectHasFields>
-          <generalXpObjectHasFields Id="dd14ec34-8697-4bbf-866c-4b1a4e948e08">
-            <simpleField Id="72e99750-e72a-4c83-b7b9-b0bd34a8caee" name="MatMa" virtualColumnType="String" persistent="MatMa" />
-          </generalXpObjectHasFields>
-          <generalXpObjectHasFields Id="6ac4a59e-dddc-4d3c-8b6a-21595d66eeda">
-            <simpleField Id="ff884306-d18e-4042-b411-6f82445275dd" name="HeSo" columnType="Int16" virtualColumnType="Int16" persistent="HeSo" />
-          </generalXpObjectHasFields>
-          <generalXpObjectHasFields Id="e542bec1-fc82-49ad-aa58-d22dbb8268ea">
-            <simpleField Id="d1d757f7-ac22-4cff-9cd7-426df083ffba" name="TongSoCauHoi" columnType="Int16" virtualColumnType="Int16" persistent="TongSoCauHoi" />
-          </generalXpObjectHasFields>
-          <generalXpObjectHasFields Id="6cae32d6-e7f1-4ca5-a31f-8b3e1521c909">
-            <simpleField Id="50297ca2-1822-422f-9aa1-0a34cf0fce20" name="ThoiGianLamBai" columnType="Int32" virtualColumnType="Int32" persistent="ThoiGianLamBai" />
-          </generalXpObjectHasFields>
-          <generalXpObjectHasFields Id="3858ccd4-3bb7-40ff-a82a-986ad2a967e2">
-            <simpleField Id="174ef08f-cbc3-4df9-ba79-4982207cca4e" name="MaTruong" virtualColumnType="String" persistent="MaTruong" />
-          </generalXpObjectHasFields>
-          <generalXpObjectHasFields Id="d4cfb5d0-12ef-443c-93cc-b9be72e53e2e">
-            <simpleField Id="4a8bfbf0-42fa-4a50-bae8-5093b05fbcc3" name="DaLamBai" columnType="Int32" virtualColumnType="Int32" persistent="DaLamBai" />
-          </generalXpObjectHasFields>
-          <generalXpObjectHasFields Id="03d20ef5-49b2-45d4-b684-f01129662e84">
-            <simpleField Id="ac119fe1-c2e3-4fe1-adf8-03d8922456f9" name="Diem" columnType="Double" virtualColumnType="Double" persistent="Diem" />
-          </generalXpObjectHasFields>
-          <generalXpObjectHasFields Id="466a9515-a8aa-45b1-89ce-52dfeacec387">
-            <simpleField Id="8640fa33-6868-403d-aea8-fe5d0f3227bd" name="OrderNo" columnType="Int16" virtualColumnType="Int16" persistent="OrderNo" />
-          </generalXpObjectHasFields>
-        </fields>
-      </resultXpObject>
-    </dataBaseObjectModelHasClasses>
-    <dataBaseObjectModelHasClasses Id="a885766b-1e64-45df-99cd-c0f4339fa12a">
-      <xpObject Id="fff06a1f-4236-4ef3-999a-95572397369d" name="tblKhoi" baseClass="XPLiteObject" userFileName="tblKhoi" designerFileName="tblKhoi.Designer" className="tblKhoi" initialName="tblKhoi" virtualBaseClass="XPLiteObject" persistent="tblKhoi" virtualName="tblKhoi">
-        <fields>
-          <generalXpObjectHasFields Id="a5004aa1-9d21-4b3f-96a8-34448b45056a">
-            <field Id="aa170565-6c11-4671-877e-af873eb6114b" name="ID" columnType="Int32" initialName="ID" key="true" isIdentity="true" persistent="ID" virtualColumnType="Int32" delayedUpdateModifiedOnly="false" />
-          </generalXpObjectHasFields>
-          <generalXpObjectHasFields Id="12ed85b4-13dd-4a6c-bd10-e3eeee6602e1">
-            <field Id="71012da3-b2a8-4274-b60e-1a2d65f90525" name="Cap" columnType="Int32" initialName="Cap" persistent="Cap" virtualColumnType="Int32" delayedUpdateModifiedOnly="false" />
-          </generalXpObjectHasFields>
-          <generalXpObjectHasFields Id="b97b2e16-518f-402e-821e-7314186839d6">
-            <field Id="f04fc2d4-6535-4b2a-adc4-86a546320194" name="Khoi" columnType="Int32" initialName="Khoi" persistent="Khoi" virtualColumnType="Int32" delayedUpdateModifiedOnly="false" />
-          </generalXpObjectHasFields>
-        </fields>
-      </xpObject>
-    </dataBaseObjectModelHasClasses>
-    <dataBaseObjectModelHasClasses Id="de4ba32c-7035-4138-acf8-ed6484bbb768">
-      <resultXpObject Id="8609e588-ff24-483e-b4aa-3f7342015ac9" name="GetKyKTbyHocSinhResult2" virtualName="GetKyKTbyHocSinhResult2">
-        <fields>
-          <generalXpObjectHasFields Id="23c309be-29cb-41fe-a6e6-6cc1363ab0f7">
-            <simpleField Id="ca37954c-c7e2-4af9-bccf-415aac032d9c" name="MaKyKT" columnType="Int32" virtualColumnType="Int32" persistent="MaKyKT" />
-          </generalXpObjectHasFields>
-          <generalXpObjectHasFields Id="6554c38a-2c13-417f-b910-d89014ef389a">
-            <simpleField Id="2fa77841-dac0-4461-be4e-55884b1e07c7" name="TenKyKT" virtualColumnType="String" persistent="TenKyKT" />
-          </generalXpObjectHasFields>
-          <generalXpObjectHasFields Id="261ef943-24d0-47f7-be02-7f578cce531a">
-            <simpleField Id="88713ca8-2a9b-4305-b08c-0d93d017b5ef" name="ChoPhepKT" columnType="Boolean" virtualColumnType="Boolean" persistent="ChoPhepKT" />
-          </generalXpObjectHasFields>
-          <generalXpObjectHasFields Id="c96430c1-57be-453b-a33e-e090b04303d7">
-            <simpleField Id="de7d9962-9e90-4d9b-8e5f-b38e3949610f" name="MatMa" virtualColumnType="String" persistent="MatMa" />
-          </generalXpObjectHasFields>
-          <generalXpObjectHasFields Id="affa4a75-0a7f-4801-8fb0-c0f74856039b">
-            <simpleField Id="d56685d4-6026-453a-9b9b-18b33b593a15" name="HeSo" columnType="Int16" virtualColumnType="Int16" persistent="HeSo" />
-          </generalXpObjectHasFields>
-          <generalXpObjectHasFields Id="1fea1fd0-88dc-43c0-a327-3946473897eb">
-            <simpleField Id="cb72afff-22b2-4ce2-bccb-f5c45ef69650" name="TongSoCauHoi" columnType="Int16" virtualColumnType="Int16" persistent="TongSoCauHoi" />
-          </generalXpObjectHasFields>
-          <generalXpObjectHasFields Id="6f692ef7-1136-455e-882c-868283c9d390">
-            <simpleField Id="b05eff86-f941-4e01-903d-01374864014e" name="ThoiGianLamBai" columnType="Int32" virtualColumnType="Int32" persistent="ThoiGianLamBai" />
-          </generalXpObjectHasFields>
-          <generalXpObjectHasFields Id="d9976f43-473c-42c3-8b7b-fafffde624d5">
-            <simpleField Id="5f9633a2-0178-4c23-8b29-6b860ace9978" name="MaTruong" virtualColumnType="String" persistent="MaTruong" />
-          </generalXpObjectHasFields>
-          <generalXpObjectHasFields Id="16bf12b6-27e3-47c5-a5dc-e2b0cb6f16b6">
-            <simpleField Id="66a8621c-c5cd-48cf-9fd1-f102cf9837a2" name="DaLamBai" columnType="Int32" virtualColumnType="Int32" persistent="DaLamBai" />
-          </generalXpObjectHasFields>
-          <generalXpObjectHasFields Id="8924463e-992a-4651-9811-1670a6890ed4">
-            <simpleField Id="ac752524-474b-41ca-bec1-c7ac2ae015dd" name="Diem" columnType="Double" virtualColumnType="Double" persistent="Diem" />
-          </generalXpObjectHasFields>
-          <generalXpObjectHasFields Id="470fbf32-133d-4a81-abd1-997664ee12f0">
-            <simpleField Id="756e5067-60af-40fe-902d-189da16190dd" name="OrderNo" columnType="Int16" virtualColumnType="Int16" persistent="OrderNo" />
-          </generalXpObjectHasFields>
-          <generalXpObjectHasFields Id="2c489d72-53f1-4cc1-af18-7e7778fe42f3">
-            <simpleField Id="a4f021da-3a83-4a42-9794-46c219eaeeee" name="HienThiDiem" columnType="Boolean" virtualColumnType="Boolean" persistent="HienThiDiem" />
-          </generalXpObjectHasFields>
-        </fields>
-      </resultXpObject>
-    </dataBaseObjectModelHasClasses>
-    <dataBaseObjectModelHasClasses Id="6449b6f0-0df7-4013-bf6f-238b4dc996a2">
-      <xpObject Id="e3b19209-204e-4fd3-89b7-4928011da49e" name="tblBaiHoc" baseClass="XPLiteObject" userFileName="tblBaiHoc" designerFileName="tblBaiHoc.Designer" className="tblBaiHoc" initialName="tblBaiHoc" virtualBaseClass="XPLiteObject" persistent="tblBaiHoc" virtualName="tblBaiHoc">
-        <fields>
-          <generalXpObjectHasFields Id="625b46fc-bc7c-4d42-9500-49fa813467f5">
-            <field Id="a79c0437-c3d3-4aae-9383-c9f93442eb25" name="BaiHocId" columnType="Int32" initialName="BaiHocId" key="true" isIdentity="true" persistent="BaiHocId" virtualColumnType="Int32" delayedUpdateModifiedOnly="false" />
-          </generalXpObjectHasFields>
-          <generalXpObjectHasFields Id="d9b4a8e1-1e23-4aaf-a64a-2fb132e9760b">
-            <field Id="67e54dbf-fc96-4f90-bd8f-c41bf3108332" name="TieuDe" initialName="TieuDe" persistent="TieuDe" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="Unlimited" />
-          </generalXpObjectHasFields>
-          <generalXpObjectHasFields Id="5c5b972a-f24e-4ec5-88bc-4ba60dcc601e">
-            <field Id="d35f06d3-344b-49f5-b9a4-bc0be2c7bc7f" name="NoiDung" initialName="NoiDung" persistent="NoiDung" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="Unlimited" />
-          </generalXpObjectHasFields>
-          <generalXpObjectHasFields Id="df090212-982d-497d-8edb-f9b824b2fa06">
-            <field Id="2dda1e05-5449-4764-9f61-14fe69f3d38f" name="CreateTime" columnType="DateTime" initialName="CreateTime" persistent="CreateTime" virtualColumnType="DateTime" delayedUpdateModifiedOnly="false" defaultValue="DateTime#08/25/2023 22:37:00" dbDefaultValue="(getdate())" />
-          </generalXpObjectHasFields>
-          <generalXpObjectHasFields Id="58614040-ad90-4796-b073-32f990fb03f9">
-            <field Id="3250ba6d-aa5d-45b7-807f-508d2e4560e3" name="ModifyTime" columnType="DateTime" initialName="ModifyTime" persistent="ModifyTime" virtualColumnType="DateTime" delayedUpdateModifiedOnly="false" />
-          </generalXpObjectHasFields>
-          <generalXpObjectHasFields Id="d819cade-0c12-4f9f-a3e5-e08164c80cbb">
-            <field Id="7bc795c0-a98d-46ca-9357-804f21bebc8f" name="Show" columnType="Boolean" initialName="Show" persistent="Show" virtualColumnType="Boolean" delayedUpdateModifiedOnly="false" defaultValue="Boolean#True" dbDefaultValue="((1))" />
-          </generalXpObjectHasFields>
-          <generalXpObjectHasFields Id="6b8ca873-b93c-4819-bd19-da9a4a339784">
-            <field Id="ed567ff4-2cc6-461a-b4b3-8068d4e88e53" name="Tags" initialName="Tags" persistent="Tags" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="Unlimited" />
-          </generalXpObjectHasFields>
-          <generalXpObjectHasFields Id="ca749522-b566-4d59-b9d0-e8b94cee2fe1">
-            <field Id="aceb44fd-cf3f-41fb-9bf6-e6f350ad1c66" name="ChuDe" initialName="ChuDe" persistent="ChuDe" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="50" />
-          </generalXpObjectHasFields>
-          <generalXpObjectHasFields Id="6701e149-d950-4625-a498-4c87aed40c88">
-            <field Id="e08f7cb4-1390-4144-9267-1ac61eadf7bc" name="Owner" initialName="Owner" persistent="Owner" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="50" />
-          </generalXpObjectHasFields>
-          <generalXpObjectHasFields Id="78e10844-6491-4d93-8b4b-2be7d09dc160">
-            <field Id="bcd32969-5750-457c-b3eb-3e85d4a00a9c" name="TieuDeImage" initialName="TieuDeImage" persistent="TieuDeImage" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="Unlimited" />
-          </generalXpObjectHasFields>
-          <generalXpObjectHasFields Id="c9273dc4-8469-48bc-ad2a-45d9921cc973">
-            <field Id="be6ce627-2be1-46bb-85c9-5388607e9045" name="Views" columnType="Int32" initialName="Views" persistent="Views" virtualColumnType="Int32" delayedUpdateModifiedOnly="false" defaultValue="Int32#1" dbDefaultValue="((1))" />
+          <generalXpObjectHasFields Id="d9a6121a-0381-48a6-973e-2183ae2f3335">
+            <field Id="aeb81803-ffa4-417f-8489-847ad3bae379" name="Khoi" columnType="Int32" initialName="Khoi" persistent="Khoi" virtualColumnType="Int32" delayedUpdateModifiedOnly="false" />
           </generalXpObjectHasFields>
         </fields>
         <indexes>
-          <xpObjectHasIndexes Id="39f53d35-26aa-4f0c-9cea-cb8deb6e4e04">
-            <index Id="cf41d465-6fe6-4a70-88eb-d58d0098c90c" name="BaiHocId">
+          <xpObjectHasIndexes Id="c1da76c7-20e5-4eec-8c1c-67c741ed608d">
+            <index Id="85d08e1e-92cb-4529-b28e-69745caaf66f" name="IX_tblKhoi" unique="true">
               <fieldsInIndex>
-                <indexReferencesFields Id="53a098e2-ac14-4b99-abf3-cb1f8bf7cff1">
-                  <fieldMoniker Id="a79c0437-c3d3-4aae-9383-c9f93442eb25" />
+                <indexReferencesFields Id="c0abca7a-dde9-4ec7-955f-8c2e4080773f">
+                  <fieldMoniker Id="aeb81803-ffa4-417f-8489-847ad3bae379" />
                 </indexReferencesFields>
               </fieldsInIndex>
             </index>
           </xpObjectHasIndexes>
         </indexes>
       </xpObject>
+    </dataBaseObjectModelHasClasses>
+    <dataBaseObjectModelHasClasses Id="c96e23cc-6d55-417c-898a-0df4fba5c4a5">
+      <xpObject Id="9ffe23d9-78b7-4011-b51c-f45c3b5b70d7" name="tblBaiHoc" baseClass="XPLiteObject" userFileName="tblBaiHoc" designerFileName="tblBaiHoc.Designer" className="tblBaiHoc" initialName="tblBaiHoc" virtualBaseClass="XPLiteObject" persistent="tblBaiHoc" virtualName="tblBaiHoc">
+        <fields>
+          <generalXpObjectHasFields Id="b2ea3ff2-69ee-4e88-b699-0343eae1c510">
+            <field Id="75ebc001-e6bf-4ce3-bf43-0d74e3549ccd" name="BaiHocId" columnType="Int32" initialName="BaiHocId" key="true" isIdentity="true" persistent="BaiHocId" virtualColumnType="Int32" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="00c3402e-e5a3-4b61-8480-814d7f92a6d1">
+            <field Id="2c195f23-bc78-4c12-bc8f-9df9f730f734" name="TieuDe" initialName="TieuDe" persistent="TieuDe" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="Unlimited" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="44ed77b0-d580-4ec6-ae71-2e8b19e7ffbe">
+            <field Id="090b32c7-fd59-4533-a1cf-42bd2895ec8d" name="NoiDung" initialName="NoiDung" persistent="NoiDung" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="Unlimited" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="c5bb512a-9460-4811-809c-25b25040e4ca">
+            <field Id="bbbfc300-8c6e-4a1f-901b-d2bccfba03ed" name="CreateTime" columnType="DateTime" initialName="CreateTime" persistent="CreateTime" virtualColumnType="DateTime" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="a2cacdad-f60c-4c58-9213-aa23359f8f39">
+            <field Id="416ba3e9-2643-4cf9-8d80-fed1add220ba" name="ModifyTime" columnType="DateTime" initialName="ModifyTime" persistent="ModifyTime" virtualColumnType="DateTime" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="474100cb-c740-4724-9b75-012cc5ceef5d">
+            <field Id="8088e995-fcd3-4036-a35b-b5a10063e48a" name="Show" columnType="Boolean" initialName="Show" persistent="Show" virtualColumnType="Boolean" delayedUpdateModifiedOnly="false" defaultValue="Boolean#True" dbDefaultValue="((1))" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="2b558974-1e9c-4c0e-9ece-578972af1d87">
+            <field Id="5084c871-239b-4cce-94cf-e9978bbffcf6" name="Tags" initialName="Tags" persistent="Tags" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="Unlimited" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="2e973a60-8e39-4771-a7cd-2cd16492ca3a">
+            <field Id="e4cc0e97-073f-4d57-834d-e29c1255ca4c" name="ChuDeId" columnType="Int32" initialName="ChuDeId" persistent="ChuDeId" virtualColumnType="tblChuDe" logicalType="tblChuDe" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="5b372725-b3c5-4975-a9d7-88885b93fd40">
+            <field Id="131f11e8-e080-4b95-bd31-dcf4f3b653fd" name="Owner" initialName="Owner" persistent="Owner" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="50" defaultValue="String#GV NAK" dbDefaultValue="('GV NAK')" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="621636dd-bc0d-40e3-8bbd-73734c4c2013">
+            <field Id="af35474b-9f45-4412-9629-a86d736cfcca" name="TieuDeImage" initialName="TieuDeImage" persistent="TieuDeImage" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="Unlimited" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="5acb6a15-aec6-4d80-80fe-9a8b92d612c6">
+            <field Id="903cc060-d5c7-4b17-8152-0babb9c69679" name="Views" columnType="Int32" initialName="Views" persistent="Views" virtualColumnType="Int32" delayedUpdateModifiedOnly="false" defaultValue="Int32#0" dbDefaultValue="((0))" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="8a71c4e2-b614-4c59-b7fe-7ad78b09e277">
+            <field Id="2f1f0d50-0d3a-4064-9a65-08d1f75af705" name="Khoi" columnType="Int32" initialName="Khoi" persistent="Khoi" virtualColumnType="Int32" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+        </fields>
+        <indexes>
+          <xpObjectHasIndexes Id="02518784-70c6-415c-9ae1-346ac95e010c">
+            <index Id="5dd2d644-61fa-4a11-8ecd-e9981d881013" name="BaiHocId">
+              <fieldsInIndex>
+                <indexReferencesFields Id="f3056fc1-c3b4-44e5-801f-8fc2ed278bb9">
+                  <fieldMoniker Id="75ebc001-e6bf-4ce3-bf43-0d74e3549ccd" />
+                </indexReferencesFields>
+              </fieldsInIndex>
+            </index>
+          </xpObjectHasIndexes>
+        </indexes>
+      </xpObject>
+    </dataBaseObjectModelHasClasses>
+    <dataBaseObjectModelHasClasses Id="f3890448-1912-42f1-9de1-da17a5ec6d51">
+      <xpObject Id="12e15bae-4067-4c4e-a762-d239533f7526" name="tblChuDe" baseClass="XPLiteObject" userFileName="tblChuDe" designerFileName="tblChuDe.Designer" className="tblChuDe" initialName="tblChuDe" virtualBaseClass="XPLiteObject" persistent="tblChuDe" virtualName="tblChuDe">
+        <fields>
+          <generalXpObjectHasFields Id="7dcd7a94-15f0-410a-854f-148da036c7a1">
+            <field Id="28ce7236-8354-4e7d-9262-a322ae4faf33" name="ChuDeId" columnType="Int32" initialName="ChuDeId" key="true" isIdentity="true" persistent="ChuDeId" virtualColumnType="Int32" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="77d691fd-2550-4262-b171-0a7cbbbadc98">
+            <field Id="94264a49-dd35-4f2b-b6a3-6697d4ff82c5" name="NoiDung" initialName="NoiDung" persistent="NoiDung" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="Unlimited" />
+          </generalXpObjectHasFields>
+        </fields>
+        <saTargets>
+          <simpleAssociation Id="b405f2de-42fe-433d-9e29-5614b513805a" sourceCollectionName="tblBaiHocs" name="tblBaiHocReferencestblChuDe" targetFieldName="ChuDeId">
+            <xpObjectMoniker Id="9ffe23d9-78b7-4011-b51c-f45c3b5b70d7" />
+          </simpleAssociation>
+        </saTargets>
+        <collectionFields>
+          <xpObjectHasCollectionFields Id="a6872e54-d8e9-4433-b8dc-dfb3c2f77be6">
+            <collectionField Id="59ed0261-8e10-4077-b621-c74469dcecc7" name="tblBaiHocs" />
+          </xpObjectHasCollectionFields>
+        </collectionFields>
+      </xpObject>
+    </dataBaseObjectModelHasClasses>
+    <dataBaseObjectModelHasClasses Id="f774d7fb-d604-4a91-bde0-30aa660395ad">
+      <resultXpObject Id="0a9f1027-1a88-40a8-8917-78f868a437ec" name="GetKyKTbyHocSinhResult" virtualName="GetKyKTbyHocSinhResult">
+        <fields>
+          <generalXpObjectHasFields Id="7578200d-5d69-443d-88d6-75260e4bef57">
+            <simpleField Id="9b85d80c-d840-4358-8975-e370f21f1eea" name="MaKyKT" columnType="Int32" virtualColumnType="Int32" persistent="MaKyKT" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="86e3f8b5-292f-47d8-8f73-a48d4d92e654">
+            <simpleField Id="a46f7828-2965-4b7a-ae8d-a359d8419df1" name="OrderNo" columnType="Int16" virtualColumnType="Int16" persistent="OrderNo" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="07f46ac5-482f-45a4-8e4b-c46fc2a67c56">
+            <simpleField Id="e60a0543-a5da-498d-a959-515491e56a6a" name="TenKyKT" virtualColumnType="String" persistent="TenKyKT" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="01d49e79-6c3a-42cc-a997-66c0d4982aa7">
+            <simpleField Id="2f648732-beee-46ec-bbd1-d521c4434991" name="ChoPhepKT" columnType="Boolean" virtualColumnType="Boolean" persistent="ChoPhepKT" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="fd5a18fd-2c48-40ea-882d-9b9ca3a12c69">
+            <simpleField Id="5b31ffa0-5850-4ecb-a2f8-b6befe70af6e" name="MatMa" virtualColumnType="String" persistent="MatMa" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="f26909f3-54cf-44ca-9d9b-c62b41df693d">
+            <simpleField Id="710638d4-a1d2-4aa1-a07d-e79f988ac47d" name="HeSo" columnType="Int16" virtualColumnType="Int16" persistent="HeSo" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="90e0c97a-1b68-41cd-aae5-b6a55f858e22">
+            <simpleField Id="3e76fc52-5b32-44d4-bee9-91cdf8c34c68" name="TongSoCauHoi" columnType="Int16" virtualColumnType="Int16" persistent="TongSoCauHoi" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="f2a4cbe7-00d1-4368-8614-c1f13220ffad">
+            <simpleField Id="aea89b3a-67e4-4a78-ae59-2b4aa8d44135" name="ThoiGianLamBai" columnType="Int32" virtualColumnType="Int32" persistent="ThoiGianLamBai" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="d79b78ef-5e65-48c1-badb-135c0d74e7ce">
+            <simpleField Id="01885f28-0446-498b-ab5a-8b32b287c8da" name="MaTruong" virtualColumnType="String" persistent="MaTruong" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="b955ae03-c755-4481-bff9-846045245fc9">
+            <simpleField Id="1fda1d5b-eb03-431f-bebb-d5d0dc4fc7d5" name="HienThiDiem" columnType="Boolean" virtualColumnType="Boolean" persistent="HienThiDiem" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="92fbe419-db10-40a6-aa94-52af7a0a5e94">
+            <simpleField Id="f13f7395-91f7-4575-b85d-75bd8e76999a" name="DaLamBai" columnType="Int32" virtualColumnType="Int32" persistent="DaLamBai" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="85d6db0a-9936-4b0b-b27c-535d5c69a57c">
+            <simpleField Id="db379721-8e26-4efd-a2a3-d6f06156e7c9" name="Diem" columnType="Double" virtualColumnType="Double" persistent="Diem" />
+          </generalXpObjectHasFields>
+        </fields>
+      </resultXpObject>
+    </dataBaseObjectModelHasClasses>
+    <dataBaseObjectModelHasClasses Id="6df24817-d63b-47c6-b9ad-70d87b138392">
+      <resultXpObject Id="3cca67c7-6682-48cb-8b29-5d4e2a10ebbe" name="GetChiTietBangDiemByHS_TenKyKTResult" virtualName="GetChiTietBangDiemByHS_TenKyKTResult">
+        <fields>
+          <generalXpObjectHasFields Id="e08ce343-9a31-44cd-be80-0a969844fafe">
+            <simpleField Id="4dc7c72a-de3a-4bb8-8cf9-a2e60c12ebae" name="HoTen" virtualColumnType="String" persistent="HoTen" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="ec51faca-0ecd-4948-826e-36724b14e6a2">
+            <simpleField Id="627dbe7a-7a4c-4d5a-b422-f176290895e7" name="MaBangDiem" columnType="Int32" virtualColumnType="Int32" persistent="MaBangDiem" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="e0d61efe-42d9-45b7-b35e-292a11d4bd68">
+            <simpleField Id="561da70c-53cd-4c0e-82e4-2ebe7dd6d9c1" name="Id" columnType="Int32" virtualColumnType="Int32" persistent="Id" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="dd2dfd2e-7943-4f67-a240-48ab1d821163">
+            <simpleField Id="4b1069b3-9270-493a-a830-1957f20c4118" name="Dung_Sai" columnType="Boolean" virtualColumnType="Boolean" persistent="Dung_Sai" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="9f2e6fce-bdfa-42cf-9ec2-e34e4cc49f26">
+            <simpleField Id="9cfa99b6-ee34-4031-972e-29e5fbde53be" name="MaCauHoi" columnType="Int32" virtualColumnType="Int32" persistent="MaCauHoi" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="a31a2b58-789d-4319-8e85-123f944ab8e1">
+            <simpleField Id="1486be70-d587-458a-b599-e572ddf384cd" name="TraLoi1" virtualColumnType="String" persistent="TraLoi1" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="2ec4c692-fa4b-4d02-a836-9c6e0f2812fa">
+            <simpleField Id="19d85595-0473-4ced-9621-c87805e0be95" name="TraLoi2" virtualColumnType="String" persistent="TraLoi2" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="29d269b7-2c23-4c97-be9c-e1f0b284b145">
+            <simpleField Id="2b52ab69-26c0-402d-a650-6b4ab341b741" name="TraLoi3" virtualColumnType="String" persistent="TraLoi3" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="10664cf8-d2b9-438d-8a19-37ed911994d9">
+            <simpleField Id="bee500e9-7136-4c57-8e59-dd06002274f1" name="TraLoi4" virtualColumnType="String" persistent="TraLoi4" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="786495a0-4021-433a-92df-bb84c45d6511">
+            <simpleField Id="6b46d1ec-b5af-494f-a02a-2d5595a5a2d0" name="TraLoi5" virtualColumnType="String" persistent="TraLoi5" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="3a2cf91d-d1a1-45fc-8e23-0f861b2931fb">
+            <simpleField Id="f0182def-0f98-4f4b-944f-687859af4c5f" name="TraLoi6" virtualColumnType="String" persistent="TraLoi6" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="757bb504-e753-4405-8483-c667305d5724">
+            <simpleField Id="367f9587-fae8-425b-b64c-3192fca99b0a" name="TraLoi7" virtualColumnType="String" persistent="TraLoi7" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="434f10c7-dffe-4ef0-9fad-77c63bf66f76">
+            <simpleField Id="173d1cc6-64be-4434-baad-d34f038250fc" name="TraLoi8" virtualColumnType="String" persistent="TraLoi8" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="6f116bda-fc1e-4c87-8564-ab479d4c54b5">
+            <simpleField Id="55d73e47-8bfd-4b18-98b5-d8be1c9afb02" name="quizType" columnType="Int16" virtualColumnType="Int16" persistent="quizType" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="bb662d14-507d-4e34-a7cb-3bdd2c0b9bc7">
+            <simpleField Id="fc7f16b8-1ce0-45b2-bffb-e95e22a1d266" name="NoiDung" virtualColumnType="String" persistent="NoiDung" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="edf919d3-ab5b-4873-9e66-723104d8166e">
+            <simpleField Id="5d8801d0-f8bd-4878-b656-7ed600872e82" name="DapAnHocSinhChon" virtualColumnType="String" persistent="DapAnHocSinhChon" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="804874c6-74e7-4431-a3bb-1d526a2a43ab">
+            <simpleField Id="d21c2618-ab41-441d-842d-baec2a0a0de1" name="DapAn" virtualColumnType="String" persistent="DapAn" />
+          </generalXpObjectHasFields>
+        </fields>
+      </resultXpObject>
     </dataBaseObjectModelHasClasses>
   </classes>
 </dataBaseObjectModel>

@@ -153,10 +153,10 @@ namespace TracNghiemHocSinh.dbTracNghiem
             get { return fTraLoi4PicPath; }
             set { SetPropertyValue<string>(nameof(TraLoi4PicPath), ref fTraLoi4PicPath, value); }
         }
-        [Association(@"tblBoCauHoiReferencestblCauHoi")]
-        public XPCollection<tblBoCauHoi> tblBoCauHois { get { return GetCollection<tblBoCauHoi>(nameof(tblBoCauHois)); } }
         [Association(@"tblChiTietBangDiemReferencestblCauHoi")]
         public XPCollection<tblChiTietBangDiem> tblChiTietBangDiems { get { return GetCollection<tblChiTietBangDiem>(nameof(tblChiTietBangDiems)); } }
+        [Association(@"tblBoCauHoiReferencestblCauHoi")]
+        public XPCollection<tblBoCauHoi> tblBoCauHois { get { return GetCollection<tblBoCauHoi>(nameof(tblBoCauHois)); } }
     }
 
 }

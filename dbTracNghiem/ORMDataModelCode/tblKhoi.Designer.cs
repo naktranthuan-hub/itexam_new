@@ -32,6 +32,7 @@ namespace TracNghiemHocSinh.dbTracNghiem
             set { SetPropertyValue<int>(nameof(Cap), ref fCap, value); }
         }
         int fKhoi;
+        [Indexed(Name = @"IX_tblKhoi", Unique = true)]
         public int Khoi
         {
             get { return fKhoi; }

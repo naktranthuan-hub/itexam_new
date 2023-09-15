@@ -1,6 +1,6 @@
 ﻿<!DOCTYPE html>
 
-<html>
+<html lang="vi">
 <head>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta charset="utf-8">
@@ -9,8 +9,8 @@
     @*<link rel="preconnect" href="https://fonts.gstatic.com" />
         <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet" />*@
     @RenderSection("header", false)
-    @Styles.Render(new NameOfBundles().cssCore)
-    @Styles.Render(new NameOfBundles().cssForMainLayoutHeader)
+    <link href="~/Content/bootstrap.min.css" rel="stylesheet" />
+    <link href="~/Content/assets/css/templatemo-space-dynamic.css" rel="stylesheet" />
 </head>
 
 <body>
@@ -195,23 +195,24 @@
         </div>
     </header>
     <!--Jquery và bootstrap đặt trước để không bị lỗi không có JQuery-->
-    @*<script src="~/Content/vendor/jquery/jquery.min.js"></script>
-        <script src="~/Content/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>*@
-    @Scripts.Render(new NameOfBundles().jsCore)
+    <script src="~/Scripts/jquery-3.7.1.min.js"></script>
+    <script src="~/Scripts/bootstrap.min.js"></script>
+
     @RenderSection("body", false)
     <!-- ***** Header Area End ***** -->
     <!--Khu vực hiển thị chính từ View khác=====================================================Thuận-->
     @RenderBody()
     <!--Kết thúc khu vực hiển thị chính từ View khác============================================Thuận-->
     <!--js Srcipt cho main Layout-->
-    @Scripts.Render(new NameOfBundles().jsForMainLayout)
+    <script src="~/Content/assets/js/animation.js"></script>
+    <script src="~/Content/assets/js/imagesloaded.js"></script>
+    <script src="~/Content/assets/js/owl-carousel.js"></script>
+    <script src="~/Content/assets/js/templatemo-custom.js"></script>
     <!-- Additional CSS Files cho main Layout -->
-    @Styles.Render(new NameOfBundles().cssForMainLayout)
+    <link href="~/Content/assets/css/animated.css" rel="stylesheet" />
+    <link href="~/Content/all-font-awesome.css" rel="stylesheet" />
+    <link href="~/Content/assets/css/owl.css" rel="stylesheet" />
 
-    @*<link href="~/Content/assets/css/templatemo-space-dynamic.css" rel="stylesheet" />//file này bị đưa lên trên đầu trang để không xảy ra tình trạng mất layout
-        <link href="~/Content/assets/css/animated.css" rel="stylesheet" />
-        <link href="~/Content/assets/css/fontawesome.css" rel="stylesheet" />
-        <link href="~/Content/assets/css/owl.css" rel="stylesheet" />*@
     <!--Popup đổi mật khẩu-->
     <div class="modal fade" id="doiMatKhau" data-backdrop="static" data-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="false">
         <div class="modal-dialog">

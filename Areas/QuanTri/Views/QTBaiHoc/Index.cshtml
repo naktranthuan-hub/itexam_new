@@ -4,5 +4,90 @@
     Layout = "~/Areas/QuanTri/Views/Shared/_LayoutForIFrame.cshtml";
 }
 <div class="container-fluid top-toolbar" style="width:98%; padding: 5px; border-bottom: solid #dddddd 2px">
-    <h2>Index</h2>
+    @(Html.DevExtreme().DataGrid<TracNghiemHocSinh.Controllers.APIQTBaiHocViewModel>()
+    .DataSource(ds => ds.WebApi()
+        .RouteName("APIQTBaiHocApi")
+        .LoadAction("Get")
+        .InsertAction("Post")
+        .UpdateAction("Put")
+        .DeleteAction("Delete")
+        .Key("BaiHocId")
+    )
+    .RowAlternationEnabled(true)
+    .Scrolling(s => s.Mode(GridScrollingMode.Standard).ShowScrollbar(ShowScrollbarMode.OnScroll))
+    .FilterRow(f => f.Visible(true))
+    .HeaderFilter(h => h.Visible(false))
+    .RemoteOperations(true)
+    .ShowRowLines(true)
+    .Columns(columns => {
+
+        columns.AddFor(m => m.TieuDe).Caption("Tiêu đề");//.Width("35%");
+
+        columns.AddFor(m => m.NoiDung).Visible(false);
+
+        columns.AddFor(m => m.CreateTime).Width("10%").Caption("Ngày tạo");
+        columns.AddFor(m => m.ModifyTime).Width("10%").Caption("Ngày chỉnh sửa");
+
+        columns.AddFor(m => m.Show).Width("6%");
+        columns.AddFor(m => m.Views).Width("6%");
+        columns.Add().Type(GridCommandColumnType.Buttons).Width("10%")
+        .Buttons(b1 =>
+        {
+            b1.Add().Hint("Chỉnh sửa/Xem nội dung").Icon("edit").OnClick("onClick_Edit");
+            b1.Add().Hint("Xóa").Icon("trash").OnClick("onClick_Delete");
+        });
+    })
+    .Editing(e => e
+        .AllowUpdating(true)
+        .AllowDeleting(true)
+        .StartEditAction(GridStartEditAction.Click)
+        .Texts(t => t
+            .EditRow("Chỉnh sửa/Xem nội dung")
+            .DeleteRow("Xóa")
+            .AddRow("Thêm mới nè")
+        )
+        .Mode(GridEditMode.Batch)
+        .UseIcons(true))
+    )
 </div>
+<div id="container_popup">
+    
+</div>
+<script>
+    function onClick_Edit(e) {
+        var baihocid = e.row.key;
+        var uniqueName = `Update-baihoc-${baihocid}`;
+        var element = window.top.document.getElementById(`panel-${uniqueName}`);
+        console.log(element);
+        if (element == null)
+            window.top.iFrameInstance.createTab(`Cập nhật bài học -${baihocid}`, `/quantri/qtbaihoc/create?baihocid=${baihocid}`, uniqueName, true);
+        else
+            top.iFrameInstance.switchTab(`#tab-${uniqueName}`, false);
+    }
+        function onClick_Delete(e) {
+            console.log(e.row);
+            Swal.fire({
+            html: `Bạn có chắc muốn xóa </br><b>${e.row.data.TieuDe}</b>`,
+            showConfirmButton: true,
+            showCancelButton: true,
+            confirmButtonText: "Đồng ý",
+            cancelButtonText: "Hủy",
+            confirmButtonColor: "var(--primary)",
+            cancelButtonColor: "var(--danger)",
+        }).then((result) => {
+            if (result.isConfirmed) {
+                //Xử lý xóa
+                e.component.deleteRow(e.row.rowIndex);
+                //e.component.saveEditData();
+                Swal.fire({
+                    title: 'Đã xóa!',
+                    icon: 'success',
+                    timer: 1000,
+                    showCancelButton:false,
+                });
+            }
+        });
+    }
+</script>
+<script src="~/Content/AdminLTE/plugins/sweetalert2/sweetalert2.min.js" async defer></script>
+<link href="~/Content/AdminLTE/plugins/sweetalert2/sweetalert2.min.css" rel="stylesheet" defer async />

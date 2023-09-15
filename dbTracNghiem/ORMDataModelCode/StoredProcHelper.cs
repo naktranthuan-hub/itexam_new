@@ -41,6 +41,10 @@ namespace TracNghiemHocSinh.dbTracNghiem
         {
             return session.ExecuteSproc("XoaDiemHuyen", new OperandValue(mabangdiem));
         }
+        public static DevExpress.Xpo.DB.SelectedData ExecGetBangDiemByGV_pro(Session session, string tenTaiKhoan, string matruong)
+        {
+            return session.ExecuteSproc("GetBangDiemByGV_pro", new OperandValue(tenTaiKhoan), new OperandValue(matruong));
+        }
         public static DevExpress.Xpo.DB.SelectedData ExecGetBangDiemByGV_MaKyKT_pro(Session session, string tenTaiKhoan, string makykt)
         {
             return session.ExecuteSproc("GetBangDiemByGV_MaKyKT_pro", new OperandValue(tenTaiKhoan), new OperandValue(makykt));
@@ -48,10 +52,6 @@ namespace TracNghiemHocSinh.dbTracNghiem
         public static DevExpress.Xpo.DB.SelectedData ExecGetBangDiemByLop_MaKyKT_pro(Session session, string tenLop, string makykt)
         {
             return session.ExecuteSproc("GetBangDiemByLop_MaKyKT_pro", new OperandValue(tenLop), new OperandValue(makykt));
-        }
-        public static DevExpress.Xpo.DB.SelectedData ExecGetBangDiemByGV_pro(Session session, string tenTaiKhoan, string matruong)
-        {
-            return session.ExecuteSproc("GetBangDiemByGV_pro", new OperandValue(tenTaiKhoan), new OperandValue(matruong));
         }
         public static DevExpress.Xpo.DB.SelectedData ExecGetCauHoiByKyKT2(Session session, string makykt, string lop)
         {
@@ -61,19 +61,19 @@ namespace TracNghiemHocSinh.dbTracNghiem
         {
             return session.ExecuteSproc("GetKyKTbyHocSinh", new OperandValue(mahocsinh), new OperandValue(matruong));
         }
-        public static System.Collections.Generic.ICollection<GetKyKTbyHocSinhResult2> ExecGetKyKTbyHocSinhIntoObjects(Session session, int mahocsinh, string matruong)
+        public static System.Collections.Generic.ICollection<GetKyKTbyHocSinhResult> ExecGetKyKTbyHocSinhIntoObjects(Session session, int mahocsinh, string matruong)
         {
-            return session.GetObjectsFromSproc<GetKyKTbyHocSinhResult2>("GetKyKTbyHocSinh", new OperandValue(mahocsinh), new OperandValue(matruong));
+            return session.GetObjectsFromSproc<GetKyKTbyHocSinhResult>("GetKyKTbyHocSinh", new OperandValue(mahocsinh), new OperandValue(matruong));
         }
         public static XPDataView ExecGetKyKTbyHocSinhIntoDataView(Session session, int mahocsinh, string matruong)
         {
             DevExpress.Xpo.DB.SelectedData sprocData = session.ExecuteSproc("GetKyKTbyHocSinh", new OperandValue(mahocsinh), new OperandValue(matruong));
-            return new XPDataView(session.Dictionary, session.GetClassInfo(typeof(GetKyKTbyHocSinhResult2)), sprocData);
+            return new XPDataView(session.Dictionary, session.GetClassInfo(typeof(GetKyKTbyHocSinhResult)), sprocData);
         }
         public static void ExecGetKyKTbyHocSinhIntoDataView(XPDataView dataView, Session session, int mahocsinh, string matruong)
         {
             DevExpress.Xpo.DB.SelectedData sprocData = session.ExecuteSproc("GetKyKTbyHocSinh", new OperandValue(mahocsinh), new OperandValue(matruong));
-            dataView.PopulateProperties(session.GetClassInfo(typeof(GetKyKTbyHocSinhResult2)));
+            dataView.PopulateProperties(session.GetClassInfo(typeof(GetKyKTbyHocSinhResult)));
             dataView.LoadData(sprocData);
         }
         public static DevExpress.Xpo.DB.SelectedData ExecGetChiTietBangDiemByHS_TenKyKT(Session session, int maHocSinh, string tenKyKT)
@@ -103,6 +103,10 @@ namespace TracNghiemHocSinh.dbTracNghiem
         {
             return session.ExecuteSproc("GetBaiLamByGV_MaKyKT_pro", new OperandValue(tenTaiKhoan), new OperandValue(makykt));
         }
+        public static DevExpress.Xpo.DB.SelectedData ExecTinhDiemBaiLamTuLuan_pro(Session session, string KyKTId, string Lop)
+        {
+            return session.ExecuteSproc("TinhDiemBaiLamTuLuan_pro", new OperandValue(KyKTId), new OperandValue(Lop));
+        }
         public static DevExpress.Xpo.DB.SelectedData ExecTinhDiemBaiLamTuLuan_byLop_pro(Session session, string KyKTId, string Lop)
         {
             return session.ExecuteSproc("TinhDiemBaiLamTuLuan_byLop_pro", new OperandValue(KyKTId), new OperandValue(Lop));
@@ -110,6 +114,14 @@ namespace TracNghiemHocSinh.dbTracNghiem
         public static DevExpress.Xpo.DB.SelectedData ExecGetBoCauHoi_byMaCauHoi_pro(Session session, string maCauHoi)
         {
             return session.ExecuteSproc("GetBoCauHoi_byMaCauHoi_pro", new OperandValue(maCauHoi));
+        }
+        public static DevExpress.Xpo.DB.SelectedData ExecXuLyNamHocMoi(Session session, bool bak, string namhoc)
+        {
+            return session.ExecuteSproc("XuLyNamHocMoi", new OperandValue(bak), new OperandValue(namhoc));
+        }
+        public static DevExpress.Xpo.DB.SelectedData ExecmyProcedure(Session session, int param1, int param2)
+        {
+            return session.ExecuteSproc("myProcedure", new OperandValue(param1), new OperandValue(param2));
         }
     }
 }

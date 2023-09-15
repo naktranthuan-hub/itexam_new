@@ -7,22 +7,27 @@
 }
 @Html.DevExpress().HtmlEditor(settings =>
 {
+    settings.ClientSideEvents.SetEventHandler("FileUploading", "funtionc(){alert('a');}");
     settings.SettingsHtmlEditing.AllowYouTubeVideoIFrames = true;
     settings.SettingsHtmlEditing.AllowIFrames = true;
     settings.Settings.SettingsHtmlView.ShowLineNumbers = true;
     settings.Styles.DesignViewArea.Font.Size = 14;
-    settings.Styles.DesignViewArea.Font.Name = "Tahoma";
+    settings.Styles.DesignViewArea.Font.Name = "Times New Roman";
 
     settings.Name = "NoiDung";
     settings.CallbackRouteValues = new { Controller = "QTBaiHoc", Action = "HtmlEditorPartial" };
     settings.Width = System.Web.UI.WebControls.Unit.Percentage(100);
+    settings.Height = System.Web.UI.WebControls.Unit.Percentage(100);
     settings.ToolbarMode = HtmlEditorToolbarMode.Menu;
+
+    settings.Html = Model;
 
     settings.SettingsDialogs.InsertImageDialog.SettingsImageUpload.UploadCallbackRouteValues = new { Controller = "QTBaiHoc", Action = "HtmlEditorPartialImageUpload" };
     settings.SettingsDialogs.InsertImageDialog.SettingsImageUpload.UploadFolder = TracNghiemHocSinh.Areas.QuanTri.Controllers.BaiHocControllerHtmlEditorSettings.ImageUploadDirectory;
     settings.SettingsDialogs.InsertImageDialog.SettingsImageUpload.ValidationSettings.Assign(TracNghiemHocSinh.Areas.QuanTri.Controllers.BaiHocControllerHtmlEditorSettings.ImageUploadValidationSettings);
     settings.SettingsDialogs.InsertImageDialog.SettingsImageSelector.Assign(TracNghiemHocSinh.Areas.QuanTri.Controllers.BaiHocControllerHtmlEditorSettings.ImageSelectorSettings);
     settings.SettingsDialogs.InsertImageDialog.SettingsImageSelector.EditingSettings.AllowCreate = true;
+    settings.SettingsDialogs.InsertImageDialog.ShowFileUploadSection = false;
 
     settings.Toolbars.Add(htmlEditorToolbar);
     settings.Toolbars.Add(htmlEditorToolbar2);

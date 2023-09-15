@@ -1,12 +1,7 @@
 ﻿<!DOCTYPE html>
-<html>
+<html lang="vi">
 <head>
     <meta charset="utf-8" />
-    <!-- Google Font: Source Sans Pro -->
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,700&display=fallback">
-    <!-- IonIcons -->
-    <link rel="stylesheet" href="https://code.ionicframework.com/ionicons/2.0.1/css/ionicons.min.css">
-    <link href="~/Content/all-font-awesome.css" rel="stylesheet" />
     <link href="~/Content/bootstrap.min.css" rel="stylesheet" />
     <link href="~/Areas/QuanTri/Css/adminPage.css" rel="stylesheet" />
     @Styles.Render("~/Content/DevExtremeBundle")
@@ -18,8 +13,8 @@
     </style>
 </head>
 <body class="hold-transition sidebar-mini layout-navbar-fixed layout-footer-fixed">
-    @Scripts.Render("~/Scripts/bundle")
-
+    <script src="~/Content/AdminLTE/plugins/jquery/jquery.min.js"></script>
+    <script src="~/Content/AdminLTE/plugins/bootstrap/js/bootstrap.bundle.js"></script>
     @RenderSection("head_scripts", required: false)
     <script src="~/Scripts/dx-quill.min.js"></script>
     <script src="~/Scripts/dx.web.js"></script>

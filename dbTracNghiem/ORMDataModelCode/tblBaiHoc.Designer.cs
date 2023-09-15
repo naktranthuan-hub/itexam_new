@@ -41,7 +41,6 @@ namespace TracNghiemHocSinh.dbTracNghiem
             set { SetPropertyValue<string>(nameof(NoiDung), ref fNoiDung, value); }
         }
         DateTime fCreateTime;
-        [ColumnDbDefaultValue("(getdate())")]
         public DateTime CreateTime
         {
             get { return fCreateTime; }
@@ -67,15 +66,16 @@ namespace TracNghiemHocSinh.dbTracNghiem
             get { return fTags; }
             set { SetPropertyValue<string>(nameof(Tags), ref fTags, value); }
         }
-        string fChuDe;
-        [Size(50)]
-        public string ChuDe
+        tblChuDe fChuDeId;
+        [Association(@"tblBaiHocReferencestblChuDe")]
+        public tblChuDe ChuDeId
         {
-            get { return fChuDe; }
-            set { SetPropertyValue<string>(nameof(ChuDe), ref fChuDe, value); }
+            get { return fChuDeId; }
+            set { SetPropertyValue<tblChuDe>(nameof(ChuDeId), ref fChuDeId, value); }
         }
         string fOwner;
         [Size(50)]
+        [ColumnDbDefaultValue("('GV NAK')")]
         public string Owner
         {
             get { return fOwner; }
@@ -89,11 +89,17 @@ namespace TracNghiemHocSinh.dbTracNghiem
             set { SetPropertyValue<string>(nameof(TieuDeImage), ref fTieuDeImage, value); }
         }
         int fViews;
-        [ColumnDbDefaultValue("((1))")]
+        [ColumnDbDefaultValue("((0))")]
         public int Views
         {
             get { return fViews; }
             set { SetPropertyValue<int>(nameof(Views), ref fViews, value); }
+        }
+        int fKhoi;
+        public int Khoi
+        {
+            get { return fKhoi; }
+            set { SetPropertyValue<int>(nameof(Khoi), ref fKhoi, value); }
         }
     }
 

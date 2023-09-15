@@ -1,0 +1,49 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <!-- Google Font: Source Sans Pro -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,700&display=fallback">
+    <!-- IonIcons -->
+    <link rel="stylesheet" href="https://code.ionicframework.com/ionicons/2.0.1/css/ionicons.min.css">
+    <link href="~/Content/all-font-awesome.css" rel="stylesheet" />
+    <link href="~/Content/bootstrap.min.css" rel="stylesheet" />
+    <link href="~/Areas/QuanTri/Css/adminPage.css" rel="stylesheet" />
+    @Styles.Render("~/Content/DevExtremeBundle")
+    @RenderSection("head_css", false)
+    <style>
+        #frameGridContent {
+            /*min-height: 840px !important;*/
+        }
+    </style>
+</head>
+<body class="hold-transition sidebar-mini layout-navbar-fixed layout-footer-fixed">
+    @Scripts.Render("~/Scripts/bundle")
+
+    @RenderSection("head_scripts", required: false)
+    <script src="~/Scripts/dx-quill.min.js"></script>
+    <script src="~/Scripts/dx.web.js"></script>
+    @*<script src="~/Scripts/dx.custom_all.js"></script> Thuận*@
+    @Scripts.Render("~/Scripts/DevExtremeBundle")
+    <div class="wrapper">
+        <!-- Content Wrapper. Contains page content Thuận -->
+        <div class="content-wrapper" id="frameGridContent">
+            <!-- Main content -->
+            <div class="content">
+                <div class="container-fluid">
+                    <div class="row">
+                        @RenderBody()
+                    </div>
+                    <!-- /.row -->
+                </div>
+                <!-- /.container-fluid -->
+            </div>
+            <!-- /.content -->
+        </div>
+        <!-- /.content-wrapper -->
+    </div>
+
+    @*@Scripts.Render("~/bundles/js")*@
+    @RenderSection("scripts", required: false)
+</body>
+</html>

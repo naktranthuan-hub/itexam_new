@@ -161,16 +161,16 @@ button.toast-close-button {
   background-color: #030303;
 }
 .toast-success {
-  background-color: var(--success)!important;
+  background-color: #51A351;
 }
 .toast-error {
-  background-color: var(--danger)!important;
+  background-color: #BD362F;
 }
 .toast-info {
-  background-color: var(--info)!important;
+  background-color: #2F96B4;
 }
 .toast-warning {
-  background-color: var(--warning)!important;
+  background-color: #F89406;
 }
 .toast-progress {
   position: absolute;

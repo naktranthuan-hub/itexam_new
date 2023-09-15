@@ -25,13 +25,14 @@ namespace TracNghiemHocSinh.dbTracNghiem
             typeof(tblConfig),
             typeof(tblDSTruongTHCS),
             typeof(tblHocSinh),
+            typeof(tblKyKT),
             typeof(tblLop),
             typeof(tblPasscode),
             typeof(tblRoleType),
             typeof(tblTaiKhoanGV),
-            typeof(tblKyKT),
             typeof(tblKhoi),
-            typeof(tblBaiHoc)
+            typeof(tblBaiHoc),
+            typeof(tblChuDe)
         };
         public static Type[] GetPersistentTypes()
         {
@@ -41,9 +42,7 @@ namespace TracNghiemHocSinh.dbTracNghiem
         }
         static Type[] nonPersistentTypes = new Type[] {
             typeof(GetKyKTbyHocSinhResult),
-            typeof(GetChiTietBangDiemByHS_TenKyKTResult),
-            typeof(GetKyKTbyHocSinhResult1),
-            typeof(GetKyKTbyHocSinhResult2)
+            typeof(GetChiTietBangDiemByHS_TenKyKTResult)
         };
         public static Type[] GetNonPersistentTypes()
         {
