@@ -132,10 +132,10 @@ namespace TracNghiemHocSinh.dbTracNghiem
             get { return fHienThiDiem; }
             set { SetPropertyValue<bool>(nameof(HienThiDiem), ref fHienThiDiem, value); }
         }
-        [Association(@"tblBoCauHoiReferencestblKyKT")]
-        public XPCollection<tblBoCauHoi> tblBoCauHois { get { return GetCollection<tblBoCauHoi>(nameof(tblBoCauHois)); } }
         [Association(@"tblBangDiemReferencestblKyKT")]
         public XPCollection<tblBangDiem> tblBangDiems { get { return GetCollection<tblBangDiem>(nameof(tblBangDiems)); } }
+        [Association(@"tblBoCauHoiReferencestblKyKT")]
+        public XPCollection<tblBoCauHoi> tblBoCauHois { get { return GetCollection<tblBoCauHoi>(nameof(tblBoCauHois)); } }
     }
 
 }

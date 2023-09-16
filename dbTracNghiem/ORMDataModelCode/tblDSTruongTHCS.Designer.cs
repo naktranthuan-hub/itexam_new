@@ -46,16 +46,16 @@ namespace TracNghiemHocSinh.dbTracNghiem
             get { return fCap; }
             set { SetPropertyValue<int>(nameof(Cap), ref fCap, value); }
         }
-        [Association(@"tblLopReferencestblDSTruongTHCS")]
-        public XPCollection<tblLop> tblLops { get { return GetCollection<tblLop>(nameof(tblLops)); } }
-        [Association(@"tblHocSinhReferencestblDSTruongTHCS")]
-        public XPCollection<tblHocSinh> tblHocSinhs { get { return GetCollection<tblHocSinh>(nameof(tblHocSinhs)); } }
         [Association(@"tblCauHoiReferencestblDSTruongTHCS")]
         public XPCollection<tblCauHoi> tblCauHois { get { return GetCollection<tblCauHoi>(nameof(tblCauHois)); } }
-        [Association(@"tblTaiKhoanGVReferencestblDSTruongTHCS")]
-        public XPCollection<tblTaiKhoanGV> tblTaiKhoanGVs { get { return GetCollection<tblTaiKhoanGV>(nameof(tblTaiKhoanGVs)); } }
+        [Association(@"tblHocSinhReferencestblDSTruongTHCS")]
+        public XPCollection<tblHocSinh> tblHocSinhs { get { return GetCollection<tblHocSinh>(nameof(tblHocSinhs)); } }
         [Association(@"tblKyKTReferencestblDSTruongTHCS")]
         public XPCollection<tblKyKT> tblKyKTs { get { return GetCollection<tblKyKT>(nameof(tblKyKTs)); } }
+        [Association(@"tblLopReferencestblDSTruongTHCS")]
+        public XPCollection<tblLop> tblLops { get { return GetCollection<tblLop>(nameof(tblLops)); } }
+        [Association(@"tblTaiKhoanGVReferencestblDSTruongTHCS")]
+        public XPCollection<tblTaiKhoanGV> tblTaiKhoanGVs { get { return GetCollection<tblTaiKhoanGV>(nameof(tblTaiKhoanGVs)); } }
     }
 
 }

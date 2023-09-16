@@ -5,16 +5,18 @@
     margin: 10px;
     border: solid 1px White;
 }
-.card-body .card .card-header, .modal .modal-header {
-    background: var(--red);
-    color: White;
-}
+    .card-body .card .card-header, .modal .modal-header {
+        background: var(--red);
+        background: var(--bs-red);
+        color: White;
+    }
     .card-body .card .card-header a {
         color: White;
     }
-.card-body .card .card-footer, .modal .modal-footer {
-    background: var(--blue);
-}
+    .card-body .card .card-footer, .modal .modal-footer {
+        background: var(--blue);
+        background: var(--bs-blue);
+    }
 .lead {
     overflow: hidden;
     display: -webkit-box;

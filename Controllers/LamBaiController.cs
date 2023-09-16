@@ -569,16 +569,7 @@ namespace TracNghiemHocSinh.Controllers
             if (GetLockLamBai()) return false;//Nếu GetLockLamBai là true, nghĩa là học sinh đã nộp bài rồi mà dùng cách
             //nào đó mà nó có thể bấm nộp bài 1 lần nữa
             if(model.DapAnHocSinhChon==null) return false;
-            #region Old code
-            //tblChiTietBangDiem chiTietBangDiem = _uow.GetObjectByKey<tblChiTietBangDiem>(model.chiTietBangDiemId);
-            //if (chiTietBangDiem == null) return false;
-            //else
-            //{
-            //    chiTietBangDiem.DapAnHocSinhChon = XuLy.getColumnName(chiTietBangDiem.MaCauHoi, model.DapAnHocSinhChon);
-            //    _uow.Save(chiTietBangDiem);
-            //    await _uow.CommitChangesAsync();
-            //}
-            #endregion
+
             string strSQL = $"Update tblChiTietBangDiem set DapAnHocSinhChon=N'{model.DapAnHocSinhChon.Replace("'","''")}' where id={model.chiTietBangDiemId};";
             await _uow.ExecuteNonQueryAsync(strSQL);
             return true;

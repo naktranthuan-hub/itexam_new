@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<dataBaseObjectModel xmlns:dm0="http://schemas.microsoft.com/VisualStudio/2008/DslTools/Core" dslVersion="1.0.0.0" Id="ab01d7c6-1161-4426-a57d-45bd64c91f2c" namespace="TracNghiemHocSinh.dbTracNghiem" dataBaseShemaInfo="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" generateConnectionHelper="true" generateStoredProcedures="true" fieldNameCase="Unchanged" generateDefaultConstructors="false" generateClassesForViews="true" useNameOf="true" connectionStringName="dbConnect" createdInVersion="21.2.5.0" generateJsonSerializationContractResolver="false" generateServiceCollectionExtensions="false" lastModifiedInVersion="21.2.5.0" name="C:\USERS\MINH THUAN\DBTRACNGHIEM.MDF" xmlns="http://schemas.microsoft.com/dsltools/ORMDataModel">
+<dataBaseObjectModel xmlns:dm0="http://schemas.microsoft.com/VisualStudio/2008/DslTools/Core" dslVersion="1.0.0.0" Id="ab01d7c6-1161-4426-a57d-45bd64c91f2c" namespace="TracNghiemHocSinh.dbTracNghiem" dataBaseShemaInfo="H4sIAAAAAAAEAO19y3IbybXg/kbcf2BoYzuij5Tvh4Pd90qk1OqQ1FZYtMM7xsmXiGgRkPnobvmP7mJWM6vZ+kvmT+YkAJIACBJFoFAlUnSE1VKhKjNP5snzfuz+1+/Hn3Z+zSeng9Hw+yf8KXvyXz/853/svsDT/OFsdIIf80/DMtqht4anf/79NH3/5Ojs7POfnz377bffnv4mn45OPj4TjPFn/3j39kM8ysf45PLlweqXYTA8PcNhzE9o1p2d3QMMn/JpnXL874snMw8uHu38jMf5+ydn4dMLHH7cH+TjJ5dv0DvvTwbHePLlTf4yffH9m8PDi5cPD/2+Uq9eKrf/cs/uMeaf7Px0+rfh4J/ndciT8zw7Fo22N/p0fjw8nXtIj0/PTgbDjz+8w4sl7D6bPpr7+tn1z3efXS1w9vGyiXb3X0we70z+c/DlM63yp+GZFE+mwF2toAJCY06hoH/8lPLwbHA28+Tn80+f6g5+/6Tgp1N6tP+iDjkZaTA8e7LzrMH8+6NzGuNiAZOpZwcqn0bYcKg5UA6ORoMfBzjcGw3f4mDNxX0Yn8LlkHn4Dr8cDIZHT3Y+DP5FTzhj8yMPf8WTeIQnf6Rf/rTGqj+M3iKt9/jF2kt+MRp9yji83FB8PcLhwRHWRS87s7CfC55/Ovs7fqpI+8c/sj/9aX7qMDh7soixsx/t0A3989l4crrYfw7TBfwwnmH32eyrC/h8AcBdd+n1KH4Y3ATQOpu2cAnefHlzsGKkpZfxp2HKv+drt278eDr4YLr2wxsIzo23d/zDlCpMx1hKJZYvbbLb44XcuroJ7BstbjJE+2vbhPA2WvatxPcuS999dh0Rdl+NTvLg45Bo6jX8uPppCuqrN7MnUP9+ifFX5P5ggvYzP3aBRnMscbwE+u+qiX5KN87RbLC6y1e7tMb+TW70ss0b/9IBjq+1cSvm2XDzdp8tQ8rdZ+PBFsSkurE/zGzq9K3x48s3Xw7HX9b7t/ts+o/LH/cHp/XB3z4nPMuXzGHu4eW7P54P0k/pB5W45Y4rKKgzKBUloE8aUuRM6OSylmH32fTly4+nezAn6934mH6oMEz50CwRmHk89/ptQN4V0Flgs0lCxJKAFSVBpSzBcZshq8RS8aao6K4BO4Nt68DbD6RaZha1EuCUd6ByoWMtzIHQrLCIPHrO2oZ0XhzsHmZTEoZSODjUBZTwEYIUEnhgmHVAmdC3DvOlvNrDGXsXJUsZvI4GFLoAaCWC0klEZDIJNG3DOyM893DA0gaDxUJmyAhgacF7OmApg8hIKJ/xOq3a9PpeCffdA8yjKkpbC1pKThidCqBgArwUQqKRmHLrt/hSYukaWCUC5qwsmGIUcaKUIGSWIQaZBaosjdZtA3vB/Ds/WCZtQmGJBxUiVdIbCA4LOMm9cdEwnnhjWJc9ncoOd7TOjPbw/PVo0Mw6U18+PJSCq5d7zFpmxAtp3EbWmRuE2A6sMj+lzqwxC4rwdMu3q2ffdfC1Ve8LeA5vQKdbkGBWJJ98uF3le/3VbVf5XudeNVj2LQpi10r36ApHLrB/mdrYJfbcJ517Zvsede62dO7RBdJ0oHML7rVVMkDWiSSdyDV4lgv4UkwuwcYksVWduyJq1yKOC9YkJwSwxKphoWQIioQdkaS2JMA7jK1rY1dXv3PLQg6W5cCAVBTStxUJdI4l0j1JEctcF0ni60MRXoVmqHjkwIk3gTIaCXOFB0n6meescBeuo+/Whdc7iK7jV69YLONij3PPH0XXVfPO++p+Hg32z+s/J4464CsnunTdHePvDV13C+7BE3w7GvDupxTdTym7n1J1P6WenXIL45stj2+3PL7b2vjv8ODkfHR1fzlrfua8qed9fsp9/Px82CWOvR19XgXeNee8WXTOz0G9SP5v8dJP2MGTH0yLDnpuLkD75/ngX/VxQ6j4IlSnx/jpU6X8d4HoaHRCH/C2AFrKT94P4ns8O9ryveLdTCO6mUZ2M41af5oNLEoTMnW4iUVgMkT7Npuf/nG1rMNLW14PppmbrElribr3ypp0ZQzZP71gaMsMIvsfJr8evN770A0GrWkaWTFTD8aRDk0jWRgdnbWQuAigStAQjCNlOrmEgphOTPnem0aYD9mlEiBaxwhIZcBLxaBIDJijccq07tabMtce3HoFg08EnZA5g4o1EgEjA85zlEma5FG07pWfsPgejF7cSSmVBO5KrJY9AtbZDC4iEyqiZX5LwIrugUWXbNQyQCgoQAlpABlKsCZY7pz0Ily/q60AK7sHVuaSebVfFo+ExgEjYIoCpDPEVo0NiqntAKt6sPCVEBUWIruc/lBOS3AmGiiseO+VslK0HmgxNQd0D2xI2tkUOaSQLagsFZ2sRLDeFiEtF8a1HzY0sU10D2xJWhYTI5hsiEAxIsTB0Z1NRjgZtVJEs7YDrO0eWOu8Z0SNoESvaryQByyExslJjdmZEkrrRvmp1aYHasw4YaxTkFQhocIqD847hBi9T0JjNLn18JkrjX0lvFM42pSipv+DJX9c/K99l8uFdN557JvNTCDTkHMNbmSxgEcrgRHv9QoxKWHbj337/HzYg8SIRYZoCyTmOJAs7CGw4iCahIGhJnFDtg3q29HnHgI4iZMi5xyy88Rmo43gnbZQBBPex2CDaD0c+cJs2AMGsxy5yg6clRKUEhwcSRXAETUrRrmgtiQbE31arQs8DAJ1CfBqfeCBAbxaJ3hgAK/WCx4GwPNugR6kSBkLqXgWeArEebmQ4JUxNbfACSu40u3HJc/7KHrgTMJkxYgpCZKSSbUXBdA4B9prAhiruLElBVD0BjN3xnr0CEKSQqRiDWupiRU8+pxkKs7hljR82R9uixS1FQiYFZLSwEn3DaQ5FCw8m5wMqU9bsmr0BnMWyhUpqoIvXDVICkDmLRiDnpGQHYxK27vP3wjRvrrM3xTA8lsDWD0AgNsLQTwaHAzy2Z2KnIy/uXLQKrlHSqETj7GId5r3Ko2mhbjGsdljmga3dzQathhUsVA55AHWDZkvb/MVpTTd4ewPTkbDj9O4goC/tHj+m0RwXTv8DSK4WFtnf7200JQIrl1haCEmjG7HP/LZ3jn++PdVgYOLO/bzH94c/fv/DD/uxH//753h0f/7v/9ruPP7v//n7A83xfeNz/EumzkN8Fs+zV23eN0IqU0YyY2sZCUzWb7ena1G+syz17kKOktDfjaor7NWoZqd9QJ+Vs61xWSyJXv6mJLXXuDU/O52EkHFVJaYQgI99p5wrcHHgmCszzz4JGKK9z6CyievjfIKIjMEpLW2ehUK8BidC97yLFt3EfWXXGYCsyWihIy17oVxHjAJBVYHK1AaLKp1aBeF4D78RSYYpyJYxywophX4kgSYUpTXwcnoW4e6x1ofRSMTvmSIPOVqikNwUUfwKLUxohDYrUdm9FmLqdiAURQFKEzND7URUOtqfeXOOLrFKrXu/OwrYxJldGhMgGSVA6UtJ1itqA5uyWLMdMStm5aXaTI9RJKhrxGRGoIMBlQxDOgJ3WkfZVLay+RbD67qz8XtdGG52AJCKQHKJYJbMQ7OR5sTs1741l1FMzpXH7Fz2SaLApyzugobuRYcE5BtzXtO0pfYui19ViXsIQ405MCjNWAVppr87MFx4k9CsKIy4bZPzSFuz/I4GpbBx5UGx6s3H82LK+a9NdVZ31SSWK+XF/njAA9OBncffQOTQUNU+DoMBDNAr1C4xiB1omc5yU2ohbtMVKFGqRlwGKv8IoSJWZokrnO2+6ZnRV0M58kB4zJXahfAe4P0NyNJCLci8tZjtnrLVIkJUTkSTlgel0LFCMEIB9rq5IqLStrSNrCTm9+DXBaLVwEDGOJXxLgTKdAuM7DGmySzK6h6qOFxU47ejd6z8QeHh/rl3stXzj03rxgJm/tmwxYBt2TgbYfJNUnMn+N6W83SP8jD+QVsJ1N/wRf24Wj02z31ee3h5y3V09sEzRuw7tYSo1tj4LMUoJtaXFpZ6ZF0NC1rEV1ibkTrHWBmnskgBfPtJpz2l0LgvI0u1UhzlnkNcPPghVBQsiRIk4hGtJ+vd0FLeojz4ozbEnit8101NS4h6FCACWUQi5a+/fTESsT6KLWmglayQEDFQBHOgreigE/FBBU9j6l1swPRvB7M/sypmugCkisNyoUANe0JTHEkuSXHuGgertia1LKkN8SNAsv43Zl6DPtOcL5vH/XxO8374eBgbNkcl/dZL3jijnET49dbi5qYl7dej4hK9lUVSd9BnNTrSXb7uI/Djz8f4dqH9VWIfNegejPIxwcneK+B6r0k2Ds8e3OE57O2rybb+QcupNI3RvLo9Sp1jQfdztb+lU5vEuw1AVQ0hPPo9EYgxVowHp1uB8CXxzj4dNcQLQLvvz/WD5/G0XHrcVmzg3cVjTVXr2rdrlHbK1i1iRjyddiCF6G7IbBppgfcRV2osVXpsTZUuyFOl+1COtDVdU6ch+LBeidBVWWOxP4IjEWe0RnpwnU9576Z3FWwOudYqzfISDqOSeDsOJLLhqi18M60bnKfkad7ADi6nJIIEEmFA8VMBid9AeG5DIFZ4WNzU3RDgMcidw/ucpY087YASzXdrpASi0YJ4F4Wx6PlibUeDdHLmSbBbLF0kiErBSqYWsFNMxC1CJYKaJxp3ZVypWb0kTua6XYKDkmlAKpWOkPaABBRh4zCi9B+kbNLBaSHIIjCrPQxQnCllnLQhMfVC2oyKyrwGIk2P5zSKyxnp6KPgNzT4SbFCW7lIPqSaokobXPr0VtTtaiHzG+OQgq6rxmJBivLPKD0AoqNIkWnQ7LXw4c3BPZCN+qBTjmXhPEMSjSuWk4FhNpgLXAmhaefYvvhaWNFqYeDLTUumqCMkQixihbBR8PAqFysV4HRpe7edrrYpuZGw+m4bdOhteqF1vv7xEQFl/ubdRu7pQtNJ33gL/LYeohnIulnMvtMj/Xmhp6mlp4Fi9ne0ej9Uf58U/LeNdtA3YBFm8C6RrPJddqOzezsHa5nvjJbsV9tp9z86/xhdJ9Lzc8Bc0ByxIfRbZ33rgPVZvol35InoRP77RwVu+j5O2kJ23QvdRveGN6apXaBTlVV+OBtw4s8/qEtKtV2iMoVxv/lJOWTn+/1DV44pbcD4mH57OePo8Z4dx9cMG8Hw1+moF26Cm4MCBaN442XBluthwtfHwt+e441Re39EdEhwoYLur6lVhhviOTNeFAbs3zznf3OfecXacWGLH866pYu2WvCxIOjwc3lHL46oa0Vv82azTO322VkrAFNtYa7r22rPWvXUc66W3VLHqWLxsGP7qQtupMmB96BLyna4NEoBqYmNShlGLgQIpRkoxc1clBczy7eLO6zn9xTb6RggtWoz2JBWRcBXTAQbBIq6OwNb7822MS80EM9wyKcMD5B0kwRsOO6lckC54qLXKJKsfUq2ZdmjR5seiiDiaxWeNC1ZKVy4AMiKOE5F07rEloHd2zv6AFUH2SuXWYxVgBTIVBjDCCzFlqlJO+Sd9kQ1Grz6AGHQ+KZxVr5vPqSfNF0YbOtGdTOJIPOsvZbNMwYRHrwnvEkWUm1C3Z1dOdqgHdpXPihZJ+V1Q+pkr90aIPSHniscemsEOfBIKFkoV2IQSbXfh30OTNNH45vmRKnO5squCoSTnv0hrhtsF4ZEVVuvdjDxIzTQ2ELoWxkxHSSz7J60ASgJ0GDzljkIGJJrPWauvvYgP185WU4G4I6a/fpAZEFy9yIDAVrn/eQPDhLKG255ZGZLAJv/XBnTEI9ZNEQkYp0d8EyJPFRxwjOYE2q0ZIk5eyQtV6Fp58smkwEKnuPUEUq4kIZwSdLCoKLtaAWiRmu/aNdZrnqodRSIZg5R2CGhEnlNTFg5oiCEeEKkQtE03oC0dSM1sM5W3S1Ex8IbUi+Io5LJy4zEJqT0pCzRtu6fDU1v/cgTHoZkJQfEJgJqUPI4IlGASOJOYqQSexqPRBrxmjYg3RlRRRJ6KoBelCu3mJHLKl4kru8LFy65vErrYU5VHvx7Gw3RTnQe4eH8oV3+8JKxl68Uuzlima9K4McxpesrxiHaYZWPyEODaz0GxVxmYO10rMtwnKAA5oBh9sqQdOq67gVI/zCnbkF13c6sMEPZs5g3dXNDLE1U/waFKTRvt5ERe6y5pYM8RXERzt8czt8g728QMtaZHvZTs783hXSr7WVTSbrwasxvjwdODVMDQDL2UKJrmqngYGTyYE0UaXCRNDmeirFZk6NXkT4ojgXGj1E78ZF+EgpZZbALj6LZLxXov2WXGN5ogfdLJaQZZLgXKjtibMBRFsgsozKRh5EbD3WvsoyPcTZYxGF6Vw72BqoNn1AoUgfj9loa33Rsf0GXLMEo3NNVAVpBIGpslCgoiNYc0yQOK+dmB1uAY37s3vziNzZ7CEzTcSJeQFO6QAsF6e4RSuXEKeta2bv8fQ0jlJupJ6NX75Km917waR4bvcfq3esmnde17jc822GqS5EMj3/FQfj4e9D2NuG5cLWQtMGotzXVOnzAoe6kauKYEFJB94JW9thZvCKGJXRMgUVjNX6/tf6DIXzXL1VRhhRO4xLAjcoCMEgwRhI1Go9D/fqFLvnvS5ab0nOyLGQsOEZBCt1FSYtMyFE1X5l00sa1EMUEBrhqjcD0zjRLaua/cVrqVOplSWB+g524NaY72VRlCbMd/zy4aGV7Lm22utXbG/fSrmxdRSXt6XpptLn23H0+qyNco06n2ua/MYazdX0GyaBbciz1jrdhparG064F751levaAd8qSakQhQGidcS3DHEwNMmAScw4a4sQ8TqR29Qe0IdbXirmPBYPruA0j9cnTX845wyLLJotGQT6AJaTyCFKCSCc9qAQSRpJKYFgIiTBFC93yEdvjZYvNxHeSM3Hrx8evuDMvHz+ygvNmdxjm/m6Vln/uiDpN7hqOqbrUxfsXAZR01mbJxXdWsmti0KGi0XVmubi/BGuqXebpt5Ca3lut5RV6+gcvzZP4Abeh61XUluLjjVYeJu+wpb8brPuz0fn2xbdRVf43omUGLLPTptqdxYkPHkfwUsmwVrMIpoisr0eWr+JlNir0V3nEl1JCLkWMCLFnxO0VkKSVhSrRfHtmzmuOHIPvedMKckbCyUEXeF14EX2wJVUOtoiNbaeONFb9SJJ0rCuLUExxOpWUQIwigA8cqW4JhWBtw5sf9WLtEDDUCFYVvO7UmaAyjqQUaZipLcmtO4a7Kl6UbSBOU4aHaKq3TGzBEwpQ7EpKcMk0aktdMfsy1WWvPWu2puDK0SRC9YgRm1AiiREjtpY2bx1QXsaXj6ej2LcyO+0hbLwVyWVOugB14V+c3CCb0cD3v2UovspZfdTqi03OPpylp+fnOCXBQx6P4iXCh1XVjlplF1A0WP8mNecZYo0ncwiOplFdjKLaneW3ivrjxsA99VWYls2g/kX1zHAVy52m1q1PEtugZNPnfq3qlVrJcdt2WncOAXwNgA3BnJjuaxRcYEHAWvTZpgPAtgp5/qWgBXfErDyWwJWfRvAXsm03wa8V9L1twSv+Mbgld8YvOqbgbexUe9BQDvWAb8NUJsk53zdgLZXVL+mIs9Od2NRfXrxIk5c2Jfy1b54aV9sls6w31s6w34/zUj3buprufHI66WUrxtyMa0yOp1zo+CFSf7YtoqNroG0DdZ8A+LeZcWtBYlO9q8D178MKRgfLDBfG2UHhYB5XHktCFmky4jX63JtYqPqpW0049kGiwiFswRKegboE4eSnMmESDG0X8OonxRKzMFxxySUgqq2jCvglPP0h8UkA2ZpW+9nUy9O13ASaiadbQYe3LioqQUUrLay19Ebw7IqPaQzvMDB61FsxHnHrx4e6ppQ9Eo+l1a92jNWb8R6J9P3l094MX9fBV8G+Xw/d+nw6MQjvE934GBwnC/FjZN8+WR26HpXzsZP1xn13SgNypdNR33QXQYO8ONpi00F5mXII0LdNuMi5pf+l9+G+eTODQt+/PvOz8/ftN2jaDLqlo5oTAJ+mjhpt3NSfx/k307X7TeyTpub1loF9ahabML0GojutzK+NgX4RRivBUqXX6ZwHo1i/Rvd65rmviw+enzl7wzqlFBsPy561URbqUm0uH0TLF22e4smjkabd2e1dK2du3WWHqLJJ7ejE3XSl5KFTL7qjySWM84haB6hKB1l0MGydL0e/Sbq5NXN71oDsTqHyBiHbEIBFbOEUJQEglBlqZWPsfVI4wl76x5WEbnXRRCE0TqClQv6myvgU/HFSkb/b70wT9PAh/aNBZ4FKaKFkmp2pZYSkNcSATW50nmdo2v9YK9k+h7KPoRQomQMXDQZFHI6V8YDJBFiLAGZzO3nB1xqGz20m+cmoMwehFG1Z0ZNGk6OQcmJY0pCsNB6/kc/Ba0dcy57r6HEWmOKSQModSCSjJwxI7Ny7We6kJLUQyIEcyo6y0HI2qE7xlqfhe4sQU+cKJQSS+ulu8cC0jdSc3+sP/aQ6C55rUnjIDNXi1cTKockOaRYVJHBaFm2xGPHKmQP5ttSi7GoAJ4kJlCKGK03teeNM8lKE0uMrd/YsULbQ0EaJmNkhkHSxGtV4BbG+T1EfUPw0XjTvqX6UqfpGthMJIllb4FZWYsNaQJWqgRZeBKmtI6omhclbwhsPw4IUXhhSRM5ShKJ5xgFHo0G5hIvVmOxrHkhjtYM89d07aV2+csXNzHC36Y3d2CDnzEk9mCCb9UgvoGxqdlJbsncslXP8FTq6ECX5yJzHTDXS2xrb7kMaI0gvUB6UopqqvR1mWoj13Bf1Fm4mK0g6dgR9wWVbQJfS+ChFAKzKsSVW3cP96beekV6DyoPKdVqd0XU7icowRhvkyrFidg1gR4enZ1/OT7Sh5iOB8MBXTU8G508nebqHE7MgW0kns46KB89kF+xB3IFDFtySi54H9dBgHZdhPODTznadtp/XPMQtlqQqle33LoOrQ1TDRtRtYeZiNjYKv91x+PeyWLwbcD6TaUj3sEq/yDgvYNV/kHA28gq/yAgbWSVfxCQtmyV/5pBbWaUfxCg3sUo/yAAbmaU/7pBbWIcmP776pXdDyQk5/T+ZBTnvrt6nNP5yYIx4cNnej5VBH7MZ5Muui++jItBzS7z+cnH8+M8PLtmOFgY/eK96ZD/fYy/fPmFNId53WZ/cJLj2WA0rKrIEpVlxaCfarWUxiPuPlu2+N2/5tPzT2cf8tm8UjLekIX9GesYC7szfXO7hkSVufBZCGAGa5W6WPv+WA8sJp8St9mIJUFBl5DVo74EjhZ8IyKsgSOvz7/k4SOi3IYoM1vUCbYQaphoU4Kgx904soMQUBLKeGG1VYn7JSXrt4wt+3iGL3D4sbY0bglRzqbloFpFlTP6Ow5+qYVVP/76QNBwdu87wUARhMg5ZOCcC1BFJ/AyR0iGK6mjRsWuF1/cKga+xeMXOHiLg5ZwL9B2porKO3OWtO0f5yUgnRxk9jYwyQsYXj1YhvlJiIEyQjtvtArluqtjqwf5jxG2SEJ6O8YpGJ0cYnFaK+4sRF8CKIUF0MVxN0zubbZKLStO3cEhjhnjAznJMSydHCfzXGaVA91E70BpR8JgsgGyYCFrpqzG65Ew22bvF+zlxZcf/35IP7VyqmezjUBa5cRrCA/tsePFveoEa0ztZV7lQUfaAighM6AyBrLSBhmmjK57oXBuJyY1Ce8F8txRRdkS6lxtWDd0J5EGmghvbK6dsW2IgMgtJK4ZS96bsKT/XXcYVNuwt49Cb+8kst8b7JnfrE7QJxRpinec0KcwYluMgzNegUku+KJ1srjEhdqJDWOim4tH+8Vthi7RDZtKRhrFBGhdm2wKjxB87U0vSAvBEOnXJSFz28SS+SCEw7MTjMOPR3SLDs/y6dnTuktHg4PB7O16/eHwIA9bNIm9HsUPg+FRc9m2IXWb1PpvD7FWrODyxbn3dm6JId1/URdbF/geByfTlb8e0e4uLvtZw4/fXVmh5nez6QA19m2tD6vX//BDbRa6EFTVfOmT+7jm/JedENbbuMuuBpt8Ljf7XG32ud7sc7PZ53azz926n//zfPCv+mgGbbhp/vllfOR6s4/LJ07p197RaO17Oy3Ff/vHN0eTN6BEu8+WELJb+ONGjOE2Ztpz1NocM11K52/1u46p8yZ+100dqRuu/92MqfzeArFZ4GDPi79glPcYhAtWfY9BaKGTwFcBwUbtAb4KCDaq+f9VQLBRIf+vAgJ97yEw9x4Ce+8hcPcYggs14h6D0ELofd+i0YI2dd9B+frWv/x5awbnqvuFLxf2vHasg0ejeNq6dXAbHtJuzIMXLUzXMpL95STlk59Ha9pKDpabVJt+Tjf6/VH+fDXAGibCs3e47vSv84e1ASdM+TC6Zp680xBHo8GPAxxOApzWPL6rHpFrbsGkxfisefjOZ7CPG4EwO/f+6JzIXs92rkWq1YkfyPISbVAFDDOxtm8WgNwwyGg9Q2mUUKtiltbR2ht1Rby5oMBFgYDgdHIsQnKKgZLagfNWQ5aWFcELz3l5DaJNhcwL2+KmAGTDkGklAXVCUN4lQK89aK6V51kbNFsB4JIAbg6CKEY5KwWEnHMNgo4QQuKQtOBRKam8X97tfGMcIgq8+fJ1kLwUZKCdJhTKMQCK4iCYkEu2DIu5HkHbwvIrD9h89ZYzI11SdGeTAIXIAZlNkK0v3jmMyyIO27gAM2xocyhktqZELYAOg6BQBA8hkwfPYyouShXN9c4ebUAxxwk3hwMzOh8kgrFZ0WlYB5jpNotAJ0OnpLhcXq9k46vQsE/YSggYd04X4YApZSo9otsQNIKjgwnC2ejSVujRBSvfHILCZbHSa0KeYkFp4gaVSYDVITnCM+/9diBo4sdYufoUpPVWcHBZ0P7nQvxAoIRkCjNcm2zj8kpzG65+Ko23cAWUKdYRAglvNKhga5OeytWk9sSkuU9lK9xgRp7cHAheEtFTHSAHJkms4IXoUQjE0hJLUZHAlO5yj7es6T5GxTxGxTT48DEq5jEq5jEq5uFExawf9tJeoHqwIXKvgPHgQVkhq+6k6Z8mIpO6+CX1+boJe1nJ41WKNlqBkHIt/hqCA1frq6MgnTxykQNuRe+7Q9TLShiMsClkErEsqlhL9SIEJQQUbo3wrDYAuJ6t3gIMGxW+vNC7DU9oWQQtYwIVWQYnSGuijc82JZN83Iqg2DjmZTUGBVK+Sd0DLywjXYnQCJ1kwL22RbCoON+K1to45GW1+SwW9D4YyFmqWnSfAykfmWT3rEtIWcuwlTvQNOJltaCunCF0qYW5a2tF7egCaO8haytSKtKpGxqbdBTwshoAUoq0Jm2VKVsbPORUi6hziM46pjML2W/FYtA03mW19S9ogcHUDhWRLgETpOoZzcAEhUEqHqzayjVuGu6yEoCQs2Yse7BcksYda7nzarNJiRnGhLBqOwpr02iX1UwgKJN4tbpqLESGVAFkxNdEqoiFGkXqNdhltcWGcSdSLsBKTbMttaWAqg4JugPaY6EzWd4ftaNYl9XmS2OLrwSoYK6pNLVtiSGGLLkXJVYKy7bjhWgY6rKaClmZeIwGjAoZqs0eAmKCJFVh0gnNyvKS/11FuqyWJnSyMiu6u6Gk2qHBgXdBQ3Ih80hIFNj1pNsWINi8NPbFJYi2cENCKI+5Ju0FAaGUAET/sxDVur8kHasNceiucS6rjyI5x3hiUFygo6BLTLdBG7A5EUF1JF8syX9uC5IWLLCCR2EIfzAoXtuaJHCKuBqpA1EgQ5byXfjBlm1/4woljzm5F+/enpO7bKu6qdLDpZRWE3cmLYGoE3EJLxix6KxI/COGRzpoDwndk/14LAhwJ/TpvhxALMkKWSzpZiTlKTQk6rHiwFnjSclE60XHBSUOiFmMDU7jPTk4f3uOw9awp+7tlZG7JcS5GyVrCWtu2qZusEaSKuBqQEzkhDUk4gFaS0jEpOBMKilZx8Vrlm5HGNPjR9xphDuXm9UN10ouJm8cWF9bzUSdSboWAWrZI+V4QM97KGQzDTqhvbiwg7WGPccLDq5u+ctywDo5aV24G7MU45BoBangEFTtD1yYQxZ1WGYD6bMWxPGXyzFaOfnPeILHvF3/9nhM0e6Yo/Ozz+dntyz0L+fLesE0GvWWpV4btSW0b37K9yWLu+3yfedvv9DfSD9/N2qnoGbAX64FAGyIlEM8rj2vOieac5vTTc0cI5XKplZWGreZkxacwQSlVFlLpBJzxxzxkRA+CELYkNK1J9pFJFGuRumxUGsU2gKYPf1N65yydKnwFqrNzv4yUzX/7/nklHbzh/3868vfP5/k09OntW7y01+FfMq/25n+/H3911P1lH23s0ez0rjfD/M5sYhP3+28Pw+fBvFN/nIw+iUPvw/OJW61SpaxrGp458UU4/n2PuHpaT6tO/rX88uN232eaGG5DH6/goQefTgvc4/+mo9Hv+bFFydPF9/dw9P8w9+G8QiHH2sf+vG/JxuxbA27tC+f88nZoOe13bCM3R/zMJ8Q9uyNjicIPkG/a4/nXt7Pp4OP9NdXg0958Yv538af7edP+Sw/Pz0dxQHWO3bxzZIfxh9ctEx7kY/w18HohLCoIOHH7rNrv/znf+w+e0FgViTEjxO0/P86kjvFmHQBAA==" generateConnectionHelper="true" generateStoredProcedures="true" fieldNameCase="Unchanged" generateDefaultConstructors="false" generateClassesForViews="true" useNameOf="true" connectionStringName="dbConnect" createdInVersion="21.2.5.0" generateJsonSerializationContractResolver="false" generateServiceCollectionExtensions="false" lastModifiedInVersion="21.2.5.0" name="C:\USERS\MINH THUAN\DBTRACNGHIEM.MDF" xmlns="http://schemas.microsoft.com/dsltools/ORMDataModel">
   <comments>
     <dataBaseObjectModelHasComments Id="0a658979-55eb-4e79-8a6f-ec395a18f327">
       <comment Id="f386e31c-a07d-46da-8448-f0e0e1905f4d" text="The 'iHocSinh_tblBangDiem' index is ignored, because 'HocSinh' is an association key;&#xD;&#xA;The 'iMaKyKT_tblBangDiem' index is ignored, because 'MaKyKT' is an association key;&#xD;&#xA;The 'PK__tblBangD__9D44FE48DEC7C009' index is ignored, because 'MaBangDiem' is a key" name="tblBangDiemComment">
@@ -141,11 +141,11 @@
     <dataBaseObjectModelHasStoredProcedures Id="e558cd92-f422-489a-84aa-54e2d025d5a5">
       <storedProcedure Id="4e129e22-06a6-4dc2-8479-0cd9dd17e627" name="GetCauHoiByKyKT">
         <arguments>
-          <storedProcedureHasArguments Id="8e82c7c6-a9b2-4e15-ae88-3681f11120fd">
-            <argument Id="fed7655d-d313-4093-9c1a-d05e585f5203" name="makykt" virtualColumnType="String" />
+          <storedProcedureHasArguments Id="06084e37-86f4-4768-900e-90ee57c51ef5">
+            <argument Id="e085bc73-3ed9-48fa-9dff-7f9e68cff105" name="makykt" virtualColumnType="String" />
           </storedProcedureHasArguments>
-          <storedProcedureHasArguments Id="b492db03-21d8-49bb-8fd5-ab1b1272e180">
-            <argument Id="680491e3-0f06-43df-b907-1246b86623a2" name="lop" virtualColumnType="String" />
+          <storedProcedureHasArguments Id="a461e5a1-bf70-4d31-8907-abb5303dc3c5">
+            <argument Id="5f06f56e-bb7a-497e-8644-65f2c2f00579" name="lop" virtualColumnType="String" />
           </storedProcedureHasArguments>
         </arguments>
       </storedProcedure>
@@ -153,11 +153,11 @@
     <dataBaseObjectModelHasStoredProcedures Id="b155700a-bd58-4563-8a32-d23bb7280241">
       <storedProcedure Id="8476c7dd-b535-46e8-bba3-84927574d192" name="GetCauHoiHuyenByKyKT">
         <arguments>
-          <storedProcedureHasArguments Id="335d205f-24d0-4426-8475-9fdd93fd53f8">
-            <argument Id="9792de2a-1317-49c1-abe8-6148201d6806" name="makykt" virtualColumnType="String" />
+          <storedProcedureHasArguments Id="d3ebf2d8-bd74-4bb9-aa03-757b706df76e">
+            <argument Id="8ab9f46c-4c55-46e9-92ba-88d2bdfaea0c" name="makykt" virtualColumnType="String" />
           </storedProcedureHasArguments>
-          <storedProcedureHasArguments Id="0ac9ec8d-20d2-498c-a21d-c9c9366a8453">
-            <argument Id="12ee7a63-3548-4ed1-a584-618ef17b0274" name="lop" virtualColumnType="String" />
+          <storedProcedureHasArguments Id="ec8d97e5-dd02-4d19-a060-16c61808bb50">
+            <argument Id="e7594b0d-a542-454b-bd94-2e05e0dda5be" name="lop" virtualColumnType="String" />
           </storedProcedureHasArguments>
         </arguments>
       </storedProcedure>
@@ -165,14 +165,14 @@
     <dataBaseObjectModelHasStoredProcedures Id="51c9fccf-9c8d-4494-8c5b-f7b666c354c3">
       <storedProcedure Id="2b22eebe-1112-4f5d-93ec-d61435c5a40e" name="GetDataBangDiem">
         <arguments>
-          <storedProcedureHasArguments Id="71c188cf-7cb8-450b-bfa3-73857d334bfb">
-            <argument Id="b5bc0650-78ee-4e56-8836-50dc2fd01253" name="matruong" virtualColumnType="String" />
+          <storedProcedureHasArguments Id="6ca0041d-b80c-4a80-8874-134537465e85">
+            <argument Id="4ff88a31-0b35-4b50-afb9-c39a23185f57" name="matruong" virtualColumnType="String" />
           </storedProcedureHasArguments>
-          <storedProcedureHasArguments Id="664046bd-6167-4f37-991f-d215059ca109">
-            <argument Id="286f1805-ea3f-448b-839e-adad601507b3" name="tentaikhoangv" virtualColumnType="String" />
+          <storedProcedureHasArguments Id="ca964d05-a3b1-4bd8-9873-99b914849471">
+            <argument Id="c3088831-4bc6-4f5c-a72a-d503fb2810a3" name="tentaikhoangv" virtualColumnType="String" />
           </storedProcedureHasArguments>
-          <storedProcedureHasArguments Id="550463da-3723-4e8e-8d03-801f2e4bdb8e">
-            <argument Id="8c579b83-b3b9-46c5-ad7b-375f50cad540" name="lop" virtualColumnType="String" />
+          <storedProcedureHasArguments Id="80af0ef0-c6d9-444e-bdda-4180ca113a3e">
+            <argument Id="83aae77c-bc53-476c-95cf-31058f413553" name="lop" virtualColumnType="String" />
           </storedProcedureHasArguments>
         </arguments>
       </storedProcedure>
@@ -180,8 +180,8 @@
     <dataBaseObjectModelHasStoredProcedures Id="599d00b5-79b1-40be-9ba7-23b3568839bb">
       <storedProcedure Id="e97b031f-6167-4609-8152-462589654bf5" name="LamBaiLai">
         <arguments>
-          <storedProcedureHasArguments Id="bfb75a61-0ff9-46fd-b7fa-dfe84cee5703">
-            <argument Id="7a14abae-ed33-4b8f-bbdc-892cfe79d594" name="mabangdiem" columnType="Int32" virtualColumnType="Int32" />
+          <storedProcedureHasArguments Id="a092ec68-2c89-4744-ab86-301d8df56adb">
+            <argument Id="5c725869-1f40-4621-9d60-89bff66a120e" name="mabangdiem" columnType="Int32" virtualColumnType="Int32" />
           </storedProcedureHasArguments>
         </arguments>
       </storedProcedure>
@@ -189,8 +189,8 @@
     <dataBaseObjectModelHasStoredProcedures Id="7815576c-d338-4b47-8c24-68669ff787f2">
       <storedProcedure Id="f8554187-c9fb-44af-a8c3-88b197e7447d" name="XoaDiem">
         <arguments>
-          <storedProcedureHasArguments Id="de3be424-a3ab-49e4-9b6f-b8814c146f9f">
-            <argument Id="58fb2788-daeb-42fe-a5a8-c7fe44cd2063" name="mabangdiem" columnType="Int32" virtualColumnType="Int32" />
+          <storedProcedureHasArguments Id="4e294e9a-ee8c-425a-9279-b1c16853bb3f">
+            <argument Id="15e07aa8-47ae-4535-99ff-90d565ca4278" name="mabangdiem" columnType="Int32" virtualColumnType="Int32" />
           </storedProcedureHasArguments>
         </arguments>
       </storedProcedure>
@@ -198,8 +198,8 @@
     <dataBaseObjectModelHasStoredProcedures Id="754e1d03-c40e-434f-a4b5-8e0034261d92">
       <storedProcedure Id="0913e4eb-8198-4582-8d7b-e20be50475ac" name="XoaDiemHuyen">
         <arguments>
-          <storedProcedureHasArguments Id="00b69890-73c1-4f7f-912f-e655d5847136">
-            <argument Id="2f0db999-5f50-4d2f-bea0-407775a958c6" name="mabangdiem" columnType="Int32" virtualColumnType="Int32" />
+          <storedProcedureHasArguments Id="c7344556-425f-4e69-8b80-c1ae6bdf1b62">
+            <argument Id="37e38b60-d3e2-47f7-b17c-fe4973a69a40" name="mabangdiem" columnType="Int32" virtualColumnType="Int32" />
           </storedProcedureHasArguments>
         </arguments>
       </storedProcedure>
@@ -207,11 +207,11 @@
     <dataBaseObjectModelHasStoredProcedures Id="2d226a69-a73b-4db1-923c-af1337c35d4e">
       <storedProcedure Id="62730535-87e6-423e-a466-e456a0adea82" name="GetBangDiemByGV_pro">
         <arguments>
-          <storedProcedureHasArguments Id="a5c188f0-887d-42a8-a808-7ffe3876ea97">
-            <argument Id="f2c95788-38ce-457a-ac67-6d92ec99dfc4" name="tenTaiKhoan" virtualColumnType="String" />
+          <storedProcedureHasArguments Id="6b0a15e5-7251-4124-af82-e1632bcdc8e7">
+            <argument Id="5db93518-637f-4c9b-98c8-2d9dcab696cf" name="tenTaiKhoan" virtualColumnType="String" />
           </storedProcedureHasArguments>
-          <storedProcedureHasArguments Id="473b48a0-32b8-4f6c-bf42-6146870aa81a">
-            <argument Id="e7a8a501-98cc-4d6e-bbf1-24dd0e33f86b" name="matruong" virtualColumnType="String" />
+          <storedProcedureHasArguments Id="d6a7d9b3-18a6-456c-a3f7-0ab517388a5d">
+            <argument Id="d83e3517-69ee-4eba-ab50-47c07d95b671" name="matruong" virtualColumnType="String" />
           </storedProcedureHasArguments>
         </arguments>
       </storedProcedure>
@@ -219,11 +219,11 @@
     <dataBaseObjectModelHasStoredProcedures Id="8a41d637-fa42-4be3-98df-2533cb5cbb97">
       <storedProcedure Id="0de22d3e-7e88-47bc-aa17-d1500d996bdf" name="GetBangDiemByGV_MaKyKT_pro">
         <arguments>
-          <storedProcedureHasArguments Id="aa904686-6ede-4501-a563-e28df14f1b32">
-            <argument Id="38198bb3-6578-42a9-8570-22c2d6d28e71" name="tenTaiKhoan" virtualColumnType="String" />
+          <storedProcedureHasArguments Id="8901412a-6819-40d0-8ab1-82005bfd724c">
+            <argument Id="64ea94e5-4629-451d-bf1d-4127da97d664" name="tenTaiKhoan" virtualColumnType="String" />
           </storedProcedureHasArguments>
-          <storedProcedureHasArguments Id="3bf2330a-082c-46f9-bcc5-df01de3212ba">
-            <argument Id="d9a1f586-02ca-4e4b-9407-cb9f697448cc" name="makykt" virtualColumnType="String" />
+          <storedProcedureHasArguments Id="d98d7691-2ec2-4588-ae9a-b9766114738d">
+            <argument Id="094664da-092a-4cb9-9c67-7338e64902aa" name="makykt" virtualColumnType="String" />
           </storedProcedureHasArguments>
         </arguments>
       </storedProcedure>
@@ -231,11 +231,11 @@
     <dataBaseObjectModelHasStoredProcedures Id="6c0249bf-ffa9-4a7a-afdf-1745803e26cf">
       <storedProcedure Id="bf36f981-7ef0-4501-8694-6d8b9f55d7a0" name="GetBangDiemByLop_MaKyKT_pro">
         <arguments>
-          <storedProcedureHasArguments Id="2a279c73-40a0-4950-936c-d2c0053b8071">
-            <argument Id="5c8b3c1d-92bf-4efd-a9dd-a1cb407fd047" name="tenLop" virtualColumnType="String" />
+          <storedProcedureHasArguments Id="34ea9162-cf14-4952-b177-07572a76d1f6">
+            <argument Id="2531bf52-5286-467d-874a-6e8b420d9d38" name="tenLop" virtualColumnType="String" />
           </storedProcedureHasArguments>
-          <storedProcedureHasArguments Id="562a195c-0adb-4142-8e4d-5177b44791bc">
-            <argument Id="1e74e573-10c2-4f9c-826a-78c568948318" name="makykt" virtualColumnType="String" />
+          <storedProcedureHasArguments Id="b8d88fad-cccd-44fa-8adb-4f50e3101b3a">
+            <argument Id="d327dccc-729f-4b45-b224-33022d505fa0" name="makykt" virtualColumnType="String" />
           </storedProcedureHasArguments>
         </arguments>
       </storedProcedure>
@@ -243,11 +243,11 @@
     <dataBaseObjectModelHasStoredProcedures Id="c4470bbe-a503-45e8-b5c1-1c040f9c6008">
       <storedProcedure Id="6d636402-5568-429a-b95c-8231fabc6366" name="GetCauHoiByKyKT2">
         <arguments>
-          <storedProcedureHasArguments Id="388484de-189e-494c-8503-42d34bcdfab7">
-            <argument Id="4329cba9-eb10-4909-9ae5-f1429413f6ee" name="makykt" virtualColumnType="String" />
+          <storedProcedureHasArguments Id="bfd5dfa4-2761-4110-a021-c5792e3fb895">
+            <argument Id="25d815e1-bc8b-45ee-9834-4da3a44b631d" name="makykt" virtualColumnType="String" />
           </storedProcedureHasArguments>
-          <storedProcedureHasArguments Id="10705037-da64-46ac-b967-8afd56530545">
-            <argument Id="82f71d87-1b96-4214-b35c-fc2d0f36f6e0" name="lop" virtualColumnType="String" />
+          <storedProcedureHasArguments Id="0d571efb-f55d-4994-85ce-c7035a021bde">
+            <argument Id="e4a203c3-0e93-4490-b465-da402339ea9b" name="lop" virtualColumnType="String" />
           </storedProcedureHasArguments>
         </arguments>
       </storedProcedure>
@@ -260,11 +260,11 @@
           </storedProcedureReferencesGeneralXpObject>
         </generalXpObject>
         <arguments>
-          <storedProcedureHasArguments Id="14ae4c87-db4a-4d25-b27d-cfbfec2f5310">
-            <argument Id="ed1b5eab-e2b2-4cd1-b9ca-56db9563e875" name="mahocsinh" columnType="Int32" virtualColumnType="Int32" />
+          <storedProcedureHasArguments Id="731dc1b5-821f-4b66-88cf-b7cd1ed9575f">
+            <argument Id="6858757f-1003-474f-8343-b240dfa5485e" name="mahocsinh" columnType="Int32" virtualColumnType="Int32" />
           </storedProcedureHasArguments>
-          <storedProcedureHasArguments Id="cb773728-33de-481c-b864-99d380afd4cd">
-            <argument Id="e8400cd4-57fc-4802-8739-5194737020aa" name="matruong" virtualColumnType="String" />
+          <storedProcedureHasArguments Id="a1b88511-bfc5-448d-bf31-84655cf3368b">
+            <argument Id="bdfcff7d-9df7-49d1-b5b2-1abaa67ae6fe" name="matruong" virtualColumnType="String" />
           </storedProcedureHasArguments>
         </arguments>
       </storedProcedure>
@@ -277,11 +277,11 @@
           </storedProcedureReferencesGeneralXpObject>
         </generalXpObject>
         <arguments>
-          <storedProcedureHasArguments Id="c8232130-50f2-40c9-b9a2-fea80f57de55">
-            <argument Id="ff0ed1b3-dd45-4699-9ec4-a7752485a08e" name="maHocSinh" columnType="Int32" virtualColumnType="Int32" />
+          <storedProcedureHasArguments Id="1d53c254-a109-40da-b3e7-7b8f5b76729a">
+            <argument Id="598ab5a8-9e7c-4805-81aa-f2c1fb665437" name="maHocSinh" columnType="Int32" virtualColumnType="Int32" />
           </storedProcedureHasArguments>
-          <storedProcedureHasArguments Id="697ccef2-a12b-4f00-a6ad-ae421ea66024">
-            <argument Id="65cf5cd4-4b90-4bb5-915a-6348465005fd" name="tenKyKT" virtualColumnType="String" />
+          <storedProcedureHasArguments Id="d15efe5d-6d87-4a1b-9814-3c86b6452990">
+            <argument Id="a098065c-80d7-4818-8060-c5702b9d5f66" name="tenKyKT" virtualColumnType="String" />
           </storedProcedureHasArguments>
         </arguments>
       </storedProcedure>
@@ -289,11 +289,11 @@
     <dataBaseObjectModelHasStoredProcedures Id="1c6eab2c-a9c1-40e4-9a79-9c8984aa8714">
       <storedProcedure Id="2133375f-4493-4be8-920a-2e4d85f4bde3" name="GetBaiLamByLop_MaKyKT_pro">
         <arguments>
-          <storedProcedureHasArguments Id="943ad1d4-f848-4b13-b083-2dd435fa5ad1">
-            <argument Id="644b7329-f5b5-42b3-9197-4cdd1a2f70fb" name="tenLop" virtualColumnType="String" />
+          <storedProcedureHasArguments Id="48059d02-efd7-4f90-bd27-e0ee61d36b36">
+            <argument Id="8a71ceb3-12d3-40cf-a4e6-22f2aedf090f" name="tenLop" virtualColumnType="String" />
           </storedProcedureHasArguments>
-          <storedProcedureHasArguments Id="40379079-c4ad-4441-8c67-328eb7999ac5">
-            <argument Id="f41d1f36-8f38-4834-a93f-75528f505e29" name="makykt" virtualColumnType="String" />
+          <storedProcedureHasArguments Id="e67752dd-1553-4127-8617-cf9557a7bd38">
+            <argument Id="7b81a871-3de7-4967-b49b-303a74485d5d" name="makykt" virtualColumnType="String" />
           </storedProcedureHasArguments>
         </arguments>
       </storedProcedure>
@@ -301,11 +301,11 @@
     <dataBaseObjectModelHasStoredProcedures Id="738f3d80-08ce-48ca-b0ea-3070262d6ede">
       <storedProcedure Id="cfd723f7-97ec-4a6c-b0f8-8769c41a7922" name="GetBaiLamByGV_MaKyKT_pro">
         <arguments>
-          <storedProcedureHasArguments Id="06c69808-6052-4406-9bc7-87fac04c5453">
-            <argument Id="cde6792e-f3f9-4e71-9a9c-c86b0bcf6498" name="tenTaiKhoan" virtualColumnType="String" />
+          <storedProcedureHasArguments Id="ef02738d-bef0-4a65-b938-b7422fd1cae6">
+            <argument Id="d6deedff-0ddc-4e6e-a109-cd897eb3a846" name="tenTaiKhoan" virtualColumnType="String" />
           </storedProcedureHasArguments>
-          <storedProcedureHasArguments Id="375c0a40-9c09-4d9a-bb9f-d9f25f3374f7">
-            <argument Id="18f02d86-6947-4fc0-9cee-ff5439e0b1ca" name="makykt" virtualColumnType="String" />
+          <storedProcedureHasArguments Id="2d706b91-85de-4911-8ca1-2e46e10396d1">
+            <argument Id="6108b1b2-860c-41bd-82e9-968dcdfa487b" name="makykt" virtualColumnType="String" />
           </storedProcedureHasArguments>
         </arguments>
       </storedProcedure>
@@ -313,11 +313,11 @@
     <dataBaseObjectModelHasStoredProcedures Id="6ec1f236-6bd0-438a-b9f8-78d957b39236">
       <storedProcedure Id="c3494858-8c1c-4173-a777-90321034330c" name="TinhDiemBaiLamTuLuan_pro">
         <arguments>
-          <storedProcedureHasArguments Id="a188e824-b0bf-4b7a-8835-7bf7a792bff8">
-            <argument Id="e66c397a-69ed-4d1d-8804-9e705527ad2b" name="KyKTId" virtualColumnType="String" />
+          <storedProcedureHasArguments Id="7b2bd52c-3a6f-440c-bd47-71472be7755d">
+            <argument Id="07d43bfa-69b0-4276-914c-3d1c79f6eeb0" name="KyKTId" virtualColumnType="String" />
           </storedProcedureHasArguments>
-          <storedProcedureHasArguments Id="f90e67da-e5a9-4eb4-93bf-652071375fd0">
-            <argument Id="029ca91a-a92e-4476-9312-0dac94c78a21" name="Lop" virtualColumnType="String" />
+          <storedProcedureHasArguments Id="72f1b87d-1f26-4266-b85d-fbdd17ed0bd2">
+            <argument Id="1c9ba3ff-8343-4064-bb86-98fa38ddae94" name="Lop" virtualColumnType="String" />
           </storedProcedureHasArguments>
         </arguments>
       </storedProcedure>
@@ -325,11 +325,11 @@
     <dataBaseObjectModelHasStoredProcedures Id="0a230cb0-b9c3-4e75-aa97-8add4ad15f9f">
       <storedProcedure Id="2d8cd968-7954-4c5e-8b2b-75ac481ba912" name="TinhDiemBaiLamTuLuan_byLop_pro">
         <arguments>
-          <storedProcedureHasArguments Id="4afa39fe-85c8-4427-a181-8b12a4acdd83">
-            <argument Id="cbfb350a-0d46-472c-9992-497d41b78e1d" name="KyKTId" virtualColumnType="String" />
+          <storedProcedureHasArguments Id="c942ae60-eddb-477b-8e98-a68e1f05a061">
+            <argument Id="9ff062bc-ca51-47ca-b668-8be90d07fb4c" name="KyKTId" virtualColumnType="String" />
           </storedProcedureHasArguments>
-          <storedProcedureHasArguments Id="29eb4e13-c4db-472d-a7d2-0263cb470b6e">
-            <argument Id="d128ed9e-fbb6-4deb-8da7-76a062026a12" name="Lop" virtualColumnType="String" />
+          <storedProcedureHasArguments Id="011afd6f-a3ea-4b3d-bd9f-9bc191f1349f">
+            <argument Id="cf9c3dd8-adc4-4af2-88e3-d9e66c95fd80" name="Lop" virtualColumnType="String" />
           </storedProcedureHasArguments>
         </arguments>
       </storedProcedure>
@@ -337,8 +337,8 @@
     <dataBaseObjectModelHasStoredProcedures Id="4822c454-377c-43d9-9b94-694ff67ec533">
       <storedProcedure Id="5f18b0f8-68ac-44f4-b443-0f08a0c5b4f1" name="GetBoCauHoi_byMaCauHoi_pro">
         <arguments>
-          <storedProcedureHasArguments Id="17703836-abde-4386-befb-e0508f2fe03a">
-            <argument Id="10e09474-ce6b-4c09-ae55-8d5ed7e8df3f" name="maCauHoi" virtualColumnType="String" />
+          <storedProcedureHasArguments Id="9be760ec-d6bb-45d8-9b29-1e105e718fa1">
+            <argument Id="fa3f6904-b8ab-41c5-a13b-351aadb1f9bf" name="maCauHoi" virtualColumnType="String" />
           </storedProcedureHasArguments>
         </arguments>
       </storedProcedure>
@@ -346,11 +346,11 @@
     <dataBaseObjectModelHasStoredProcedures Id="db26be2b-bd9d-44aa-81e8-ba5f5143d379">
       <storedProcedure Id="66344e61-7e67-4c37-86ad-ff49482dfce2" name="XuLyNamHocMoi">
         <arguments>
-          <storedProcedureHasArguments Id="2077475a-9632-4054-91c1-1d1fe802298e">
-            <argument Id="ad3ba183-c1e0-4cda-b910-716cf4d9355e" name="bak" columnType="Boolean" virtualColumnType="Boolean" />
+          <storedProcedureHasArguments Id="932e1a36-5705-4d04-9246-4a263e379644">
+            <argument Id="07500ee2-d188-4558-8b62-3037326dcb6d" name="bak" columnType="Boolean" virtualColumnType="Boolean" />
           </storedProcedureHasArguments>
-          <storedProcedureHasArguments Id="d1da9f39-92fa-47c0-963c-d8f32934c1e0">
-            <argument Id="779581f1-b893-4690-9171-dc604f7eaf3c" name="namhoc" virtualColumnType="String" />
+          <storedProcedureHasArguments Id="c5252a2d-23b4-4512-8d4d-d76199428c22">
+            <argument Id="8a5ebf48-7b75-43f3-977b-f0d7d70b1ad6" name="namhoc" virtualColumnType="String" />
           </storedProcedureHasArguments>
         </arguments>
       </storedProcedure>
@@ -358,11 +358,11 @@
     <dataBaseObjectModelHasStoredProcedures Id="5a30177d-b1f8-4992-8a86-941d132a3bd0">
       <storedProcedure Id="2ca8b228-20b6-427f-ae96-455ede38df15" name="myProcedure">
         <arguments>
-          <storedProcedureHasArguments Id="1848699c-1209-4204-8750-01ff047fb5fb">
-            <argument Id="7e35e623-aaa3-4185-8aab-ce2ca2d4149c" name="param1" columnType="Int32" virtualColumnType="Int32" />
+          <storedProcedureHasArguments Id="08a78e15-ab33-47ce-960a-9dea25254d5e">
+            <argument Id="c377092d-1bea-412e-908e-b9e65b09d676" name="param1" columnType="Int32" virtualColumnType="Int32" />
           </storedProcedureHasArguments>
-          <storedProcedureHasArguments Id="93aeb09e-79c0-4189-b5b2-88edfed0a3d4">
-            <argument Id="29bd3a4e-1e45-4d2a-821f-e7cc5cd6bb67" name="param2" columnType="Int32" virtualColumnType="Int32" />
+          <storedProcedureHasArguments Id="2ab1d8c3-4a22-461a-b0ad-cca01e5a5bf0">
+            <argument Id="5dbeaa27-229d-418f-867f-37371dc0fc5b" name="param2" columnType="Int32" virtualColumnType="Int32" />
           </storedProcedureHasArguments>
         </arguments>
       </storedProcedure>
@@ -537,17 +537,6 @@
             <field Id="3beb1c76-74ad-4659-8107-220f4ea989dd" name="NhanXetCuaGV" initialName="NhanXetCuaGV" persistent="NhanXetCuaGV" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="Unlimited" defaultValue="String#Không có nhận xét" dbDefaultValue="(N'Không có nhận xét')" />
           </generalXpObjectHasFields>
         </fields>
-        <indexes>
-          <xpObjectHasIndexes Id="ed43dc12-af81-44ec-b631-822c74133d8c">
-            <index Id="ce2c24f9-4c93-4319-8450-17576cf1a945" name="IX_tblChiTietBangDiem_MaKyKT">
-              <fieldsInIndex>
-                <indexReferencesFields Id="1e8f6c45-03b5-42f9-9882-50e20f024a0f">
-                  <fieldMoniker Id="a3c8a66b-d748-4571-a572-d0830ccea354" />
-                </indexReferencesFields>
-              </fieldsInIndex>
-            </index>
-          </xpObjectHasIndexes>
-        </indexes>
       </xpObject>
     </dataBaseObjectModelHasClasses>
     <dataBaseObjectModelHasClasses Id="1c53856d-57f6-4df5-ad10-f4fb7e168903">

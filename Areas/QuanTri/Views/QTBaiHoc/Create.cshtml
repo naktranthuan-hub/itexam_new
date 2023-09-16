@@ -103,10 +103,9 @@
         color: rgb(254, 63, 64);
     }
 </style>
-@*<script src="~/Scripts/dx.web.js"></script>*@
+<script src="~/Scripts/dx.web.js"></script>
 <link href="~/Content/dx.light.css" rel="stylesheet" />
 <script>
-    import FileManager from "devextreme/ui/file_manager";
     var fileManager = new DevExpress.ui.dxFileManager(document.getElementById("fileManagerContainer"), {
         fileSystemProvider: new DevExpress.fileManagement.RemoteFileSystemProvider({
             endpointUrl: "@Url.HttpRouteUrl("FileManagementImagesApi", null)",

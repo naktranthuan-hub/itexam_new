@@ -54,7 +54,6 @@ namespace TracNghiemHocSinh.dbTracNghiem
             set { SetPropertyValue<tblBangDiem>(nameof(MaBangDiem), ref fMaBangDiem, value); }
         }
         int fMaKyKT;
-        [Indexed(Name = @"IX_tblChiTietBangDiem_MaKyKT")]
         public int MaKyKT
         {
             get { return fMaKyKT; }
