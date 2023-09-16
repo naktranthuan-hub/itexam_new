@@ -20,9 +20,11 @@
 .lead {
     overflow: hidden;
     display: -webkit-box;
-    -webkit-line-clamp: 5; /* Số dòng hiển thị */
+    -webkit-line-clamp: 5;
     -webkit-box-orient: vertical;
     height:150px;
+    line-height: 1.5rem;
+    font-size: 16pt;
 }
 :root {
     --fa-primary-color: var(--bs-red);

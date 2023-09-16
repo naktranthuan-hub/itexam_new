@@ -10,11 +10,44 @@ using System.Web;
 using System.Data;
 using System.Data.SqlClient;
 using System.Collections.Generic;
+using HtmlAgilityPack;
 
 namespace TracNghiemHocSinh
 {
     public static class NewMethod
     {
+        public static string HtmlToString(this string htmlStr)
+        {
+            HtmlDocument htmlDocument = new HtmlDocument();
+            htmlDocument.LoadHtml(htmlStr);
+            // Select all <p> elements and replace them with <br/> elements
+            foreach (var paragraph in htmlDocument.DocumentNode.SelectNodes("//p"))
+            {
+                var brElement = HtmlNode.CreateNode("<br/>");
+                paragraph.ParentNode.ReplaceChild(brElement, paragraph);
+            }
+
+            // Get the modified HTML
+            string modifiedHtml = htmlDocument.DocumentNode.OuterHtml;
+            return modifiedHtml;
+        }
+        public static string HtmlToString(this string htmlStr,int wordCount)
+        {
+            HtmlDocument htmlDocument = new HtmlDocument();
+            htmlDocument.LoadHtml(htmlStr);
+            // Select all <p> elements and replace them with <br/> elements
+            foreach (var paragraph in htmlDocument.DocumentNode.SelectNodes("//p"))
+            {
+
+                var textContent = paragraph.InnerText;
+                textContent = textContent.Trim();
+                paragraph.InnerHtml = textContent + "@thuan@";
+            }
+
+            // Get the modified HTML
+            string modifiedHtml = htmlDocument.DocumentNode.InnerText.Replace("@thuan@","<br/>");
+            return modifiedHtml.Substring(0,wordCount);
+        }
         public static string SaveLargeDataToSQLServer(this DataTable dt, string destinationTabelName,string strConnection)
         {
             string strConn = strConnection.Replace(strConnection.Split(';')[0]+";","");
