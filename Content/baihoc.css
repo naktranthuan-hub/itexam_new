@@ -1,4 +1,4 @@
-﻿#top {
+#top {
     padding:100px 0px 0px 0px;
 }
 .card-body .card {
@@ -23,4 +23,8 @@
     -webkit-line-clamp: 5; /* Số dòng hiển thị */
     -webkit-box-orient: vertical;
     height:150px;
+}
+:root {
+    --fa-primary-color: var(--bs-red);
+    --fa-secondary-color: var(--bs-cyan);
 }
