@@ -45,7 +45,7 @@ namespace TracNghiemHocSinh.Controllers
                 var iqueryable = unit.Query<tblBaiHoc>().Select(x => new BaiHoc()
                 {
                     BaiHocId = x.BaiHocId,
-                    NoiDung = x.NoiDung.HtmlToString(500),
+                    NoiDung = x.NoiDung,
                     TieuDe = x.TieuDe,
                     Show = x.Show,
                 }).Where(x => x.Show == true);

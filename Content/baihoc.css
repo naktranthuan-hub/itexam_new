@@ -20,7 +20,9 @@
 .lead {
     overflow: hidden;
     display: -webkit-box;
-    -webkit-line-clamp: 5;
+    -webkit-line-clamp:5;
+    line-clamp:5;
+    -webkit-line-break:after-white-space;
     -webkit-box-orient: vertical;
     height:150px;
     line-height: 1.5rem;

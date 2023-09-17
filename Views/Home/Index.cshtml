@@ -42,6 +42,11 @@
         </div>
     </div>
 </div>
+<style>
+    .swal2-html-container{
+        margin:-5px;
+    }
+</style>
 <!--Script xử lý cho homepage-->
 <script>
     var daDangNhap = JSON.parse('@(AuthHelper.GetLoggedInUserInfo()!=null)'.toLowerCase());
@@ -102,9 +107,9 @@
         Swal.fire({
                 title: 'Nhập đầy đủ thông tin',
                 html: `
-                    <input id="input1" class="swal2-input" placeholder="Nhập lớp">
-                    <input id="input2" class="swal2-input" placeholder="Nhập họ và tên">
-                    <input id="input3" class="swal2-input" placeholder="Nhập email">
+                    <input id="lop" class="swal2-input" placeholder="Nhập lớp">
+                    <input id="hoten" class="swal2-input" placeholder="Nhập họ và tên">
+                    <input id="email" class="swal2-input" placeholder="Nhập email">
                   `,
                 inputAttributes: {
                     autocapitalize: 'off'
@@ -115,9 +120,9 @@
                 allowOutsideClick: false,
                 preConfirm: () => {
                     return [
-                        document.getElementById('input1').value,
-                        document.getElementById('input2').value,
-                        document.getElementById('input3').value
+                        document.getElementById('lop').value,
+                        document.getElementById('hoten').value,
+                        document.getElementById('email').value
                     ];
                 }
             }).then((result) => {
@@ -136,7 +141,7 @@
                                     }
                                     else {
                                         Swal.fire({
-                                            title: "Kiểm tra email để thay đổi lại mật khẩu!", // Use only 'error' variable without the word "Error"
+                                            title: "Kiểm tra email để thay đổi lại mật khẩu!",
                                             icon: 'success'
                                         })
                                         return resp
@@ -144,7 +149,7 @@
                                 })
                                 .catch(error => {
                                     Swal.fire({
-                                        title: `${error}`, // Use only 'error' variable without the word "Error"
+                                        title: `${error}`,
                                         icon: 'error'
                                     })
                                 })

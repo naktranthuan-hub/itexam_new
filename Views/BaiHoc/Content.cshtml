@@ -1,18 +1,23 @@
 ﻿<!-- Cards -->
-@foreach (TracNghiemHocSinh.Controllers.BaiHoc baihoc in Model)
+@if (Model.Count == 0)
 {
+    <div class="text-center">Không có nội dung</div>
+}
+else
+{
+    foreach (TracNghiemHocSinh.Controllers.BaiHoc baihoc in Model)
+    {
     <div class="col-12 col-sm-6 col-md-4 d-flex align-items-stretch flex-column">
         <div class="card bg-light d-flex flex-fill">
             <div class="card-header border-bottom-0">
                 <b>@baihoc.TieuDe</b>
             </div>
-            <div class="card-body pt-0">
+            <div class="card-body">
                 <div class="row">
                     <div class="col-12">
                         <h2 class="lead">
                             @{ 
-                                string html = baihoc.NoiDung;
-                                html = html.Replace("<iframe", "<a").Replace("<a src", "<a target=\"_blank\" href").Replace("></iframe>", ">Link video</a>");
+                                string html = baihoc.NoiDung.HtmlToString(500);
                             }
                             @Html.Raw(html)
                         </h2>
@@ -28,5 +33,6 @@
             </div>
         </div>
     </div>
+    }
 }
 <!-- ./Cards -->

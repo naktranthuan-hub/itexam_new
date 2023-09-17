@@ -2099,10 +2099,14 @@
     <Content Include="Content\assets\images\baner-dec-right.png" />
     <Content Include="Content\assets\images\banner-right-image.png" />
     <Content Include="Content\assets\images\big-blog-thumb.jpg" />
+    <Content Include="Content\assets\images\big-blog-thumb2.jpg" />
     <Content Include="Content\assets\images\blog-dec.png" />
     <Content Include="Content\assets\images\blog-thumb-01.jpg" />
+    <Content Include="Content\assets\images\CoDiem.jpg" />
+    <Content Include="Content\assets\images\CoDuong.jpg" />
     <Content Include="Content\assets\images\contact-bg.png" />
     <Content Include="Content\assets\images\contact-decoration.png" />
+    <Content Include="Content\assets\images\CoThao.jpg" />
     <Content Include="Content\assets\images\portfolio-image.png" />
     <Content Include="Content\assets\images\service-icon-01.png" />
     <Content Include="Content\assets\images\service-icon-02.png" />
