@@ -263,7 +263,7 @@ namespace TracNghiemHocSinh
         public const string GoogleRecaptchaSiteKey = "6LfVM74nAAAAAA-FusKCRNIwmRKoOtsGdexkbap1";
         public const string GetImagePath = "/Images_Store/";
         public const string ImageBaiHoc = "/Images_BaiHoc/";
-        public static readonly string[] ImageExtensions = { ".jpg", ".jpeg", ".jpe", ".png" };
+        public static readonly string[] ImageExtensions = { ".jpg", ".jpeg", ".jpe", ".png",".webp" };
         public static bool Debug = false;
         public const string ftpUrl = "ftp://103.28.36.192/";
     }

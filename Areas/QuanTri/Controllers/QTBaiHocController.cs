@@ -1,13 +1,18 @@
-﻿using DevExpress.Web.ASPxHtmlEditor;
+﻿using DevExpress.Web;
+using DevExpress.Web.ASPxHtmlEditor;
 using DevExpress.Web.Mvc;
 using DevExpress.Xpo;
 using System;
 using System.Drawing;
+using System.Drawing.Imaging;
+using System.IO;
 using System.Net.Http;
 using System.Threading.Tasks;
 using System.Web;
 using System.Web.Mvc;
 using TracNghiemHocSinh.dbTracNghiem;
+using TracNghiemHocSinh.VFCode;
+using VFCode;
 
 namespace TracNghiemHocSinh.Areas.QuanTri.Controllers
 {
@@ -95,11 +100,39 @@ namespace TracNghiemHocSinh.Areas.QuanTri.Controllers
         {
             return PartialView("HtmlEditorPartial",htmlString);
         }
+        //=====================   Image upload                       ==========================
         public ActionResult HtmlEditorPartialImageSelectorUpload()
         {
+            FileSavingEventHandler onFileSaving = (s, e) => {
+                using (Stream fileContent = e.UploadedFile.FileContent)
+                {
+                    ImageFormat imageFormat = null;
+                    using (Image image = GetImageToSave(fileContent, maxWidth, maxHeight, out imageFormat))
+                    {
+                        if (!string.IsNullOrEmpty(watermarkText))
+                            PhotoUtils.DrawWatermarkText(image, watermarkText);
+                        MemoryStream memoryStream = new MemoryStream();
+                        image.Save(memoryStream, imageFormat);
+
+                        e.OutputStream = memoryStream;
+                        if (!string.IsNullOrEmpty(fileNamePrefix))
+                            e.FileName = string.Format("{0}_{1}", fileNamePrefix, e.FileName);
+                    }
+                }
+            };
             HtmlEditorExtension.SaveUploadedImage("NoiDung", BaiHocControllerHtmlEditorSettings.ImageSelectorSettings);
             return null;
         }
+        Image GetImageToSave(Stream stream, int maxWidth, int maxHeight, out ImageFormat originalFormat)
+        {
+            Image uploadedImage = Image.FromStream(stream);
+            originalFormat = uploadedImage.RawFormat;
+            if (uploadedImage.Height < maxHeight && uploadedImage.Width < maxWidth)
+                return uploadedImage;
+            using (uploadedImage)
+                return PhotoUtils.GetReducedImage(uploadedImage, maxWidth, maxHeight);
+        }
+        //=====================                      End Image upload                       ==========================
         public ActionResult HtmlEditorPartialImageUpload()
         {
             HtmlEditorExtension.SaveUploadedFile("NoiDung", BaiHocControllerHtmlEditorSettings.ImageUploadValidationSettings, BaiHocControllerHtmlEditorSettings.ImageUploadDirectory);
@@ -121,7 +154,7 @@ namespace TracNghiemHocSinh.Areas.QuanTri.Controllers
         {
             string path = Server.MapPath(Setting.ImageBaiHoc + "Thumb/"+file.FileName);
             System.Drawing.Image imgUpload = System.Drawing.Image.FromStream(file.InputStream);
-            System.Drawing.Image imgThumb = imgUpload.GetThumbnailImage(120, 120, null, IntPtr.Zero);
+            System.Drawing.Image imgThumb = imgUpload.GetThumbnailImage(70, 70, null, IntPtr.Zero);
             //System.Drawing.Bitmap bitmap = new System.Drawing.Bitmap(imgThumb);
             imgThumb.Save(path);
             imgUpload.Dispose();
@@ -179,10 +212,45 @@ namespace TracNghiemHocSinh.Areas.QuanTri.Controllers
                     imageSelectorSettings.EditingSettings.AllowDelete = true;
                     imageSelectorSettings.EditingSettings.AllowMove = true;
                     imageSelectorSettings.EditingSettings.AllowRename = true;
+                    imageSelectorSettings.FileUploading = fileUploading;
+                    imageSelectorSettings.ImageFileSaving = imageFileSaving;
                 }
                 return imageSelectorSettings;
             }
         }
+
+        private static void imageFileSaving(object source, FileSavingEventArgs e)
+        {
+            throw new NotImplementedException();
+        }
+
+        private static void fileUploading(object source, FileManagerFileUploadEventArgs e)
+        {
+            try
+            {
+                var fileContentResult = e.ConvertToWebP(100,true);
+                // Get the byte array from the FileContentResult
+                byte[] fileBytes = fileContentResult.FileContents;
+
+                if (fileBytes == null)
+                {
+                    throw new Exception("Không thể chuyển đổi định dạng ảnh!");
+                }
+                else
+                {
+                    // Create a MemoryStream from the byte array
+                    MemoryStream stream = new MemoryStream(fileBytes);
+                    e.OutputStream = stream;
+                    e.FileName = System.IO.Path.GetFileNameWithoutExtension(e.FileName) + ".webp";
+                }
+            }
+            catch (Exception ex)
+            {
+                e.ErrorText = ex.Message;
+                e.Cancel = true;
+            }
+        }
+
         static DevExpress.Web.Mvc.MVCxHtmlEditorVideoSelectorSettings videoSelectorSettings;
         public static DevExpress.Web.Mvc.MVCxHtmlEditorVideoSelectorSettings VideoSelectorSettings
         {

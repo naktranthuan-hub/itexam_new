@@ -2852,6 +2852,7 @@
     </Compile>
     <Compile Include="VFCode\BTModal.cs" />
     <Compile Include="VFCode\GoogleCaptchaHelper.cs" />
+    <Compile Include="VFCode\ImgToWebp.cs" />
     <Compile Include="VFCode\StringLogo.cs" />
   </ItemGroup>
   <ItemGroup>
