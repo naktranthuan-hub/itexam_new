@@ -1,0 +1,49 @@
+﻿@model TracNghiemHocSinh.Controllers.LamBaiV3Model
+@{
+    int phut = 0, giay = 0;
+    phut = Model.ThongTinKyThiv3.ThoiGianLamBai / 60;
+    giay = Model.ThongTinKyThiv3.ThoiGianLamBai % 60;
+}
+@Html.HiddenFor(m => m.ThongTinKyThiv3.TronTL,new {@id="TronTL"})
+@Html.HiddenFor(m => m.ThongTinKyThiv3.ThoiGianLamBai, new { @id = "ThoiGianLamBai" })
+@Html.HiddenFor(m=>m.ThongTinHocSinhv3.TenHocSinh, new {@id="HoTen"})
+
+<div id="thongTinHocSinh" class="person-info">
+    Họ tên: <span id="hoTen" class="text-gardient">@Model.ThongTinHocSinhv3.TenHocSinh</span><br />
+    Lớp: <span class="text-gardient">@Model.ThongTinHocSinhv3.Lop</span><br />
+</div>
+<div class="text-center bg-gradient-success thoigian" id="thoigian">
+    <b><span id="phut">@string.Format("{0:00}", phut)</span>:<span id="giay">@string.Format("{0:00}", giay)</span></b>
+</div>
+<div class="navCauHoi" id="navCauHoi">
+    @{
+        for (int i = 1; i <= Model.ThongTinKyThiv3.TongSoCauHoi; i++)
+        {
+            string strID = "btnSTT" + i;
+            <button id="@strID" data-value="@i" value="@i" onclick="btn = $('#@strID');thuTuCauHoi=@i;" data-bs-target="#slideChiTietCauHoi" data-bs-slide-to="@(i - 1)" class="border btn btn-default btn-sm" style="margin-bottom:5px;">
+                @string.Format("{0:00}", i)
+            </button>
+        }
+    }
+</div>
+<div id="btnNopBai" onclick="showXacNhanNopBai()" style="max-height:unset;max-width:unset;" class="btn btn-primary btn-block btnNopBai"><span style="margin: 0px 4px;"><i class="fat fa-share-from-square"></i></span><span>Nộp bài</span></div>
+
+<script>
+    $(document).ready(function () {
+        $("#btnSTT1").focus();
+        btn = $("#btnSTT1");
+        timer.setDuration(Math.min(@Model.ThongTinKyThiv3.ThoiGianLamBai, timer.duration));
+        hocSinh._setHoTen('@Model.ThongTinHocSinhv3.TenHocSinh');
+        hocSinh._setLop('@Model.ThongTinHocSinhv3.Lop');
+    });
+    function format(input) {
+        if (input.toString().length === 1) {
+            input = "0" + input;
+        }
+        return input;
+    }
+    function showXacNhanNopBai() {
+        thongBao.showXacNhanNopBai();
+    }
+    var btn;
+</script>

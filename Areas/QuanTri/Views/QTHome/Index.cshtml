@@ -25,7 +25,7 @@
         </div>
         <div class="tab-loading">
             <div>
-                <h2 class="display-4">Đang lấy dữ liệu <i class="fa fa-sync fa-spin"></i></h2>
+                <h2 class="display-4">Đang lấy dữ liệu <i class="fa-duotone fa-solid fa-rotate fa-spin"></i></h2>
             </div>
         </div>
     </div>
@@ -53,8 +53,6 @@
         $.ajax({
             url: '@Url.Action("HocSinhChuaKiemTra_Summary")',
             type: "GET",
-            //contentType: "html", // Not to set any content header
-           // data: { maKyKT: $("#maKyKT").dxSelectBox("instance").option("value"), tenLop: $("#tenLop").dxSelectBox("instance").option("text"), tenTaiKhoan: "@AuthHelper.GetLoggedInUserInfo().TenTaiKhoan" },
             success: function (data) {
                 $('#dvContainer').html(data);
                 $('#popup_NoiDung').modal("show");

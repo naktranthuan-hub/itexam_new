@@ -1,147 +1,30 @@
 ﻿@using TracNghiemHocSinh.Areas.QuanTri.Controllers
 @model List<PhanLoaiCauHoi>
+@{ 
+    List<string> _quizType = new List<string>() {
+            "",
+            "Một lựa chọn",
+            "Nhiều lựa chọn",
+            "Ghép nối",
+            "Sắp xếp",
+            "Tự luận",
+            "Điền khuyết",
+            "Đúng sai"
+        };
+    Func<QuizType, string> toText = (quizType) => _quizType[(int)quizType];
+}
+
 <form>
     <div class="row-cols-10 text-left popup_phanloai">
         @foreach (PhanLoaiCauHoi phanLoai in Model)
         {
-            if (phanLoai.quizType == (short)QuizType.MotLuaChon)
-            {
-                if (phanLoai.soLuong > 0)
-                {
-                    <div class="row-cols-12">
-                        <input type="checkbox" checked="@(phanLoai.quizType == (short)QuizType.MotLuaChon ? "checked" : "")" id="motluachon" value="@((short)QuizType.MotLuaChon)" />
-                        <label class="popup_phanloai_label" for="motluachon">
-                            Một lựa chọn
-                        </label>
-                        <input data-forCheckbox="motluachon" data-dataSet="@((short)QuizType.MotLuaChon):@phanLoai.soLuong" type="number" value="@phanLoai.soLuong" />
-                    </div>
-                }
-                else
-                {
-                    <div class="row-cols-12">
-                        <input type="checkbox" id="motluachon" value="@((short)QuizType.MotLuaChon)" />
-                        <label class="popup_phanloai_label" for="motluachon">
-                            Một lựa chọn
-                        </label>
-                        <input data-forCheckbox="motluachon" data-dataSet="@((short)QuizType.MotLuaChon):@phanLoai.soLuong" type="number" value="0" />
-                    </div>
-                }
-            }
-            else if (phanLoai.quizType == (short)QuizType.NhieuLuaChon)
-            {
-                if (phanLoai.soLuong > 0)
-                {
-                    <div class="row-cols-12">
-                        <input type="checkbox" checked="@(phanLoai.quizType == (short)QuizType.NhieuLuaChon ? "checked" : "")" id="nhieuluachon" value="@((short)QuizType.NhieuLuaChon)" />
-                        <label class="popup_phanloai_label" for="nhieuluachon">
-                            Nhiều lựa chọn
-                        </label>
-                        <input data-forCheckbox="nhieuluachon" data-dataSet="@((short)QuizType.NhieuLuaChon):@phanLoai.soLuong" type="number" value="@phanLoai.soLuong" />
-                    </div>
-                }
-                else
-                {
-                    <div class="row-cols-12">
-                        <input type="checkbox" id="nhieuluachon" value="@((short)QuizType.NhieuLuaChon)" />
-                        <label class="popup_phanloai_label" for="nhieuluachon">
-                            Nhiều lựa chọn
-                        </label>
-                        <input data-forCheckbox="nhieuluachon" data-dataSet="@((short)QuizType.NhieuLuaChon):@phanLoai.soLuong" type="number" value="0" />
-                    </div>
-                }
-            }
-            else if (phanLoai.quizType == (short)QuizType.GhepNoi)
-            {
-                if (phanLoai.soLuong > 0)
-                {
-                    <div class="row-cols-12">
-                        <input type="checkbox" checked="@(phanLoai.quizType == (short)QuizType.GhepNoi ? "checked" : "")" id="ghepnoi" value="@((short)QuizType.GhepNoi)" />
-                        <label class="popup_phanloai_label" for="ghepnoi">
-                            Ghép nối
-                        </label>
-                        <input data-forCheckbox="ghepnoi" data-dataSet="@((short)QuizType.GhepNoi):@phanLoai.soLuong" type="number" value="@phanLoai.soLuong" />
-                    </div>
-                }
-                else
-                {
-                    <div class="row-cols-12">
-                        <input type="checkbox" id="ghepnoi" value="@((short)QuizType.GhepNoi)" />
-                        <label class="popup_phanloai_label" for="ghepnoi">
-                            Ghép nối
-                        </label>
-                        <input data-forCheckbox="ghepnoi" data-dataSet="@((short)QuizType.GhepNoi):@phanLoai.soLuong" type="number" value="0" />
-                    </div>
-                }
-            }
-            else if (phanLoai.quizType == (short)QuizType.SapXep)
-            {
-                if (phanLoai.soLuong > 0)
-                {
-                    <div class="row-cols-12">
-                        <input type="checkbox" checked="@(phanLoai.quizType == (short)QuizType.SapXep ? "checked" : "")" id="sapxep" value="@((short)QuizType.SapXep)" />
-                        <label class="popup_phanloai_label" for="sapxep">
-                            Sắp xếp
-                        </label>
-                        <input data-forCheckbox="sapxep" data-dataSet="@((short)QuizType.SapXep):@phanLoai.soLuong" type="number" value="@phanLoai.soLuong" />
-                    </div>
-                }
-                else
-                {
-                    <div class="row-cols-12">
-                        <input type="checkbox" id="sapxep" value="@((short)QuizType.SapXep)" />
-                        <label class="popup_phanloai_label" for="sapxep">
-                            Sắp xếp
-                        </label>
-                        <input data-forCheckbox="sapxep" data-dataSet="@((short)QuizType.SapXep):@phanLoai.soLuong" type="number" value="0" />
-                    </div>
-                }
-            }
-            else if (phanLoai.quizType == (short)QuizType.TuLuan)
-            {
-                if (phanLoai.soLuong > 0)
-                {
-                    <div class="row-cols-12">
-                        <input type="checkbox" checked="@(phanLoai.quizType == (short)QuizType.TuLuan ? "checked" : "")" id="tuluan" value="@((short)QuizType.TuLuan)" />
-                        <label class="popup_phanloai_label" for="tuluan">
-                            Tự luận
-                        </label>
-                        <input data-forCheckbox="tuluan" data-dataSet="@((short)QuizType.TuLuan):@phanLoai.soLuong" type="number" value="@phanLoai.soLuong" />
-                    </div>
-                }
-                else
-                {
-                    <div class="row-cols-12">
-                        <input type="checkbox" id="tuluan" value="@((short)QuizType.TuLuan)" />
-                        <label class="popup_phanloai_label" for="tuluan">
-                            Tự luận
-                        </label>
-                        <input data-forCheckbox="tuluan" data-dataSet="@((short)QuizType.TuLuan):@phanLoai.soLuong" type="number" value="0" />
-                    </div>
-                }
-            }
-            else if (phanLoai.quizType == (short)QuizType.DragWord)
-            {
-                if (phanLoai.soLuong > 0)
-                {
-                    <div class="row-cols-12">
-                        <input type="checkbox" checked="@(phanLoai.quizType == (short)QuizType.DragWord ? "checked" : "")" id="dragword" value="@((short)QuizType.DragWord)" />
-                        <label class="popup_phanloai_label" for="dragword">
-                            Điền khuyết
-                        </label>
-                        <input data-forCheckbox="dragword" data-dataSet="@((short)QuizType.DragWord):@phanLoai.soLuong" type="number" value="@phanLoai.soLuong" />
-                    </div>
-                }
-                else
-                {
-                    <div class="row-cols-12">
-                        <input type="checkbox" id="dragword" value="@((short)QuizType.DragWord)" />
-                        <label class="popup_phanloai_label" for="dragword">
-                            Điền khuyết
-                        </label>
-                        <input data-forCheckbox="dragword" data-dataSet="@((short)QuizType.DragWord):@phanLoai.soLuong" type="number" value="0" />
-                    </div>
-                }
-            }
+            <div class="row-cols-12">
+                <input type="checkbox" @(phanLoai.soLuong > 0 ?"checked='checked'" : "") id="@phanLoai.quizType.toQuizTypeString()" value="@(phanLoai.soLuong)" />
+                <label class="popup_phanloai_label" for="@phanLoai.quizType.toQuizTypeString()">
+                    @toText((QuizType)phanLoai.quizType)
+                </label>
+                <input data-forCheckbox="@phanLoai.quizType.toQuizTypeString()" data-dataSet="@(phanLoai.quizType):@phanLoai.soLuong" type="number" value="@(phanLoai.soLuong>0?phanLoai.soLuong:0)" />
+            </div>
         }
     </div>
 </form>

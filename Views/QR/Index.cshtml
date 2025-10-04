@@ -1,0 +1,86 @@
+﻿@{
+    ViewBag.Title = "QR Link Manager";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<link href="~/Content/QR/style.css" rel="stylesheet" />
+
+<div class="hero-section">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-9 col-xl-7">
+                <div class="text-center mb-5">
+                    <div class="hero-icon">
+                        <i class="fas fa-link"></i>
+                    </div>
+                    <h1 class="hero-title">QR App</h1>
+                </div>
+
+                <div class="action-cards">
+                    <div class="row g-4">
+                        <!-- Card Tạo mới -->
+                        <div class="col-md-6">
+                            <div class="action-card" id="btnTaoMoi">
+                                <div class="card-icon create-icon">
+                                    <i class="fas fa-plus-circle"></i>
+                                </div>
+                                <h3>Tạo mới</h3>
+                                <p>Tạo link rút gọn và QR Code mới từ URL dài</p>
+                                <div class="card-arrow">
+                                    <i class="fas fa-arrow-right"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card Quản lý -->
+                        <div class="col-md-6">
+                            <div class="action-card" id="btnQLLink">
+                                <div class="card-icon manage-icon">
+                                    <i class="fas fa-list-ul"></i>
+                                </div>
+                                <h3>Quản lý link</h3>
+                                <p>Xem và quản lý tất cả các link đã tạo</p>
+                                <div class="card-arrow">
+                                    <i class="fas fa-arrow-right"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Features -->
+                <div class="features mt-5" style="cursor:default">
+                    <div class="row g-3">
+                        <div class="col-md-4 text-center">
+                            <div class="feature-item">
+                                <i class="fas fa-bolt text-warning"></i>
+                                <span>Nhanh chóng</span>
+                            </div>
+                        </div>
+                        <div class="col-md-4 text-center">
+                            <div class="feature-item">
+                                <i class="fas fa-qrcode text-info"></i>
+                                <span>QR Code tự động</span>
+                            </div>
+                        </div>
+                        <div class="col-md-4 text-center">
+                            <div class="feature-item">
+                                <i class="fas fa-shield-alt text-success"></i>
+                                <span>An toàn</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.getElementById("btnQLLink").addEventListener("click", function () {
+        window.location.href = "@Url.Action("Manage", "QR")";
+    });
+
+    document.getElementById("btnTaoMoi").addEventListener("click", function () {
+        window.location.href = "@Url.Action("MakeNew", "QR")";
+    });
+</script>

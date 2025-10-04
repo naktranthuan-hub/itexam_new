@@ -1,16 +1,13 @@
-using DevExpress.Web.Mvc.UI;
-using DevExpress.XtraPrinting;
-using DevExpress.XtraSpreadsheet.Model;
-using System;
-using System.Collections.Generic;
-using System.Linq;
 using System.Web.Optimization;
 
-namespace TracNghiemHocSinh {
-    
-    public class BundleConfig {
+namespace TracNghiemHocSinh
+{
 
-        public static void RegisterBundles(BundleCollection bundles) {
+    public class BundleConfig
+    {
+
+        public static void RegisterBundles(BundleCollection bundles)
+        {
             var scriptBundle = new ScriptBundle("~/Scripts/bundle");
             var styleBundle = new StyleBundle("~/Content/bundle");
             var jsBundle = new ScriptBundle("~/bundles/js");
@@ -20,7 +17,7 @@ namespace TracNghiemHocSinh {
             jsBundle.Include("~/Scripts/bootstrap.min.js");
             jsBundle.Include("~/Content/AdminLTE/dist/js/adminlte.js");
 
-            
+
 
             // jQuery
             scriptBundle.Include("~/Scripts/jquery-3.7.1.min.js");
@@ -33,7 +30,7 @@ namespace TracNghiemHocSinh {
 
             // Custom site styles
             styleBundle.Include("~/Content/Site.css");
-            
+
             cssBStrapDxLight.Include("~/Content/dx.light.css");
             cssBStrapDxLight.Include("~/Content/bootstrap.min.css");
             bundles.Add(scriptBundle);

@@ -1,0 +1,33 @@
+﻿@model ResultFile
+@Html.DevExpress().GridView(
+    settings =>
+    {
+        settings.Name = "gvFiles" + Model.chiTietBangDiemId;
+        settings.SettingsBehavior.AllowFocusedRow = true;
+        settings.SettingsBehavior.AllowSort = false;
+        settings.SettingsBehavior.AllowSelectByRowClick = true;
+        settings.SettingsBehavior.AllowSelectByRowClick = true;
+        settings.SettingsBehavior.AllowSort = false;
+        settings.Settings.ShowFilterRow = false;
+        settings.Settings.ShowGroupPanel = false;
+        settings.SettingsPager.PageSize = 10;
+        settings.Columns.Add(c =>
+        {
+            c.FieldName = "fileName";
+            c.Caption = "Tên tệp";
+            c.Width = System.Web.UI.WebControls.Unit.Percentage(70);
+        });
+        settings.Columns.Add(c =>
+        {
+            c.FieldName = "fileSize";
+            c.Caption = "Kích thước";
+            c.Width = System.Web.UI.WebControls.Unit.Percentage(25);
+        });
+        settings.Columns.Add(c =>
+        {
+            c.FieldName = "originalFileName";
+            c.Caption = "Tên tệp trước khi tải lên";
+            c.Width = System.Web.UI.WebControls.Unit.Percentage(5);
+        });
+    }
+).Bind(Model).GetHtml();

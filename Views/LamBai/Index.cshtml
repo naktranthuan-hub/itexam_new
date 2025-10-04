@@ -4,16 +4,16 @@
     <link href="~/Content/sweetalert2.min.css" rel="stylesheet" />
     <link href="~/Content/AdminLTE/plugins/toastr/toastr.min.css" rel="stylesheet" />
     <script src="~/Content/AdminLTE/plugins/toastr/toastr.min.js"></script>
-    @*<script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>*@
     <script src="~/Content/AdminLTE/plugins/jquery-ui/jquery-ui.min.js"></script>
     <link rel="stylesheet" href="https://code.jquery.com/ui/1.12.1/themes/smoothness/jquery-ui.css">
+    <link href="~/Content/Site.css" rel="stylesheet" />
 
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.62.2/codemirror.min.css" />
+    @*<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.62.2/codemirror.min.css" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/6.65.7/theme/mdn-like.min.css" />
     <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.62.2/codemirror.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.62.2/mode/pascal/pascal.min.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/6.65.7/addon/display/fullscreen.min.css" />
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/6.65.7/addon/display/fullscreen.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/6.65.7/addon/display/fullscreen.min.js"></script>*@
 }
 
 @{
@@ -25,24 +25,12 @@
 <div class="bailam">
     <div class="noidung">
         <div class="text-uppercase text-xl-center text-gardient"><b>@AuthHelper.GetLoggedInUserInfo().tenKyKT</b></div>
-        <!-- Controls -->
-        <button class="carousel-control-prev d-none" id="btnPrev"
-                type="button"
-                data-target="#slideChiTietCauHoi"
-                data-slide="prev">
-        </button>
-        <button class="carousel-control-next d-none" id="btnNext"
-                type="button"
-                data-target="#slideChiTietCauHoi"
-                data-slide="next">
-        </button>
-        <!-- Controls -->
         <!--Lấy nội dung câu hỏi-->
-        <div id="slideChiTietCauHoi" class="carousel" data-interval="false" data-wrap="false" data-bs-ride="carousel">
+        <div id="slideChiTietCauHoi" class="carousel slide" data-bs-ride="carousel" data-bs-interval="360000">
             <div class="carousel-inner" style="margin:5px;">
                 @foreach (TracNghiemHocSinh.Controllers.CauHoiViewModel quiz in Model)
                 {
-                    <div class="carousel-item item" data-Id="@quiz.Id">
+                    <div class="carousel-item item @(quiz.STT==1?"active":"")" data-Id="@quiz.Id">
                         @{
                             Html.RenderAction("partNoiDung1CauHoi", "LamBai", quiz);
                         }
@@ -71,34 +59,22 @@
     </div>
 </div>
 @{Html.RenderAction("popThongBaoNopBai", "LamBai"); }
-<!-- The Modal -->
-<div id="imgZoom" class="modal show fade" data-backdrop="static" data-keyboard="false">
 
-    <!-- The Close Button -->
-    <span class="close">&times;</span>
+    <svg>
+        <defs>
+            <linearGradient id="myFill" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#e4e4e3"></stop>
+                <stop offset="80%" stop-color="#fff"></stop>
+            </linearGradient>
+            <linearGradient id="myFill_hover" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" style="stop-color:#00d2ff;stop-opacity:0.5" />
+                <stop offset="100%" style="stop-color:#3a47d5;stop-opacity:0.8" />
+            </linearGradient>
+        </defs>
+    </svg>
+    <!-- The Modal Thông báo xác nhận nộp bài -->
 
-    <!-- Modal Content (The Image) -->
-    <img class="modal-content" id="img01">
-
-    <!-- Modal Caption (Image Text) -->
-    <div id="caption"></div>
-</div>
-
-<svg>
-    <defs>
-        <linearGradient id="myFill" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stop-color="#e4e4e3"></stop>
-            <stop offset="80%" stop-color="#fff"></stop>
-        </linearGradient>
-        <linearGradient id="myFill_hover" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" style="stop-color:#00d2ff;stop-opacity:0.5" />
-            <stop offset="100%" style="stop-color:#3a47d5;stop-opacity:0.8" />
-        </linearGradient>
-    </defs>
-</svg>
-<!-- The Modal Thông báo xác nhận nộp bài -->
-
-<script>
+    <script>
     //==================================================Xử lý câu hỏi ghép nối==============================
     const allowSave = false;
 
@@ -206,15 +182,6 @@
     $(document).ready(function () {
         console.log(@ViewBag.thoigianchay);
         $('main').attr("class", "container-fuild");
-        $('#slideChiTietCauHoi').find('.item').first().addClass('active');
-        //$('#slideChiTietCauHoi').carousel(1); $('#slideChiTietCauHoi').carousel(0);
-        @{
-//dùng dòng code set active vì đã bỏ vào foreach nên không thể gán theo kiểu bình thường được
-//Có thêm dòng carousel(1) rồi carousel(0) là vì muốn nó chạy code
-//XL_phucHoiBaiLam(el)
-        }
-        //$("#btnQuayLai").addClass("disabled");
-        //$(".alert").hide();
         $(this).find('svg').find('.background_fill').attr('fill', 'url(#myFill)');
     });
 
@@ -225,10 +192,8 @@
     }
     function phongtohinh(img) {
         var modalImg = document.getElementById("img01");
-        var captionText = document.getElementById("caption");
         modal.style.display = "block";
         modalImg.src = img.src;
-        captionText.innerHTML = img.alt;
     }
 
 //Phục hồi bài làm để phục hồi lại bài làm của học sinh từ cơ sở dữ liệu
@@ -272,9 +237,9 @@
 //Nếu muốn xử lý trước khi chuyển qua slide mới thì dùng on('slide.bs.carousel')
 //Còn đây là xử lý sau khi đã chuyển slide thành công
 
-    $('#slideChiTietCauHoi').on('slide.bs.carousel', function (item) {
-       //XL_phucHoiBaiLam(item.relatedTarget);
-    })
+    //$('#slideChiTietCauHoi').on('slide.bs.carousel', function (item) {
+    //   //XL_phucHoiBaiLam(item.relatedTarget);
+    //})
 
     function XL_phucHoiBaiLam(item) {
         $("#TraLoiCuaHocSinh_" + item.MaCauHoi).val(item.DapAnHocSinhChon);
@@ -310,15 +275,6 @@
             });
         }
     }
-
-    // Get the <span> element that closes the modal
-    var span = document.getElementsByClassName("close")[0];
-
-    // When the user clicks on <span> (x), close the modal
-    span.onclick = function () {
-        modal.style.display = "none";
-    }
-
 //Sự kiện này dùng để xử lý khi học sinh refresh web lúc đã nộp bài thì không thể làm bài tiếp hoặc nộp bài lần nữa
 //nếu không có sự kiện này thì học sinh sẽ có thể nộp bài lần nữa nếu refresh web khi đã nộp bài
 //Khi load xong trang web cần kiểm tra xem bài làm đã lock hay chưa (học sinh đã nộp bài) để xử lý các btn
@@ -354,4 +310,4 @@
         window.location.href = "/dskythi";
     }
     //Xử lý ở view index
-</script>
+    </script>

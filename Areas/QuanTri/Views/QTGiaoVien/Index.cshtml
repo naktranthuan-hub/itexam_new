@@ -13,6 +13,15 @@
                 .UpdateAction("Put")
                 .DeleteAction("Delete")
                 .LoadParams(new {matruong = AuthHelper.GetLoggedInUserInfo().MaTruong })
+                .OnBeforeSend(@<text>
+                    function (operation, ajaxOptions) {
+                        if (operation !== "load") {
+                            ajaxOptions.headers={
+                                tenTaiKhoan : "@AuthHelper.GetLoggedInUserInfo().TenTaiKhoan"
+                            };
+                        }
+                    }
+                </text>)
                 .Key("TenTaiKhoan"))
             .Scrolling(s => s.Mode(GridScrollingMode.Virtual).ShowScrollbar(ShowScrollbarMode.OnScroll))
             .FilterRow(f => f.Visible(true))
@@ -25,6 +34,14 @@
                 columns.AddFor(m => m.TenTaiKhoan).Width("15%").Caption("Tên tài khoản");
                 columns.AddFor(m => m.MatKhau).Width("15%").CssClass("notify").Caption("Mật khẩu");
                 columns.AddFor(m => m.Email).Width("15%").Caption("Email");
+                columns.AddFor(m => m.MonHoc).Width(150).Caption("Môn dạy").Lookup(l=>l.DataSource(d=>d.WebApi()
+                                                                                                        .Area("QuanTri")
+                                                                                                        .RouteName("APIQTMonHocsApi")
+                                                                                                        .LoadAction("Get")
+                                                                                                        .LoadParams(new {matruong = AuthHelper.GetLoggedInUserInfo().MaTruong})
+                                                                                                        .Key("MaMonHoc"))
+                                                                            .ValueExpr("MaMonHoc")
+                                                                            .DisplayExpr("TenMonHoc"));
                 columns.AddFor(m => m.RoleType)
                     .Lookup(l=>l.DataSource(ds=>ds.WebApi()
                                     .Area("QuanTri")
@@ -35,6 +52,15 @@
                     .Caption("Loại tài khoản");
             })
             .Editing(e => e.AllowUpdating(true).AllowAdding(true).AllowDeleting(true).StartEditAction(GridStartEditAction.DblClick).Mode(GridEditMode.Batch))
+            .OnInitNewRow(@<text>
+                function(e){
+                    e.data = {
+                        MatKhau:'1',
+                        Email:'gv@gmail.com',
+                        RoleType:'gv',
+                        }
+                }
+            </text>)
 //.OnInitNewRow("function(e){e.data={MaKyKT:0};}")
 )
 @(Html.DevExtreme().Tooltip()

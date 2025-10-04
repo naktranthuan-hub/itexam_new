@@ -1,16 +1,13 @@
-﻿using System;
+﻿using DevExpress.Spreadsheet;
+using DevExpress.Spreadsheet.Export;
+using DevExpress.Xpo;
+using System;
 using System.Collections.Generic;
 using System.Configuration;
 using System.Data;
-using System.Data.OleDb;
 using System.Linq;
-using System.Threading.Tasks;
 using System.Web;
 using System.Web.Mvc;
-using DevExpress.Spreadsheet;
-using DevExpress.Spreadsheet.Export;
-using DevExpress.Xpo;
-using TracNghiemHocSinh.dbTracNghiem;
 
 namespace TracNghiemHocSinh.Areas.QuanTri.Controllers
 {
@@ -20,12 +17,12 @@ namespace TracNghiemHocSinh.Areas.QuanTri.Controllers
         UnitOfWork _uow = new UnitOfWork();
         protected override void Dispose(bool disposing)
         {
-            if(disposing)
+            if (disposing)
                 _uow.Dispose();
             base.Dispose(disposing);
         }
         // GET: QuanTri/QTHocSinh
-        
+
         public ActionResult Index()
         {
             return View();
@@ -42,7 +39,7 @@ namespace TracNghiemHocSinh.Areas.QuanTri.Controllers
         public ActionResult LoadFileExcel(string matruong)
         {
             HttpPostedFileBase file = null;
-            List<LoadFileExcelModel> tblHocSinhs = new List<LoadFileExcelModel>();
+            List<ImportHocSinh> tblHocSinhs = new List<ImportHocSinh>();
 
             if (Request.Files["file"] != null)
             {
@@ -70,11 +67,12 @@ namespace TracNghiemHocSinh.Areas.QuanTri.Controllers
                 if (tableTonTai)
                 {
                     var tbl = wb.Worksheets[sheetName].Tables[tblIndex];
-                    dataTable = wb.Worksheets[sheetName].CreateDataTable(tbl.Range,true,true);
+                    dataTable = wb.Worksheets[sheetName].CreateDataTable(tbl.Range, true, true);
                     dataTable.Columns["STTTrongLop"].DataType = typeof(int);
                     DataTableExporter exporter = wb.Worksheets[sheetName].CreateDataTableExporter(tbl.Range, dataTable, true);
                     exporter.Export();
-                    tblHocSinhs = dataTable.AsEnumerable().Select(x=>new LoadFileExcelModel {
+                    tblHocSinhs = dataTable.AsEnumerable().Select(x => new ImportHocSinh
+                    {
                         Lop = dataTable.Columns.Contains("Lop") ? x.ItemArray[x.Table.Columns["Lop"].Ordinal].ToString() : DBNull.Value.ToString(),
                         HoTen = dataTable.Columns.Contains("HoTen") ? x.ItemArray[x.Table.Columns["HoTen"].Ordinal].ToString() : DBNull.Value.ToString(),
                         STTTrongLop = dataTable.Columns.Contains("STTTrongLop") ? x.ItemArray[x.Table.Columns["STTTrongLop"].Ordinal].ToInt16() : -1,
@@ -97,16 +95,16 @@ namespace TracNghiemHocSinh.Areas.QuanTri.Controllers
             }
             return PartialView("_loadFileExcel", tblHocSinhs);
         }
-        
+
         static DataTable dataTable;
         public JsonResult LuuDuLieu()
         {
-            string strConn= ConfigurationManager.ConnectionStrings["dbConnect"].ToString();
-            string result=dataTable.SaveLargeDataToSQLServer("tblHocSinh",strConn);
-            if(result=="OK")
-                return Json(result,JsonRequestBehavior.AllowGet);
+            string strConn = ConfigurationManager.ConnectionStrings["dbConnect"].ToString();
+            string result = dataTable.SaveLargeDataToSQLServer("tblHocSinh", strConn);
+            if (result == "OK")
+                return Json(result, JsonRequestBehavior.AllowGet);
             else
-                return Json(new Exception(result),JsonRequestBehavior.AllowGet);
+                return Json(new Exception(result), JsonRequestBehavior.AllowGet);
         }
         public ActionResult DownloadFile()
         {
@@ -140,7 +138,7 @@ namespace TracNghiemHocSinh.Areas.QuanTri.Controllers
 }
 namespace TracNghiemHocSinh
 {
-    public class LoadFileExcelModel
+    public class ImportHocSinh
     {
         public int Id { get; set; }
         public string HoTen { get; set; }

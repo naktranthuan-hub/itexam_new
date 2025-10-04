@@ -1,19 +1,15 @@
 ﻿using DevExpress.Xpo;
-using DevExpress.Xpo.DB;
 using DevExtreme.AspNet.Data;
 using DevExtreme.AspNet.Mvc;
 using Newtonsoft.Json;
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations;
-using System.Globalization;
 using System.Linq;
 using System.Net;
 using System.Net.Http;
 using System.Net.Http.Formatting;
 using System.Threading.Tasks;
-using System.Web;
 using System.Web.Http;
 using System.Web.Http.ModelBinding;
 using TracNghiemHocSinh.dbTracNghiem;
@@ -21,7 +17,8 @@ using TracNghiemHocSinh.dbTracNghiem;
 namespace TracNghiemHocSinh.Controllers
 {
     // If you need to use Data Annotation attributes, attach them to this view model instead of an XPO data model.
-    public class ChiTietBangDiemsViewModel {
+    public class ChiTietBangDiemsViewModel
+    {
         public int Id { get; set; }
         public int? MaCauHoi { get; set; }
         public string DapAnHocSinhChon { get; set; }
@@ -30,6 +27,7 @@ namespace TracNghiemHocSinh.Controllers
         public int MaKyKT { get; set; }
         public int STT { get; set; }
         public int quizType { get; set; }
+        public string fileType { get; set; }
     }
 
     [Route("api/ChiTietBangDiems/{action}", Name = "ChiTietBangDiemsApi")]
@@ -40,9 +38,10 @@ namespace TracNghiemHocSinh.Controllers
         private UnitOfWork _uow = new UnitOfWork();
 
         [HttpGet]
-        public async Task<HttpResponseMessage> Get(int mabangdiem,int makykt,DataSourceLoadOptions loadOptions) {
+        public async Task<HttpResponseMessage> Get(int mabangdiem, int makykt, DataSourceLoadOptions loadOptions)
+        {
             tblKyKT kyKT = _uow.GetObjectByKey<tblKyKT>(makykt);
-            if(kyKT.LienKetNgoai == true) return Request.CreateResponse(HttpStatusCode.OK, new { noidung="Liên kết ngoài không có dữ liệu" });
+            //if (kyKT.LienKetNgoai == true) return Request.CreateResponse(HttpStatusCode.OK, new { noidung = "Liên kết ngoài không có dữ liệu" });
             if (kyKT != null)
             {
 
@@ -56,22 +55,24 @@ namespace TracNghiemHocSinh.Controllers
                     HoanThanh = r.HoanThanh,
                     MaBangDiem = r.MaBangDiem.MaBangDiem,
                     MaKyKT = r.MaKyKT,
-                    quizType =r.quizType
+                    quizType = r.quizType,
+                    fileType = r.MaCauHoi.quizType == (short)QuizType.TuLuan ? r.MaCauHoi.DapAn :r.quizType.ToQuizType()
                 });
-                    // If you work with a large amount of data, consider specifying the PaginateViaPrimaryKey and PrimaryKey properties.
-                    // In this case, keys and data are loaded in separate queries. This can make the SQL execution plan more efficient.
-                    // Refer to the topic https://github.com/DevExpress/DevExtreme.AspNet.Data/issues/336.
-                    // loadOptions.PrimaryKey = new[] { "Id" };
-                    // loadOptions.PaginateViaPrimaryKey = true;
-                    loadOptions.Take = tblchitietbangdiems.Count();
-                    return Request.CreateResponse(await DataSourceLoader.LoadAsync(tblchitietbangdiems, loadOptions));
+                // If you work with a large amount of data, consider specifying the PaginateViaPrimaryKey and PrimaryKey properties.
+                // In this case, keys and data are loaded in separate queries. This can make the SQL execution plan more efficient.
+                // Refer to the topic https://github.com/DevExpress/DevExtreme.AspNet.Data/issues/336.
+                // loadOptions.PrimaryKey = new[] { "Id" };
+                // loadOptions.PaginateViaPrimaryKey = true;
+                loadOptions.Take = tblchitietbangdiems.Count();
+                return Request.CreateResponse(await DataSourceLoader.LoadAsync(tblchitietbangdiems, loadOptions));
 
             }
             return null;
         }
 
         [HttpPost]
-        public async Task<HttpResponseMessage> Post(FormDataCollection form) {
+        public async Task<HttpResponseMessage> Post(FormDataCollection form)
+        {
             var model = new tblChiTietBangDiem(_uow);
             var viewModel = new ChiTietBangDiemsViewModel();
             string v = form.Get("values");
@@ -96,13 +97,15 @@ namespace TracNghiemHocSinh.Controllers
         /// <param name="form"></param>
         /// <returns></returns>
         [HttpPut]//Cập nhật dữ liệu
-        public async Task<HttpResponseMessage> Put(FormDataCollection form) {
+        public async Task<HttpResponseMessage> Put(FormDataCollection form)
+        {
             var key = Convert.ToInt32(form.Get("key"));
             var model = _uow.GetObjectByKey<tblChiTietBangDiem>(key, true);
-            if(model == null)
+            if (model == null)
                 return Request.CreateResponse(HttpStatusCode.Conflict, "Object not found");
 
-            var viewModel = new ChiTietBangDiemsViewModel {
+            var viewModel = new ChiTietBangDiemsViewModel
+            {
                 Id = model.Id,
                 MaCauHoi = model.MaCauHoi?.Id,
                 DapAnHocSinhChon = model.DapAnHocSinhChon,
@@ -142,10 +145,12 @@ namespace TracNghiemHocSinh.Controllers
         }
 
         [HttpGet]
-        public async Task<HttpResponseMessage> tblBangDiemsLookup(DataSourceLoadOptions loadOptions) {
+        public async Task<HttpResponseMessage> tblBangDiemsLookup(DataSourceLoadOptions loadOptions)
+        {
             var lookup = from i in _uow.Query<tblBangDiem>()
                          orderby i.TenMayTinh
-                         select new {
+                         select new
+                         {
                              Value = i.MaBangDiem,
                              Text = i.TenMayTinh
                          };
@@ -159,28 +164,36 @@ namespace TracNghiemHocSinh.Controllers
         const string MA_BANG_DIEM = nameof(tblChiTietBangDiem.MaBangDiem);
         const string MA_KY_KT = nameof(tblChiTietBangDiem.MaKyKT);
 
-        private void PopulateViewModel(ChiTietBangDiemsViewModel viewModel, IDictionary values) {
-            if(values.Contains(ID)) {
+        private void PopulateViewModel(ChiTietBangDiemsViewModel viewModel, IDictionary values)
+        {
+            if (values.Contains(ID))
+            {
                 viewModel.Id = Convert.ToInt32(values[ID]);
             }
-            if(values.Contains(MA_CAU_HOI)) {
+            if (values.Contains(MA_CAU_HOI))
+            {
                 viewModel.MaCauHoi = values[MA_CAU_HOI] != null ? Convert.ToInt32(values[MA_CAU_HOI]) : (int?)null;
             }
-            if(values.Contains(DAP_AN_HOC_SINH_CHON)) {
+            if (values.Contains(DAP_AN_HOC_SINH_CHON))
+            {
                 viewModel.DapAnHocSinhChon = Convert.ToString(values[DAP_AN_HOC_SINH_CHON]);
             }
-            if(values.Contains(HOAN_THANH)) {
+            if (values.Contains(HOAN_THANH))
+            {
                 viewModel.HoanThanh = Convert.ToBoolean(values[HOAN_THANH]);
             }
-            if(values.Contains(MA_BANG_DIEM)) {
+            if (values.Contains(MA_BANG_DIEM))
+            {
                 viewModel.MaBangDiem = values[MA_BANG_DIEM] != null ? Convert.ToInt32(values[MA_BANG_DIEM]) : (int?)null;
             }
-            if(values.Contains(MA_KY_KT)) {
+            if (values.Contains(MA_KY_KT))
+            {
                 viewModel.MaKyKT = Convert.ToInt32(values[MA_KY_KT]);
             }
         }
 
-        private async Task CopyToModelAsync(ChiTietBangDiemsViewModel viewModel, tblChiTietBangDiem model) {
+        private async Task CopyToModelAsync(ChiTietBangDiemsViewModel viewModel, tblChiTietBangDiem model)
+        {
             model.Id = viewModel.Id;
             model.MaCauHoi = await _uow.GetObjectByKeyAsync<tblCauHoi>(viewModel.MaCauHoi);
             model.DapAnHocSinhChon = viewModel.DapAnHocSinhChon;
@@ -189,19 +202,23 @@ namespace TracNghiemHocSinh.Controllers
             model.MaKyKT = viewModel.MaKyKT;
         }
 
-        private string GetFullErrorMessage(ModelStateDictionary modelState) {
+        private string GetFullErrorMessage(ModelStateDictionary modelState)
+        {
             var messages = new List<string>();
 
-            foreach(var entry in modelState) {
-                foreach(var error in entry.Value.Errors)
+            foreach (var entry in modelState)
+            {
+                foreach (var error in entry.Value.Errors)
                     messages.Add(error.ErrorMessage);
             }
 
             return String.Join(" ", messages);
         }
 
-        protected override void Dispose(bool disposing) {
-            if (disposing) {
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing)
+            {
                 _uow.Dispose();
             }
             base.Dispose(disposing);

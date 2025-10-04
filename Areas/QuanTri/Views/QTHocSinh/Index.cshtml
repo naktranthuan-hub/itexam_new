@@ -10,6 +10,8 @@
 }
 
 @(Html.DevExtreme().DataGrid<TracNghiemHocSinh.Controllers.QTHocSinhViewModel>()
+        .Width("100%")
+        .Height("100%")
             .DataSource(ds => ds.WebApi()
                 .Area("QuanTri")
                 .RouteName("QTHocSinhApi")
@@ -62,6 +64,7 @@
         //columns.AddFor(m => m.RoleType);
 
         columns.AddFor(m => m.Email).Width("10%");
+        columns.AddFor(m => m.DaDangNhap).Caption("Còn học");
     })
     .Editing(e => e
         .AllowUpdating(true)
@@ -76,6 +79,7 @@
             e.data = {
                 MatKhau:'1',
                 Email:'hs@gmail.com',
+                DaDangNhap:'1',
                 }
         }
     </text>)

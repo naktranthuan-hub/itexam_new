@@ -1,0 +1,40 @@
+﻿@using TracNghiemHocSinh.Controllers
+@model CauHoiViewModel
+@{
+    CauHoiViewModel cauHoi = (CauHoiViewModel)Model.TronTraLoi();
+    string _blank = "<span class=\"dx-variable\" data-var-start-esc-char=\"\" data-var-end-esc-char=\"\" data-var-value=\"{blank}\">﻿<span contenteditable=\"false\">{blank}</span>﻿</span>";
+
+    string _option = "<option value=\"0\" selected >Chọn...</option>";
+    foreach (System.Reflection.PropertyInfo property in cauHoi.GetType().GetProperties().Where(x => x.Name.Contains("TraLoi") == true && x.Name.Contains("Pic") != true))
+    {
+        if (property.GetValue(cauHoi) != null)
+        {
+            _option += string.Format("<option value=\"{0}\">{0}</option>",Html.Raw(property.GetValue(cauHoi)));
+        }
+    }
+    string _select = string.Format("<select onchange=\"dragwordOnChange(this)\" quizId=\"{0}\" name=\"select-dragword-{0}\">_blank</select>", cauHoi.Id);
+    _select = _select.Replace("_blank", _option);
+    string strNoiDung = cauHoi.NoiDung.Replace(_blank, _select);
+
+}
+<div class="question_@cauHoi.Id dragword desktop">
+    <div id="question_@cauHoi.Id" class="question question_@cauHoi.Id">
+        <span>@Html.Raw(cauHoi.NoiDung)</span>
+    </div>
+    
+    <div class="draggable-words mx-auto" style="float:left">
+
+        @foreach (System.Reflection.PropertyInfo property in cauHoi.GetType().GetProperties().Where(x => x.Name.Contains("TraLoi") == true && x.Name.Contains("Pic") != true))
+        {
+            if (property.GetValue(cauHoi) != null)
+            {
+                <div id="w-@property.Name-@cauHoi.Id" quizId="@cauHoi.Id" name="luachon-@cauHoi.Id" class="draggable-word draggable-word_@cauHoi.Id" data-hasDrop="false">@Html.Raw(property.GetValue(cauHoi))</div>
+            }
+        }
+    </div>
+</div>
+<div id="question_@cauHoi.Id" class="question question_@cauHoi.Id dragword mobile" style="display:none">
+    <span>
+        @Html.Raw(strNoiDung)
+    </span>
+</div>

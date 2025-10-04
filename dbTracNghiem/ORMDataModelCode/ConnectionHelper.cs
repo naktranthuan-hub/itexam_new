@@ -30,9 +30,20 @@ namespace TracNghiemHocSinh.dbTracNghiem
             typeof(tblPasscode),
             typeof(tblRoleType),
             typeof(tblTaiKhoanGV),
-            typeof(tblKhoi),
             typeof(tblBaiHoc),
-            typeof(tblChuDe)
+            typeof(tblChuDe),
+            typeof(tblMonHoc),
+            typeof(tblKhoi),
+            typeof(CD_tblTaiKhoan),
+            typeof(CD_tblDiem),
+            typeof(CD_tblCauHoi),
+            typeof(CD_tblChiTiet),
+            typeof(tblTaiLieuOnline),
+            typeof(tblLog),
+            typeof(tblTaiLieuLink),
+            typeof(tblQRCode),
+            typeof(tblConversations),
+            typeof(tblMessages)
         };
         public static Type[] GetPersistentTypes()
         {
@@ -42,7 +53,10 @@ namespace TracNghiemHocSinh.dbTracNghiem
         }
         static Type[] nonPersistentTypes = new Type[] {
             typeof(GetKyKTbyHocSinhResult),
-            typeof(GetChiTietBangDiemByHS_TenKyKTResult)
+            typeof(GetChiTietBangDiemByHS_TenKyKTResult),
+            typeof(GetDataCauHoisResult),
+            typeof(GetDataCauHoisResult1),
+            typeof(GetDataCauHoisResult2)
         };
         public static Type[] GetNonPersistentTypes()
         {
@@ -50,7 +64,8 @@ namespace TracNghiemHocSinh.dbTracNghiem
             Array.Copy(nonPersistentTypes, copy, nonPersistentTypes.Length);
             return copy;
         }
-        public static string ConnectionString { get { return System.Configuration.ConfigurationManager.ConnectionStrings["dbConnect"].ConnectionString; } }
+#warning We recommend moving the connection string out of your source code (for instance, to a configuration file) to improve your application's maintainability and security.
+        public const string ConnectionString = "Encrypt=True;TrustServerCertificate=True;XpoProvider=MSSqlServer;Data Source=103.28.36.192;Initial Catalog=nhtuymh5_itexamonline;Max Pool Size=500;User Id=nhtuymh5_administrator;Password=Cccd079088013401@nak1";
         public static void Connect(DevExpress.Xpo.DB.AutoCreateOption autoCreateOption, bool threadSafe = false)
         {
             if (threadSafe)

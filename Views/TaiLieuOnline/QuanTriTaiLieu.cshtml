@@ -1,0 +1,811 @@
+﻿@model List<TracNghiemHocSinh.Controllers.ThongTinGiaoVienViewModel>
+
+
+@{
+    ViewBag.Title = "QuanTriTaiLieu";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<!--#region CSS-->
+<link href="~/Content/QR/style.css" rel="stylesheet" />
+<style>
+    /* Loading spinner styles */
+    .spinner-border {
+        display: inline-block;
+        width: 1rem;
+        height: 1rem;
+        vertical-align: text-bottom;
+        border: 0.15em solid currentColor;
+        border-right-color: transparent;
+        border-radius: 50%;
+        animation: spinner-border 0.75s linear infinite;
+    }
+    
+    .spinner-border-sm {
+        width: 0.875rem;
+        height: 0.875rem;
+        border-width: 0.1em;
+    }
+    
+    @@keyframes spinner-border {
+        to { transform: rotate(360deg); }
+    }
+    
+    /* Disabled button styles */
+    .btn.disabled,
+    .btn:disabled {
+        opacity: 0.65;
+        cursor: not-allowed;
+    }
+</style>
+<!--#endregion-->
+@*Nội dung popup đăng nhập*@
+@section body{
+    <!--JS và CSS cho trang chủ-->
+    <link href="~/Content/php-email-form/php-email-form.css" rel="stylesheet" />
+    <!--Link tới file js của DevExtreme-->
+    @*@Scripts.Render(new NameOfBundles().jsDevCustomAll)*@
+    <script src="~/Scripts/dx.all.js"></script>
+    <script src="~/Scripts/aspnet/dx.aspnet.data.js"></script>
+    <script src="~/Scripts/aspnet/dx.aspnet.mvc.js"></script>
+    @Styles.Render(new NameOfBundles().cssDev)
+}
+
+@{
+    Html.RenderAction("Content_DangNhap", "Home");
+}
+
+@*==================================================Nội dung view Tài liệu online*@
+<div class="hero-section">
+    <div class="page-container">
+        <!-- Header Section -->
+        <div class="main-header">
+            <div class="header-left">
+                <a href="@Url.Action("Dashboard", "TaiLieuOnline")" class="back-button">
+                    <i class="fas fa-arrow-left"></i>
+                    Quay về
+                </a>
+                <h1 class="page-title">
+                    <i class="fas fa-list"></i>
+                    Quản lý Link
+                </h1>
+            </div>
+            <div class="header-right">
+                <a href="#" class="add-button" data-bs-toggle="modal" data-bs-target="#addModal">
+                    <i class="fas fa-plus"></i>
+                    Tạo mới
+                </a>
+                <a href="#" class="save-button" onclick="saveDetailFormData(event)">
+                    <i class="fas fa-save"></i>
+                    Lưu
+                </a>
+            </div>
+            
+        </div>
+
+        <!-- Content Section -->
+        <div class="content-container">
+            <section class="layout">
+                <div class="left">
+                    <center>
+                        <h4>Giáo viên</h4>
+                    </center>
+                    @(Html.DevExtreme().List()
+                        .ID("lstDanhSachGV")
+                       .DataSource(Model)
+                       .ElementAttr("class","lightblue")
+                       .Grouped(true)
+                       .CollapsibleGroups(true)
+                       .SearchEnabled(true)
+                       .SelectionMode(ListSelectionMode.Single)
+                       .Height("65vh")
+                       .Width(300)
+                       .NoDataText("Chưa có tài liệu nào")
+                       .DataSourceOptions(o=>o.Group("key").SearchExpr(new[] { "ThongTinGV.TenGV","key" }))
+                       .GroupTemplate(
+                        @<text>
+                            <div style="font-weight: bold;color:white; font-size: 16px;"><%- key %></div>
+                        </text>
+                        )
+                       .ItemTemplate(
+                        @<text>
+                            <div style="padding: 8px 0;">
+                                <div style="font-weight: 600; color: #2c3e50;"><%- ThongTinGV.TenGV %></div>
+                            </div>
+                        </text>
+                        )
+                        .OnSelectionChanged("selectionChanged")
+                        .OnGroupRendered("function(e){if(e.groupIndex!=idxOpened){e.component.collapseGroup(e.groupIndex);}}")
+                    )
+                </div>
+                <div class="middle">
+                    <div class="row" style="height: 100%;">
+                        <div class="text-center align-self-center">
+                            Chưa chọn giáo viên!
+                        </div>
+                    </div>
+                    @*<center>
+                            <h4>Thông tin</h4>
+                        </center>*@
+                    @(Html.DevExtreme().Form<TracNghiemHocSinh.Controllers.ThongTinGiaoVienViewModel>()
+                    .ID("dataDetail")
+                    .Items(items =>
+                    {
+                    items.AddGroup().ColCount(12).Caption("Thông tin giáo viên").Items(groupItems =>
+                    {
+                        groupItems.AddSimpleFor(m => m.ThongTinGV.TenGV).CssClass("mt-2").ColSpan(4).IsRequired(true).Label(l => l.Text("Tên giáo viên"));
+                        groupItems.AddSimpleFor(m => m.ThongTinGV.Email).CssClass("mt-2").ColSpan(3).IsRequired(true).Label(l => l.Text("Địa chỉ mail").Visible(false));
+                        groupItems.AddSimpleFor(m=>m.ThongTinGV.Mon).CssClass("mt-2").ColSpan(3).IsRequired(true).Editor(e=>e.SelectBox()).Label(l => l.Text("Bộ phận/Bộ môn").Visible(false));
+                        groupItems.AddSimpleFor(m => m.LinkReadOnly.show).CssClass("mt-2").ColSpan(2).Editor(e => e.Switch().Width("50%").SwitchedOffText("Không còn sử dụng").SwitchedOnText("Đang sử dụng")).Label(l => l.Text("Còn sử dụng"));
+                    });
+
+                    items.AddGroup().ColCount(8).Caption("Liên kết Readonly").Items(groupItems =>
+                    {
+                        groupItems.AddSimpleFor(m => m.LinkReadOnly.UrlLink).CssClass("mt-2").IsRequired(true).ColSpan(6).Editor(e=>e.TextBox()).Label(l => l.Text("Liên kết Readonly"));
+                        groupItems.AddSimpleFor(m => m.LinkReadOnly.Password).CssClass("mt-2").IsRequired(true).ColSpan(2).Editor(e => e.TextBox().Placeholder("Không có mật khẩu")).Label(l => l.Text("Mật khẩu"));
+                        groupItems.AddSimpleFor(m=>m.LinkReadOnly.FileID).IsRequired(true).ColSpan(6).Editor(e => e.TextBox().Placeholder("Chưa có fileId")).Label(l => l.Text("FileID"));
+                        groupItems.AddSimpleFor(m => m.LinkReadOnly.ExpireDate).IsRequired(true).ColSpan(2).Editor(e => e.DateBox()).Label(l => l.Text("Expire date"));
+                    });
+
+                    items.AddGroup().ColCount(8).Caption("Liên kết Edit").Items(groupItems =>
+                    {
+                        groupItems.AddSimpleFor(m => m.LinkEdit.UrlLink).CssClass("mt-2").IsRequired(true).ColSpan(8).Editor(e => e.TextBox()).Label(l => l.Text("Liên kết Rewrite"));
+                        groupItems.AddSimpleFor(m => m.LinkEdit.FileID).IsRequired(true).ColSpan(6).Editor(e => e.TextBox().Placeholder("Chưa có fileId")).Label(l => l.Text("FileID"));
+                        groupItems.AddSimpleFor(m => m.LinkEdit.ExpireDate).IsRequired(true).ColSpan(2).Editor(e => e.DateBox()).Label(l => l.Text("Expire date"));
+                    });
+
+                    items.AddGroup().ColCount(1).Items(groupItems =>
+                    {
+                        groupItems.AddSimple()
+                            .DataField("LinkDungChung")
+                            .Label(l => l.Text("Học liệu dùng chung"))
+                            .Template(new TemplateName("TagBoxTemplate"));
+                    });
+
+                    })
+
+                    )
+                </div>
+            </section>
+        </div>
+    </div>
+</div>
+@using (Html.DevExtreme().NamedTemplate("TagBoxTemplate"))
+{
+    @(Html.DevExtreme().TagBox()
+            .ID("tagUrlToTruong")
+            .DisplayExpr("DisplayText")
+            .ValueExpr("UrlLink")
+            .DropDownOptions(d => d.Width(900)
+                .ShowTitle(true).TitleTemplate(@<text>
+            <div class="tagbox-header" style="display: flex; justify-content: space-between;align-items: center;
+                        padding: 10px 5px; background: linear-gradient(180deg, #fb02ff59 0%, #2700feb3 100%); color: white;
+                        font-weight: 600; font-size: 13px;border-bottom: 2px solid #03a4ed;margin: -10px;">
+                <div style="flex: 2; padding-left: 6px;">Tên tài liệu</div>
+                <div style="flex: 6; padding-left: 30px;">Đường dẫn</div>
+            </div>
+            </text>)
+            .Animation(a => a.Show(s => s.Direction(DevExtreme.AspNet.Mvc.Direction.Right)))
+            )//DropDownOption
+            .SearchEnabled(true)
+            .AcceptCustomValue(false)
+            .ShowSelectionControls(true)
+            .SelectAllText(null)
+            .ApplyValueMode(EditorApplyValueMode.UseButtons)
+            .SearchMode(DropDownSearchMode.Contains)
+            .SearchExpr("DisplayText")
+            .OnValueChanged("tagBoxValueChanged")
+            .ItemTemplate(@<text>
+                        <div style="display: flex; justify-content: space-between; align-items: center; width: 100%; padding: 5px;">
+                            <div style="flex: 2; font-weight: bold; color: #333;">
+                                <%- DisplayText %>
+                            </div>
+                            <div style="flex: 6; font-weight: bold; color: #666; text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
+                                <%- UrlLink %>
+                            </div>
+                        </div>
+                </text>)
+    )
+}
+<!-- Modal -->
+<div class="modal fade " id="addModal" tabindex="-1" aria-hidden="true" data-bs-backdrop="static">
+    <div class="modal-dialog modal-dialog-centered modal-xl">
+        <div class="modal-content">
+            <!-- Header -->
+            <div class="modal-header">
+                <h5 class="modal-title">Thêm mới</h5>
+                <button type="button" class="btn-close rounded-circle" data-bs-dismiss="modal"></button>
+            </div>
+
+            <!-- Body -->
+            <div class="modal-body">
+                <form id="addForm" method="post" action="@Url.Action(controllerName: "API_tblTaiLieuOnlines", actionName: "AddNew",routeValues: new {routename="API_tblTaiLieuOnlinesApi"})">
+                    @(Html.DevExtreme().Form<TracNghiemHocSinh.Controllers.ThongTinGiaoVienViewModel>()
+                        .Items(items =>
+                        {
+                        items.AddGroup().ColCount(12).Caption("Thông tin giáo viên").Items(groupItems =>
+                        {
+                            groupItems.AddSimpleFor(m => m.ThongTinGV.TenGV).CssClass("mt-1").ColSpan(4).IsRequired(true).Label(l => l.Text("Tên giáo viên"));
+                            groupItems.AddSimpleFor(m => m.ThongTinGV.Email).CssClass("mt-1").ColSpan(4).IsRequired(true).Label(l => l.Text("Địa chỉ mail").Visible(true));
+                            groupItems.AddSimpleFor(m=>m.ThongTinGV.Mon).CssClass("mt-1").ColSpan(4).IsRequired(true)
+                                            .Editor(e=>e.SelectBox().DataSource(Model.Select(x=>x.key).Distinct().OrderBy(o=>o)))
+                                            .Label(l => l.Text("Bộ phận/Bộ môn").Visible(true));
+                        });
+
+                        items.AddGroup().ColCount(8).Caption("Liên kết Readonly").Items(groupItems =>
+                        {
+                            groupItems.AddSimpleFor(m => m.LinkReadOnly.UrlLink).CssClass("mt-1").IsRequired(true).ColSpan(6).Editor(e=>e.TextBox().OnValueChanged("onReadonlyChanged")).Label(l => l.Text("Liên kết Readonly"));
+                            groupItems.AddSimpleFor(m => m.LinkReadOnly.Password).IsRequired(true).ColSpan(2).Editor(e => e.TextBox().Placeholder("Không có mật khẩu")).Label(l => l.Text("Mật khẩu"));
+                            groupItems.AddSimpleFor(m=>m.LinkReadOnly.FileID).IsRequired(true).ColSpan(6).Editor(e => e.TextBox().ID("linkReadonly").ReadOnly(true).Placeholder("Chưa có fileId")).Label(l => l.Text("FileID"));
+                            groupItems.AddSimpleFor(m => m.LinkReadOnly.ExpireDate).IsRequired(true).ColSpan(2).Editor(e => e.DateBox().ReadOnly(true)).Label(l => l.Text("Expire date"));
+                            groupItems.AddSimpleFor(m => m.LinkReadOnly.show).Visible(false).Editor(e => e.CheckBox().Value(true));
+                            groupItems.AddSimpleFor(m => m.LinkReadOnly.TypeOfLink).Visible(false).Editor(e => e.TextBox().Value(TracNghiemHocSinh.Controllers.TypeOfLink.GiaoVienPassword));
+                        });
+
+                        items.AddGroup().ColCount(8).Caption("Liên kết Edit").Items(groupItems =>
+                        {
+                            groupItems.AddSimpleFor(m => m.LinkEdit.UrlLink).CssClass("mt-1").IsRequired(true).ColSpan(8).Editor(e => e.TextBox().OnValueChanged("onEditChanged")).Label(l => l.Text("Liên kết Rewrite"));
+                            groupItems.AddSimpleFor(m => m.LinkEdit.FileID).IsRequired(true).ColSpan(6).Editor(e => e.TextBox().ID("linkEdit").ReadOnly(true).Placeholder("Chưa có fileId")).Label(l => l.Text("FileID"));
+                            groupItems.AddSimpleFor(m => m.LinkEdit.ExpireDate).IsRequired(true).ColSpan(2).Editor(e => e.DateBox().ReadOnly(true)).Label(l => l.Text("Expire date"));
+                            groupItems.AddSimpleFor(m => m.LinkEdit.show).Visible(false).Editor(e => e.CheckBox().Value(true));
+                            groupItems.AddSimpleFor(m => m.LinkEdit.TypeOfLink).Visible(false).Editor(e => e.TextBox().Value(TracNghiemHocSinh.Controllers.TypeOfLink.GiaoVienEdit));
+                        });
+
+                        items.AddGroup().ColCount(1).Items(groupItems =>
+                        {
+                            groupItems.AddSimpleFor(m => m.LinkDungChung).Editor(e => e.TagBox()
+                                    .ID("tagUrlToTruong_addnew")
+                                    .DataSource(d=>d.WebApi().LoadAction("getListDungChung").RouteName("API_tblTaiLieuOnlinesApi"))
+                                    .DisplayExpr("DisplayText")
+                                    .ValueExpr("UrlLink")
+                                    .DropDownOptions(d => d.Width(900)
+                                    .ShowTitle(true).TitleTemplate(@<text>
+                                                    <div class="tagbox-header" style="display: flex; justify-content: space-between;align-items: center;
+                                                                padding: 10px 5px; background: linear-gradient(180deg, #fb02ff59 0%, #2700feb3 100%); color: white;
+                                                                font-weight: 600; font-size: 13px;border-bottom: 2px solid #03a4ed;margin: -10px;">
+                                                        <div style="flex: 2; padding-left: 6px;">Tên tài liệu</div>
+                                                        <div style="flex: 6; padding-left: 30px;">Đường dẫn</div>
+                                                    </div>
+                                                    </text>)
+                                                    .Animation(a => a.Show(s => s.Direction(DevExtreme.AspNet.Mvc.Direction.Right)))
+                                                    )//DropDownOption
+                                                .SearchEnabled(true)
+                                                .AcceptCustomValue(false)
+                                                .ShowSelectionControls(true)
+                                                .SelectAllText(null)
+                                                .ApplyValueMode(EditorApplyValueMode.UseButtons)
+                                                .SearchMode(DropDownSearchMode.Contains)
+                                                .SearchExpr("DisplayText")
+                                                .ItemTemplate(@<text>
+                                                            <div style="display: flex; justify-content: space-between; align-items: center; width: 100%; padding: 5px;">
+                                                                <div style="flex: 2; font-weight: bold; color: #333;">
+                                                                    <%- DisplayText %>
+                                                                </div>
+                                                                <div style="flex: 6; font-weight: bold; color: #666; text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
+                                                                    <%- UrlLink %>
+                                                                </div>
+                                                            </div>
+                                                    </text>)
+                                                    .Placeholder("Không được phân công"))
+                                                    .Label(l => l.Text("Học liệu dùng chung"));
+                        });
+                        })
+                        )
+                    </form>
+                </div>
+
+            <!-- Footer -->
+            <div class="modal-footer d-flex flex-row flex-fill">
+                <button type="button" tabindex="0" class="btn btn-outline-danger rounded-5 ps-4 pe-4" data-bs-dismiss="modal">
+                    Hủy
+                </button>
+                <button type="button" class="btn btn-outline-success rounded-5 ps-4 pe-4" onclick="saveFormData(event)">
+                    <i class="fa fa-solid fa-save"></i> Lưu
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+var idxOpened = -1;//Lưu giữ index nhóm đang mở
+var btnAddnew;
+var btnSave;
+var isProcessing = false; // Flag để track trạng thái xử lý
+var pendingRequests = 0; // Đếm số request đang pending
+
+    $(document).ready(function () {
+        btnAddnew = $("#btnAddnew").dxButton("instance");
+        btnSave = $("#btnSave").dxButton("instance");
+
+        // Event delegation cho group headers
+        $("#lstDanhSachGV").on('click', '.dx-list-group-header', function (e) {
+            var listInstance = $("#lstDanhSachGV").dxList("instance");
+            var groupElement = $(this).closest('.dx-list-group');
+            var groupIndex = groupElement.index();
+
+            if (groupIndex != idxOpened) listInstance.collapseGroup(idxOpened);
+            idxOpened = groupIndex;
+            console.log('Group header clicked, index:', groupIndex);
+        });
+
+        // Reset state khi modal được mở
+        $('#addModal').on('show.bs.modal', function () {
+            pendingRequests = 0;
+            isProcessing = false;
+            updateSaveButtonState();
+        });
+
+        // Reset state khi modal đóng
+        $('#addModal').on('hidden.bs.modal', function () {
+            pendingRequests = 0;
+            isProcessing = false;
+            updateSaveButtonState();
+        });
+    })
+
+function onReadonlyChanged(e){
+    var linkValue = e.component.option("value");
+
+    // Kiểm tra nếu link rỗng thì không gọi API
+    if (!linkValue || linkValue.trim() === "") {
+        return;
+    }
+
+    // Tăng counter và disable button Save
+    pendingRequests++;
+    updateSaveButtonState();
+
+    // Show loading indicator trên textbox FileID
+    var fileIdTextBox = $("#linkReadonly").dxTextBox("instance");
+    fileIdTextBox.option("value", "");
+    fileIdTextBox.option("placeholder", "⏳ Đang lấy FileID...");
+
+    // Show toast notification
+    var loadingToast = DevExpress.ui.notify({
+        message: "Đang lấy FileID từ SharePoint...",
+        type: "info",
+        displayTime: 30000, // 30 seconds
+        position: {
+            my: "bottom center",
+            at: "bottom center",
+        }
+    });
+
+    $.ajax({
+        url: "@Url.Action("GetFolderIDWithLink")",
+        method: "GET",
+        data: { link: linkValue, folderGV: true },
+        timeout: 60000, // 60 seconds timeout
+        success: function (data) {
+            fileIdTextBox.option("value", data);
+            fileIdTextBox.option("placeholder", "Chưa có fileId");
+
+            // Hide loading toast
+            DevExpress.ui.hideToasts();
+
+            // Show success notification
+            DevExpress.ui.notify({
+                message: "✓ Đã lấy FileID thành công!",
+                type: "success",
+                displayTime: 2000,
+                position: {
+                    my: "bottom center",
+                    at: "bottom center",
+                }
+            });
+            // Lấy instance của form trong modal
+            var formInstance = $("#addForm .dx-form").dxForm("instance");
+            $.ajax({
+                url: "@Url.Action("GetExpireDate")",
+                method: "GET",
+                data: { link: data },
+                success: function (result) {
+                    if (result.expireDate) {
+                        // Cập nhật giá trị ngày hết hạn vào đúng trường dữ liệu
+                        // Lưu ý: Tên trường phải khớp với DataField trong Form (ví dụ: LinkReadOnly.ExpireDate)
+                        formInstance.updateData("LinkReadOnly.ExpireDate", new Date(result.expireDate));
+                    }
+                },
+                error: function (err) {
+                    console.log("Lỗi khi lấy ngày hết hạn:", err);
+                }
+            });
+        },
+        error: function (err) {
+            console.log(err);
+            fileIdTextBox.option("placeholder", "❌ Lỗi khi lấy FileID");
+
+            // Hide loading toast
+            DevExpress.ui.hideToasts();
+
+            // Show error notification
+            DevExpress.ui.notify({
+                message: "Không thể lấy FileID. Vui lòng kiểm tra link!",
+                type: "error",
+                displayTime: 5000,
+                position: {
+                    my: "bottom center",
+                    at: "bottom center",
+                }
+            });
+        },
+        complete: function() {
+            // Giảm counter và enable button Save nếu không còn request nào
+            pendingRequests--;
+            updateSaveButtonState();
+        }
+    });
+}
+
+function onEditChanged(e) {
+    var linkValue = e.component.option("value");
+
+    // Kiểm tra nếu link rỗng thì không gọi API
+    if (!linkValue || linkValue.trim() === "") {
+        return;
+    }
+
+    // Tăng counter và disable button Save
+    pendingRequests++;
+    updateSaveButtonState();
+
+    // Show loading indicator
+    var fileIdTextBox = $("#linkEdit").dxTextBox("instance");
+    if (fileIdTextBox) {
+        fileIdTextBox.option("value", "");
+        fileIdTextBox.option("placeholder", "⏳ Đang lấy FileID...");
+    }
+
+    // Show toast notification
+    var loadingToast = DevExpress.ui.notify({
+        message: "Đang lấy FileID từ SharePoint...",
+        type: "info",
+        displayTime: 30000,
+        position: {
+            my: "bottom center",
+            at: "bottom center",
+        }
+    });
+
+    $.ajax({
+        url: "@Url.Action("GetFolderIDWithLink")",
+        method: "GET",
+        data: { link: linkValue, folderGV: true },
+        timeout: 60000,
+        success: function (data) {
+            if (fileIdTextBox) {
+                fileIdTextBox.option("value", data);
+                fileIdTextBox.option("placeholder", "Chưa có fileId");
+            }
+
+            DevExpress.ui.hideToasts();
+
+            DevExpress.ui.notify({
+                message: "✓ Đã lấy FileID thành công!",
+                type: "success",
+                displayTime: 2000,
+                position: {
+                    my: "bottom center",
+                    at: "bottom center",
+                }
+            });
+            //Cập nhật ngày hết hạn nếu có
+            // Lấy instance của form trong modal
+            var formInstance = $("#addForm .dx-form").dxForm("instance");
+            var expireDate = "1/1/2030"; // Mặc định là 1/1/2030
+            if (expireDate) {
+                // Cập nhật giá trị ngày hết hạn vào đúng trường dữ liệu
+                // Lưu ý: Tên trường phải khớp với DataField trong Form (ví dụ: LinkReadOnly.ExpireDate)
+                formInstance.updateData("LinkEdit.ExpireDate", new Date(expireDate));
+            }
+        },
+        error: function (err) {
+            console.log(err);
+            if (fileIdTextBox) {
+                fileIdTextBox.option("placeholder", "❌ Lỗi khi lấy FileID");
+            }
+
+            DevExpress.ui.hideToasts();
+
+            DevExpress.ui.notify({
+                message: "Không thể lấy FileID. Vui lòng kiểm tra link!",
+                type: "error",
+                displayTime: 5000,
+                position: {
+                    my: "bottom center",
+                    at: "bottom center",
+                }
+            });
+        },
+        complete: function() {
+            pendingRequests--;
+            updateSaveButtonState();
+        }
+    });
+}
+
+function updateSaveButtonState() {
+    var saveBtn = $(".modal-footer .btn-outline-success");
+
+    if (pendingRequests > 0) {
+        // Disable button và thêm loading icon
+        saveBtn.prop("disabled", true);
+        saveBtn.addClass("disabled");
+        saveBtn.html('<span class="spinner-border spinner-border-sm me-2" role="status"></span>Đang xử lý...');
+        isProcessing = true;
+    } else {
+        // Enable button và restore text
+        saveBtn.prop("disabled", false);
+        saveBtn.removeClass("disabled");
+        saveBtn.html('<i class="fa fa-solid fa-save"></i> Lưu');
+        isProcessing = false;
+    }
+}
+
+function onClick_NewBtn(e) {
+    if (e && e.preventDefault) {
+        e.preventDefault();
+    }
+}
+
+function test() {
+    $.ajax({
+        url: '/api/API_tblTaiLieuOnlines/getFileID',
+        type: 'GET',
+        data: { url: "thuận" },
+        success: function (data) {
+            DevExpress.ui.notify(`${data}`);
+        },
+        error: function (err) {
+            DevExpress.ui.notify("Vui lòng kiểm tra lại thông tin!", "warning");
+            console.error(err);
+        }
+    });
+}
+
+function saveFormData(e) {
+    // 1. Kiểm tra trạng thái hệ thống đang xử lý FileID
+    if (isProcessing || pendingRequests > 0) {
+        DevExpress.ui.notify({
+            message: "Vui lòng đợi hệ thống lấy FileID xong!",
+            type: "warning",
+            displayTime: 3000,
+            position: { my: "bottom center", at: "bottom center" }
+        });
+        return;
+    }
+
+    // 2. Lấy instance của DevExtreme Form bên trong Modal
+    // Vì form trong modal không đặt ID cụ thể, ta tìm qua class hoặc container
+    var formInstance = $("#addForm .dx-form").dxForm("instance");
+
+    // 3. Validate dữ liệu trước khi gửi
+    var validateResult = formInstance.validate();
+    if (!validateResult.isValid) {
+        return; // Dừng nếu các trường IsRequired chưa được nhập [cite: 43, 44, 46]
+    }
+
+    // 4. Lấy toàn bộ dữ liệu đã nhập
+    var formData = formInstance.option("formData");
+
+    // 5. Xử lý riêng cho TagBox (LinkDungChung) [cite: 49, 50]
+    // TagBox thường trả về danh sách ValueExpr (UrlLink), ta cần map lại thành object nếu cần
+    var tagBoxInstance = $("#tagUrlToTruong_addnew").dxTagBox("instance");
+    var selectedLinks = tagBoxInstance.option("selectedItems"); // Lấy full object của các item được chọn
+    formData.LinkDungChung = selectedLinks;
+
+    // 6. Hiệu ứng loading cho nút lưu [cite: 114]
+    var saveBtn = $(e.target).closest('button');
+    saveBtn.prop("disabled", true);
+    var originalHtml = saveBtn.html();
+    saveBtn.html('<span class="spinner-border spinner-border-sm me-2"></span>Đang lưu...');
+
+    // 7. Gửi Ajax dạng JSON (Quan trọng nhất)
+    $.ajax({
+        url: '/api/API_tblTaiLieuOnlines/AddNew',
+        type: 'POST',
+        contentType: 'application/json; charset=utf-8', // Chỉ định gửi JSON
+        data: JSON.stringify(formData), // Chuyển object C# tương ứng thành chuỗi JSON
+        success: function () {
+            $('#addModal').modal('hide');
+            
+            DevExpress.ui.notify({
+                message: "✓ Lưu thành công!",
+                type: "success",
+                displayTime: 2000,
+                position: { my: "bottom center", at: "bottom center" }
+            });
+
+            // Lấy instance của List bên trái (ví dụ id là #gvList)
+            var listInstance = $("#lstDanhSachGV").dxList("instance");
+            var dataSource = listInstance.getDataSource();
+            formData['key'] = formData.ThongTinGV.Mon;
+            // Đẩy vào Store và reload lại List mà không load lại trang
+            dataSource.store().insert(formData).then(function () {
+                dataSource.reload();
+            });
+            // Reset form cho lần nhập sau
+            formInstance.resetValues();
+        },
+        error: function (err) {
+            DevExpress.ui.notify({
+                message: "Lỗi: " + (err.responseText || "Vui lòng kiểm tra lại thông tin!"),
+                type: "error",
+                displayTime: 5000,
+                position: { my: "bottom center", at: "bottom center" }
+            });
+        },
+        complete: function () {
+            saveBtn.prop("disabled", false);
+            saveBtn.html(originalHtml);
+        }
+    });
+}
+
+function saveDetailFormData(e) {
+    if (e && e.preventDefault) {
+        e.preventDefault();
+    }
+
+    // Lấy instance của form detail
+    var formInstance = $("#dataDetail").dxForm("instance");
+    
+    // Validate dữ liệu trước khi gửi
+    var validateResult = formInstance.validate();
+    if (!validateResult.isValid) {
+        DevExpress.ui.notify({
+            message: "Vui lòng kiểm tra lại các trường bắt buộc!",
+            type: "warning",
+            displayTime: 3000,
+            position: { my: "bottom center", at: "bottom center" }
+        });
+        return;
+    }
+
+    // Lấy toàn bộ dữ liệu đã nhập
+    var formData = formInstance.option("formData");
+
+    // Kiểm tra xem có chọn giáo viên chưa
+    if (!formData || !formData.ThongTinGV || !formData.ThongTinGV.TenGV) {
+        DevExpress.ui.notify({
+            message: "Vui lòng chọn giáo viên trước!",
+            type: "warning",
+            displayTime: 3000,
+            position: { my: "bottom center", at: "bottom center" }
+        });
+        return;
+    }
+
+    // Lấy TagBox value
+    var tagbox = $("#tagUrlToTruong").dxTagBox("instance");
+    if (tagbox) {
+        var dataSource = tagbox.option("dataSource");
+        var tagboxValues = tagbox.option("value");
+        
+        if (tagboxValues && Array.isArray(tagboxValues) && dataSource) {
+            formData.LinkDungChung = dataSource.filter(item =>
+                item && item.UrlLink && tagboxValues.includes(item.UrlLink)
+            );
+        } else {
+            formData.LinkDungChung = [];
+        }
+    }
+
+    // Hiệu ứng loading cho nút lưu
+    var saveBtn = $(".save-button");
+    saveBtn.prop("disabled", true);
+    var originalHtml = saveBtn.html();
+    saveBtn.html('<span class="spinner-border spinner-border-sm me-2"></span>Đang lưu...');
+
+    // Gửi Ajax để cập nhật dữ liệu
+    $.ajax({
+        url: '@Url.Action("Edit1", "api/API_tblTaiLieuOnlines")',
+        type: 'PUT',
+        globalError:true,
+        contentType: 'application/json; charset=utf-8',
+        data: JSON.stringify(formData),
+        success: function () {
+            DevExpress.ui.notify({
+                message: "✓ Lưu thành công!",
+                type: "success",
+                displayTime: 2000,
+                position: { my: "bottom center", at: "bottom center" }
+            });
+
+            // Reload list nếu cần
+            var listInstance = $("#lstDanhSachGV").dxList("instance");
+            if (listInstance) {
+                listInstance.getDataSource().reload();
+            }
+        },
+        complete: function () {
+            saveBtn.prop("disabled", false);
+            saveBtn.html(originalHtml);
+        }
+    });
+}
+
+    function selectionChanged(e) {
+        var itemData = e.addedItems[0];
+        var frm = $("#dataDetail").dxForm("instance");
+
+        // Update form data
+        frm.option("formData", itemData);
+
+        $(".middle .row").attr("style", "display:none");
+
+        var selectbox = frm.getEditor("ThongTinGV.Mon");
+        if (selectbox) {
+            selectbox.option("dataSource", e.component.getDataSource().items().map(v => v.key));
+        }
+
+        // Cập nhật TagBox
+        var tagbox = $("#tagUrlToTruong").dxTagBox("instance");
+        if (tagbox) {
+            // Lấy tất cả LinkDungChung từ data source và loại bỏ duplicate
+            var allLinks = e.component.getDataSource().items().flatMap(group =>
+                group.items.flatMap(teacher => teacher.LinkDungChung)
+            );
+
+            // Loại bỏ duplicate based on UrlLink
+            var uniqueLinks = [];
+            var seenUrls = new Set();
+            allLinks.forEach(link => {
+                if (link && link.UrlLink && !seenUrls.has(link.UrlLink)) {
+                    seenUrls.add(link.UrlLink);
+                    uniqueLinks.push(link);
+                }
+            });
+
+            // Sort theo DisplayText
+            uniqueLinks.sort((a, b) => a.DisplayText.localeCompare(b.DisplayText));
+
+            // QUAN TRỌNG: Set dataSource trước, value sau
+            tagbox.option("dataSource", uniqueLinks);
+
+            // Set value từ itemData.LinkDungChung
+            if (itemData.LinkDungChung && Array.isArray(itemData.LinkDungChung)) {
+                // Extract URLs từ LinkDungChung (có thể là string hoặc object)
+                var selectedUrls = itemData.LinkDungChung.map(link => {
+                    if (typeof link === 'string') {
+                        return link;
+                    } else if (link && link.UrlLink) {
+                        return link.UrlLink;
+                    }
+                    return null;
+                }).filter(url => url != null);
+
+                tagbox.option("value", selectedUrls);
+            } else {
+                tagbox.option("value", []);
+            }
+        }
+    }
+
+    function tagBoxValueChanged(e) {
+        // Sync value từ TagBox về FormData
+        var frm = $("#dataDetail").dxForm("instance");
+        var formData = frm.option("formData");
+
+        if (formData) {
+            var tagbox = $("#tagUrlToTruong").dxTagBox("instance");
+            var dataSource = tagbox.option("dataSource");
+
+            // Map selected values (URLs) thành full objects
+            if (e.value && Array.isArray(e.value) && dataSource) {
+                formData.LinkDungChung = dataSource.filter(item =>
+                    item && item.UrlLink && e.value.includes(item.UrlLink)
+                );
+            } else {
+                formData.LinkDungChung = [];
+            }
+
+            // Update lại formData (không trigger repaint)
+            frm.option("formData", formData);
+
+            console.log("TagBox value changed:", formData.LinkDungChung);
+        }
+    }
+
+</script>

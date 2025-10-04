@@ -1,10 +1,5 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations;
-using System.Linq;
-using System.Web;
+﻿using System.ComponentModel.DataAnnotations;
 using System.Web.Mvc;
-using System.Xml.Linq;
 
 namespace TracNghiemHocSinh.Controllers
 {
@@ -38,7 +33,7 @@ namespace TracNghiemHocSinh.Controllers
         public JsonResult CheckSubject(string subject)
         {
             bool status = false;
-            if (subject.Length > 8) { status=true; }
+            if (subject.Length > 8) { status = true; }
             return Json(status);
         }
     }
@@ -46,8 +41,7 @@ namespace TracNghiemHocSinh.Controllers
     {
         [DataType(DataType.EmailAddress)]
         [Display(Name = "Nhập địa chỉ email")]
-        [Required(ErrorMessage = "Không được bỏ trống địa chỉ email")]
-        //[Remote("CheckEmail", "Valid", HttpMethod = "POST", ErrorMessage = "Địa chỉ email không hợp lệ.")]
+        [Remote("CheckEmailValid", "CustomValid", HttpMethod = "POST", ErrorMessage = "Địa chỉ email không hợp lệ.")]
         public string email { get; set; }
 
         [Required]

@@ -19,6 +19,8 @@
 
         columns.AddFor(m => m.SoLanLamBai);
     })
+    .Selection(s=>s.Mode(SelectionMode.Single))
+
     .Scrolling(s=>s.RowRenderingMode(GridRowRenderingMode.Virtual).Mode(GridScrollingMode.Virtual))
     .Paging(p=>p.Enabled(false))
     .HeaderFilter(h=>h.Visible(true))
@@ -35,6 +37,16 @@
                 ctrlKey= false;
             }
         }
+    </text>)
+    .OnContentReady(@<text>
+        function(e) {
+        e.element.addClass("no-text-select");
+    }
+    </text>)
+    .OnCellDblClick(@<text>
+        function(e){
+            onCellDbClick(e);
+    }
     </text>)
     .OnContextMenuPreparing(@<text>
         function (e) {
@@ -57,13 +69,7 @@
                                     }
                             },
                             {
-                                text: "Tính điểm",
-                                visible: ctrlKey,
-                                onItemClick:
-                                    function(){onClickTinhDiem(e);}
-                            },{
                                 text: "Làm bài lại",
-                                visible: ctrlKey,
                                 onItemClick:
                                     function(){onClickLamBaiLai(e);}
                             },
@@ -75,62 +81,18 @@
     //.Export(e=>e.Enabled(true).Texts(t=>t.ExportAll("Lưu file Excel")))
     )
 <div id="poupContainer">
-
+    <div id="popup_ChiTietBaiLam" class="modal fade show" data-backdrop="static" data-keyboard="false">
+    </div>
 </div>
-
-<script>
-    var ctrlKey = false;
-    function onClickXemBaiLamAll(e) {
-        //Swal.fire(`Mã học sinh: ${maHocSinh}--Tên kỳ kiểm tra: ${tenKyKT}`);//dùng ajax lấy dữ liệu từ db chuyển sang partialView và hiển thị modal trong partialView
-        $.ajax({
-            url: "@Url.Action("GetDataChiTietBangDiem")",
-            method:"POST",
-            data: { tenKyKT: e.column.dataField, maHocSinh: e.row.data.MaHocSinh },
-            success: function (data) {
-                $("#poupContainer").html(data);
-                $("#popup_ChiTietBaiLam").modal("show");
-            }
-        })
+<script src="~/Areas/QuanTri/Scripts/bangdiem.js"></script>
+<style>
+    .no-text-select {
+        user-select: none; /* Standard */
+        -webkit-user-select: none; /* Safari */
+        -moz-user-select: none; /* Firefox */
+        -ms-user-select: none; /* IE/Edge */
     }
-    function onClickXemBaiLam(maBangDiem) {
-        //Swal.fire(`Mã bảng điểm: ${maBangDiem}`);//dùng ajax lấy dữ liệu từ db chuyển sang partialView và hiển thị modal trong partialView
-        $.ajax({
-            url: "@Url.Action("GetDataChiTietBangDiem")",
-            method:"GET",
-            data: { maBangDiem: maBangDiem},
-            success: function (data) {
-                $("#poupContainer").html(data);
-                $("#popup_ChiTietBaiLam").modal("show");
-            }
-        })
+    .dx-datagrid-rowsview .dx-selection.dx-row:not(.dx-row-focused):hover > td, .dx-datagrid-rowsview .dx-selection.dx-row:not(.dx-row-focused):hover > tr > td, .dx-datagrid-rowsview .dx-selection.dx-row:not(.dx-row-focused) > td, .dx-datagrid-rowsview .dx-selection.dx-row:not(.dx-row-focused) > tr > td {
+        background-color: lightskyblue !important;
     }
-    function onClickTinhDiem(e) {
-        console.log(e.row.data.MaBangDiem);
-        var dGrid = e.component;
-        var rIndex = e.rowIndex;
-        $.ajax({
-            url: "@Url.Action("XuLyTinhDiem")",
-            method: "GET",
-            data: { maBangDiem: e.row.data.MaBangDiem },
-            success: function (data) {
-                dGrid.cellValue(rIndex,"Diem",data);
-            }
-        })
-    }
-    function onClickLamBaiLai(e) {
-        console.log(e.row.data.MaBangDiem);
-        var dGrid = e.component;
-        var rIndex = e.rowIndex;
-        $.ajax({
-            url: "@Url.Action("LamBaiLai")",
-            method: "GET",
-            data: { maBangDiem: e.row.data.MaBangDiem },
-            success: function (data) {
-                if (data == true)
-                    Swal.fire("Đã xử lý thành công!", 1000);
-                else
-                    Swal.fire(data.message);
-            }
-        })
-    }
-</script>
+</style>

@@ -123,5 +123,36 @@ namespace TracNghiemHocSinh.dbTracNghiem
         {
             return session.ExecuteSproc("myProcedure", new OperandValue(param1), new OperandValue(param2));
         }
+        public static DevExpress.Xpo.DB.SelectedData ExecGetDataCauHois(Session session, string matruong, string monhoc)
+        {
+            return session.ExecuteSproc("GetDataCauHois", new OperandValue(matruong), new OperandValue(monhoc));
+        }
+        public static System.Collections.Generic.ICollection<GetDataCauHoisResult2> ExecGetDataCauHoisIntoObjects(Session session, string matruong, string monhoc)
+        {
+            return session.GetObjectsFromSproc<GetDataCauHoisResult2>("GetDataCauHois", new OperandValue(matruong), new OperandValue(monhoc));
+        }
+        public static XPDataView ExecGetDataCauHoisIntoDataView(Session session, string matruong, string monhoc)
+        {
+            DevExpress.Xpo.DB.SelectedData sprocData = session.ExecuteSproc("GetDataCauHois", new OperandValue(matruong), new OperandValue(monhoc));
+            return new XPDataView(session.Dictionary, session.GetClassInfo(typeof(GetDataCauHoisResult2)), sprocData);
+        }
+        public static void ExecGetDataCauHoisIntoDataView(XPDataView dataView, Session session, string matruong, string monhoc)
+        {
+            DevExpress.Xpo.DB.SelectedData sprocData = session.ExecuteSproc("GetDataCauHois", new OperandValue(matruong), new OperandValue(monhoc));
+            dataView.PopulateProperties(session.GetClassInfo(typeof(GetDataCauHoisResult2)));
+            dataView.LoadData(sprocData);
+        }
+        public static DevExpress.Xpo.DB.SelectedData Execnhtuymh5_administrator_UpdateCountIntblTaiLieuOnline(Session session)
+        {
+            return session.ExecuteSproc("nhtuymh5_administrator.UpdateCountIntblTaiLieuOnline");
+        }
+        public static DevExpress.Xpo.DB.SelectedData ExecUpdateCountIntblTaiLieuOnline(Session session, int Id)
+        {
+            return session.ExecuteSproc("UpdateCountIntblTaiLieuOnline", new OperandValue(Id));
+        }
+        public static DevExpress.Xpo.DB.SelectedData ExecGetBangDiemBy_MaKyKT__BGH_pro(Session session, string maTruong, string makykt)
+        {
+            return session.ExecuteSproc("GetBangDiemBy_MaKyKT__BGH_pro", new OperandValue(maTruong), new OperandValue(makykt));
+        }
     }
 }

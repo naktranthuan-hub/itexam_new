@@ -1,15 +1,13 @@
 ﻿@model TracNghiemHocSinh.Controllers.BaiHoc
 
 <!-- Modal -->
-<<div id="NoiDungBaiHoc" class="modal" data-fullscreen="true" tabindex="-1" role="dialog">
+<div id="NoiDungBaiHoc" class="modal" data-fullscreen="true" tabindex="-1" role="dialog">
     <div class="modal-dialog modal-dialog-scrollable modal-fullscreen" role="document">
         <div class="modal-content">
+            <!-- Modal Header -->
             <div class="modal-header">
-                <div class="row">
-                    <h5 class="modal-title">
-                        @Model.TieuDe
-                    </h5>
-                </div>
+                <h4 class="modal-title">@Model.TieuDe</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
             </div>
             <div class="modal-body">
                 <ul class="mb-0 fa-ul text-muted">

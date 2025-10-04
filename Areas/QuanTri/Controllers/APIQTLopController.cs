@@ -1,14 +1,11 @@
 ﻿using DevExpress.Xpo;
-using DevExpress.Xpo.DB;
 using DevExtreme.AspNet.Data;
 using DevExtreme.AspNet.Mvc;
-using Microsoft.AspNet.SignalR.Client.Http;
 using Newtonsoft.Json;
 using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
-using System.Globalization;
 using System.Linq;
 using System.Net;
 using System.Net.Http;
@@ -21,14 +18,15 @@ using TracNghiemHocSinh.dbTracNghiem;
 namespace TracNghiemHocSinh.Controllers
 {
     // If you need to use Data Annotation attributes, attach them to this view model instead of an XPO data model.
-    public class APIQTLopViewModel {
-        [Display(Name ="Mã lớp")]
+    public class APIQTLopViewModel
+    {
+        [Display(Name = "Mã lớp")]
         public int MaLop { get; set; }
-        [Display(Name="Tên lớp")]
+        [Display(Name = "Tên lớp")]
         public string TenLop { get; set; }
-        [Display(Name="Khối")]
+        [Display(Name = "Khối")]
         public int Khoi { get; set; }
-        [Display(Name="Giáo viên giảng dạy")]
+        [Display(Name = "Giáo viên giảng dạy")]
         public string TenTaiKhoan { get; set; }
         public string MaTruong { get; set; }
     }
@@ -41,14 +39,16 @@ namespace TracNghiemHocSinh.Controllers
         private UnitOfWork _uow = new UnitOfWork();
 
         [HttpGet]
-        public async Task<HttpResponseMessage> Get(DataSourceLoadOptions loadOptions,string matruong) {
-            var tbllops = _uow.Query<tblLop>().Where(x=>x.MaTruong.MaTruong.ToLower()==matruong.ToLower()).Select(i => new APIQTLopViewModel {
+        public async Task<HttpResponseMessage> Get(DataSourceLoadOptions loadOptions, string matruong)
+        {
+            var tbllops = _uow.Query<tblLop>().Where(x => x.MaTruong.MaTruong.ToLower() == matruong.ToLower()).Select(i => new APIQTLopViewModel
+            {
                 MaLop = i.MaLop,
                 TenLop = i.TenLop,
                 Khoi = i.Khoi,
                 TenTaiKhoan = i.TenTaiKhoan.TenTaiKhoan,
                 MaTruong = i.MaTruong.MaTruong
-            }).OrderBy(o=>o.Khoi).ThenBy(o=>o.TenLop);
+            }).OrderBy(o => o.Khoi).ThenBy(o => o.TenLop);
 
             // If underlying data is a large SQL table, specify PrimaryKey and PaginateViaPrimaryKey.
             // This can make SQL execution plans more efficient.
@@ -58,13 +58,13 @@ namespace TracNghiemHocSinh.Controllers
 
             return Request.CreateResponse(await DataSourceLoader.LoadAsync(tbllops, loadOptions));
         }
-        
+
         [HttpGet]
         public async Task<HttpResponseMessage> GetGV(DataSourceLoadOptions loadOptions, string matruong)
         {
-            var tblTaiKhoanGV = _uow.Query<tblTaiKhoanGV>().Where(x => x.MaTruong.MaTruong.ToLower() == matruong.ToLower()).Select(i => new 
+            var tblTaiKhoanGV = _uow.Query<tblTaiKhoanGV>().Where(x => x.MaTruong.MaTruong.ToLower() == matruong.ToLower()).Select(i => new
             {
-                TenHienThi=i.TenHienThi,
+                TenHienThi = i.TenHienThi,
                 TenTaiKhoan = i.TenTaiKhoan
             });
 
@@ -79,13 +79,27 @@ namespace TracNghiemHocSinh.Controllers
         [HttpGet]
         public async Task<HttpResponseMessage> GetByGV(DataSourceLoadOptions loadOptions, string tenTaiKhoan, string maTruong)
         {
-            var tbllops = _uow.Query<tblLop>().Where(x => x.TenTaiKhoan.TenTaiKhoan == tenTaiKhoan).Select(i => new
+            string role = _uow.Query<tblTaiKhoanGV>().Single(x => x.TenTaiKhoan == tenTaiKhoan).RoleType;
+            if (role == null || role != "bgh")
             {
-                Value = i.MaLop,
-                Text = i.TenLop,
-            });
-            
-            return Request.CreateResponse(await DataSourceLoader.LoadAsync(tbllops, loadOptions));
+                var tbllops = _uow.Query<tblLop>().Where(x => x.TenTaiKhoan.TenTaiKhoan == tenTaiKhoan).Select(i => new
+                {
+                    Value = i.MaLop,
+                    Text = i.TenLop,
+                    i.Khoi,
+                }).OrderBy(x => x.Text);
+                return Request.CreateResponse(await DataSourceLoader.LoadAsync(tbllops, loadOptions));
+            }
+            else
+            {
+                var tbllops = _uow.Query<tblLop>().Where(x => (x.MaTruong.MaTruong == maTruong && x.TenTaiKhoan != null)).Select(i => new
+                {
+                    Value = i.MaLop,
+                    Text = i.TenLop,
+                    i.Khoi,
+                }).OrderBy(x => x.Text);
+                return Request.CreateResponse(await DataSourceLoader.LoadAsync(tbllops, loadOptions));
+            }
         }
         [HttpGet]
         public async Task<HttpResponseMessage> GetKhoiForAddLop(DataSourceLoadOptions loadOptions, string matruong)
@@ -93,8 +107,8 @@ namespace TracNghiemHocSinh.Controllers
             int cap = _uow.Query<tblDSTruongTHCS>().Single(x => x.MaTruong == matruong).Cap;
             var khoi = _uow.Query<tblKhoi>().Where(x => x.Cap == cap).Select(x => new
             {
-                Value=x.Khoi,
-                Text ="Khối "+ x.Khoi,
+                Value = x.Khoi,
+                Text = "Khối " + x.Khoi,
             });
 
             // If underlying data is a large SQL table, specify PrimaryKey and PaginateViaPrimaryKey.
@@ -108,10 +122,10 @@ namespace TracNghiemHocSinh.Controllers
         [HttpGet]
         public async Task<HttpResponseMessage> GetKhoi(DataSourceLoadOptions loadOptions, string matruong)
         {
-            var tbllops = _uow.Query<tblLop>().Where(x => x.MaTruong.MaTruong.ToLower() == matruong.ToLower()).Select(i => new 
+            var tbllops = _uow.Query<tblLop>().Where(x => x.MaTruong.MaTruong.ToLower() == matruong.ToLower()).Select(i => new
             {
-                Value=i.Khoi.ToString(),
-                Text=i.Khoi.ToString()
+                Value = i.Khoi.ToString(),
+                Text = i.Khoi.ToString()
             }).Distinct();
 
             // If underlying data is a large SQL table, specify PrimaryKey and PaginateViaPrimaryKey.
@@ -123,17 +137,18 @@ namespace TracNghiemHocSinh.Controllers
             return Request.CreateResponse(await DataSourceLoader.LoadAsync(tbllops, loadOptions));
         }
         [HttpGet]
-        public  HttpResponseMessage GetKhoi2(DataSourceLoadOptions loadOptions, string matruong)
+        public HttpResponseMessage GetKhoi2(DataSourceLoadOptions loadOptions, string matruong)
         {
             var tbllops = _uow.Query<tblLop>().Where(x => x.MaTruong.MaTruong == matruong).Select(i => new Value_Text
             {
                 Value = i.Khoi.ToString(),
                 Text = i.Khoi.ToString(),
             }).Distinct().ToList();
-            return Request.CreateResponse( DataSourceLoader.Load(tbllops,loadOptions));
+            return Request.CreateResponse(DataSourceLoader.Load(tbllops, loadOptions));
         }
         [HttpPost]
-        public async Task<HttpResponseMessage> Post(FormDataCollection form) {
+        public async Task<HttpResponseMessage> Post(FormDataCollection form)
+        {
             var model = new tblLop(_uow);
             var viewModel = new APIQTLopViewModel();
             var values = JsonConvert.DeserializeObject<IDictionary>(form.Get("values"));
@@ -154,13 +169,15 @@ namespace TracNghiemHocSinh.Controllers
         }
 
         [HttpPut]
-        public async Task<HttpResponseMessage> Put(FormDataCollection form) {
+        public async Task<HttpResponseMessage> Put(FormDataCollection form)
+        {
             var key = Convert.ToInt32(form.Get("key"));
             var model = _uow.GetObjectByKey<tblLop>(key, true);
-            if(model == null)
+            if (model == null)
                 return Request.CreateResponse(HttpStatusCode.Conflict, "Object not found");
 
-            var viewModel = new APIQTLopViewModel {
+            var viewModel = new APIQTLopViewModel
+            {
                 MaLop = model.MaLop,
                 TenLop = model.TenLop,
                 Khoi = model.Khoi,
@@ -183,7 +200,8 @@ namespace TracNghiemHocSinh.Controllers
         }
 
         [HttpDelete]
-        public async Task Delete(FormDataCollection form) {
+        public async Task Delete(FormDataCollection form)
+        {
             var key = Convert.ToInt32(form.Get("key"));
             var model = _uow.GetObjectByKey<tblLop>(key, true);
 
@@ -193,10 +211,12 @@ namespace TracNghiemHocSinh.Controllers
 
 
         [HttpGet]
-        public async Task<HttpResponseMessage> tblTaiKhoanGVsLookup(DataSourceLoadOptions loadOptions) {
+        public async Task<HttpResponseMessage> tblTaiKhoanGVsLookup(DataSourceLoadOptions loadOptions)
+        {
             var lookup = from i in _uow.Query<tblTaiKhoanGV>()
                          orderby i.TenHienThi
-                         select new {
+                         select new
+                         {
                              Value = i.TenTaiKhoan,
                              Text = i.TenHienThi
                          };
@@ -204,10 +224,12 @@ namespace TracNghiemHocSinh.Controllers
         }
 
         [HttpGet]
-        public async Task<HttpResponseMessage> tblDSTruongTHCSLookup(DataSourceLoadOptions loadOptions) {
+        public async Task<HttpResponseMessage> tblDSTruongTHCSLookup(DataSourceLoadOptions loadOptions)
+        {
             var lookup = from i in _uow.Query<tblDSTruongTHCS>()
                          orderby i.TenTruong
-                         select new {
+                         select new
+                         {
                              Value = i.MaTruong,
                              Text = i.TenTruong
                          };
@@ -220,25 +242,32 @@ namespace TracNghiemHocSinh.Controllers
         const string TEN_TAI_KHOAN = nameof(tblLop.TenTaiKhoan);
         const string MA_TRUONG = nameof(tblLop.MaTruong);
 
-        private void PopulateViewModel(APIQTLopViewModel viewModel, IDictionary values) {
-            if(values.Contains(MA_LOP)) {
+        private void PopulateViewModel(APIQTLopViewModel viewModel, IDictionary values)
+        {
+            if (values.Contains(MA_LOP))
+            {
                 viewModel.MaLop = Convert.ToInt32(values[MA_LOP]);
             }
-            if(values.Contains(TEN_LOP)) {
+            if (values.Contains(TEN_LOP))
+            {
                 viewModel.TenLop = Convert.ToString(values[TEN_LOP]);
             }
-            if(values.Contains(KHOI)) {
+            if (values.Contains(KHOI))
+            {
                 viewModel.Khoi = Convert.ToInt32(values[KHOI]);
             }
-            if(values.Contains(TEN_TAI_KHOAN)) {
+            if (values.Contains(TEN_TAI_KHOAN))
+            {
                 viewModel.TenTaiKhoan = Convert.ToString(values[TEN_TAI_KHOAN]);
             }
-            if(values.Contains(MA_TRUONG)) {
+            if (values.Contains(MA_TRUONG))
+            {
                 viewModel.MaTruong = Convert.ToString(values[MA_TRUONG]);
             }
         }
 
-        private async Task CopyToModelAsync(APIQTLopViewModel viewModel, tblLop model) {
+        private async Task CopyToModelAsync(APIQTLopViewModel viewModel, tblLop model)
+        {
             model.MaLop = viewModel.MaLop;
             model.TenLop = viewModel.TenLop;
             model.Khoi = viewModel.Khoi;
@@ -246,19 +275,23 @@ namespace TracNghiemHocSinh.Controllers
             model.MaTruong = await _uow.GetObjectByKeyAsync<tblDSTruongTHCS>(viewModel.MaTruong);
         }
 
-        private string GetFullErrorMessage(ModelStateDictionary modelState) {
+        private string GetFullErrorMessage(ModelStateDictionary modelState)
+        {
             var messages = new List<string>();
 
-            foreach(var entry in modelState) {
-                foreach(var error in entry.Value.Errors)
+            foreach (var entry in modelState)
+            {
+                foreach (var error in entry.Value.Errors)
                     messages.Add(error.ErrorMessage);
             }
 
             return String.Join(" ", messages);
         }
 
-        protected override void Dispose(bool disposing) {
-            if (disposing) {
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing)
+            {
                 _uow.Dispose();
             }
             base.Dispose(disposing);

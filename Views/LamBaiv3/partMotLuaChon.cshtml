@@ -1,0 +1,35 @@
+﻿@using TracNghiemHocSinh.Controllers
+@model CauHoi_KyThi
+@{ 
+    CauHoiViewModel cauHoi = (CauHoiViewModel)Model.cauHoi;
+    ThongTinKyThiv3 thongTin = Model.kyThiv3;
+    if(thongTin.TronTL== true)
+    {
+        cauHoi = cauHoi.TronTraLoi();
+    }
+}
+<div class="custom-radio">
+    @{
+        // Tạo mảng chứa các đáp án
+        var answers = new[] { cauHoi.TraLoi1, cauHoi.TraLoi2, cauHoi.TraLoi3, cauHoi.TraLoi4 };
+        var answerLabels = new[] { "A", "B", "C", "D" };
+        int i = 0;
+    }
+    @foreach (string answer in answers)
+    {
+        if (answer != "@@")
+        {
+            var inputId = string.Format("TraLoi{0}_{1}",answerLabels[i++],cauHoi.Id);
+            <div class="form-check rounded @(cauHoi.DapAnHocSinhChon == answer ? "checked" : "")">
+                <input class="form-check-input" type="radio" 
+                       quizId="@cauHoi.Id" name="luachon-@cauHoi.Id" 
+                       id="@inputId" value="@answer" 
+                       @(cauHoi.DapAnHocSinhChon == answer ? "checked" : "")
+                       onclick="motLuaChon.onChange(this)" />
+                <label class="form-check-label col-12" for="@inputId">
+                    @answer
+                </label>
+            </div>
+        }
+    }
+</div>

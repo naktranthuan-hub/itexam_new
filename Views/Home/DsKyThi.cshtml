@@ -104,7 +104,7 @@
                 <form id="frmNhapMatMa">
                     <div class="form-row">
                         <div class="col">
-                            <input onkeypress="onPress(event)" id="MatMa" type="text" class="form-control" placeholder="Nhập mật mã">
+                            <input id="MatMa" type="text" class="form-control" placeholder="Nhập mật mã">
                             <small class="form-text text-muted">Liên hệ với giáo viên để biết mật mã</small>
                             <small id="SaiPass" hidden class="form-text text-danger">Mật khẩu nhập không chính xác</small>
                         </div>
@@ -112,7 +112,7 @@
                 </form>
             </div>
             <div class="modal-footer">
-                <button class="btn btn-danger" data-dismiss="modal" onclick="onClick_Close()">Đóng</button>
+                <button class="btn btn-danger" onclick="onClick_Close()">Đóng</button>
                 <button class="btn btn-primary" onclick="onClick_BatDauLamBai()">Bắt đầu làm bài</button>
             </div>
         </div>
@@ -129,6 +129,7 @@
     var sel_item;
     function onClick_Close() {
         $("#SaiPass").attr('hidden', 'true');
+        $("#popupMatMa").modal("hide");
     }
     function onPress(e) {
         e.preventdefault();
@@ -143,7 +144,8 @@
         })
         .done(function (result) {
             if (result) {
-                var url = "@Url.Action("Index","LamBai")" + "?makykt=" + sel_item.row.key+"&idhs=@AuthHelper.GetLoggedInUserInfo().Id.ToString().Encrypt()"+"&lop=@AuthHelper.GetLoggedInUserInfo().Lop.Left(1)";
+                localStorage.clear();
+                var url = "@Url.Action("Index","LamBaiv3")" + "?makykt=" + sel_item.row.key+"&idhs=@AuthHelper.GetLoggedInUserInfo().Id.ToString().Encrypt()"+"&lop=@AuthHelper.GetLoggedInUserInfo().Lop.Left(1)";
                 window.location.href = url;
                 validPassword = true;
             }
@@ -157,6 +159,7 @@
         sel_item = selectedItems;
     }
     function onClick_XemLaiBaiLam(selectedItems) {
+        localStorage.clear();
         var url = "@Url.Action("Index","XemBaiLam")"+"?makykt=" + selectedItems.row.key;
         window.location.href = url;
     }

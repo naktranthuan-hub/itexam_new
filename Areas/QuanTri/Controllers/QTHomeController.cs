@@ -1,17 +1,15 @@
-﻿using DevExpress.Utils;
-using DevExpress.Xpo;
+﻿using DevExpress.Xpo;
 using DevExpress.Xpo.DB;
 using System;
-using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
-using System.Web;
 using System.Web.Mvc;
 using TracNghiemHocSinh.dbTracNghiem;
 
 namespace TracNghiemHocSinh.Areas.QuanTri.Controllers
 {
+    [CustomAuth("gv", "totruong", "bgh")]
     public class QTHomeController : Controller
     {
         private UnitOfWork unit = new UnitOfWork();
@@ -25,17 +23,17 @@ namespace TracNghiemHocSinh.Areas.QuanTri.Controllers
         }
         // GET: QuanTri/QTHome
         [Route(Name = "QuanTri")]
-        [CustomAuth(new string[] { "gv", "totruong" })]
+        //[CustomAuth(new string[] { "gv", "totruong","bhg" })]
         public ActionResult Index()
         {
             return View();
         }
-        [CustomAuth("gv", "totruong")]
+
         public ActionResult ChangePass()
         {
             return PartialView();
         }
-        [CustomAuth("gv", "totruong")]
+        //[CustomAuth("gv", "totruong", "bgh")]
         public ActionResult HocSinhChuaKiemTra_Summary()
         {
             ApplicationUser infoGV = AuthHelper.GetLoggedInUserInfo();
@@ -50,7 +48,7 @@ namespace TracNghiemHocSinh.Areas.QuanTri.Controllers
             else
                 return PartialView();
         }
-        [CustomAuth("gv", "totruong")]
+        //[CustomAuth("gv", "totruong","bgh")]
         public ActionResult HocSinhChuaKiemTra_Detail(string lop)
         {
             ApplicationUser infoGV = AuthHelper.GetLoggedInUserInfo();
@@ -62,9 +60,9 @@ namespace TracNghiemHocSinh.Areas.QuanTri.Controllers
             List<HocSinhChuaKiemTra_Detail> data = selectedData.Result.CastTo<HocSinhChuaKiemTra_Detail>();
             return PartialView(data);
         }
-        [CustomAuth("gv","totruong")]
+        //[CustomAuth("gv", "totruong", "bgh")]
         [HttpGet]
-        public JsonResult exec_ChangePass(string oldPass, string newPass, string confirm,string tenTaiKhoan)
+        public JsonResult exec_ChangePass(string oldPass, string newPass, string confirm, string tenTaiKhoan)
         {
             // 0 là sai mật khẩu cũ
             // -1 là pass mới nhập lại không khớp
@@ -73,7 +71,7 @@ namespace TracNghiemHocSinh.Areas.QuanTri.Controllers
             if (gV == null)
             {
                 Response.StatusCode = (Int32)System.Net.HttpStatusCode.NotFound;
-                return Json($"Không tìm thấy tài khoản <b style=\"color: red;\">{tenTaiKhoan}</b>",JsonRequestBehavior.AllowGet);
+                return Json($"Không tìm thấy tài khoản <b style=\"color: red;\">{tenTaiKhoan}</b>", JsonRequestBehavior.AllowGet);
             }
             if (gV.MatKhau != oldPass.Encrypt())
             {
@@ -100,9 +98,9 @@ namespace TracNghiemHocSinh.Areas.QuanTri.Controllers
     }
     public class HocSinhChuaKiemTra_Detail
     {
-        public Int64 STT { get; set;}
-        public string Lop { get; set;}
-        public string HoTenHS { get; set;}
+        public Int64 STT { get; set; }
+        public string Lop { get; set; }
+        public string HoTenHS { get; set; }
         public string TenKyKT { get; set; }
         public string MatMa { get; set; }
     }

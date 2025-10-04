@@ -1,0 +1,94 @@
+﻿@using TracNghiemHocSinh.Controllers
+@model CauHoi_KyThi
+@{
+    CauHoiViewModel cauHoi = (CauHoiViewModel)Model.cauHoi;
+    ThongTinKyThiv3 thongTin = Model.kyThiv3;
+    List<string> cotA = new List<string> { "TraLoi1", "TraLoi2", "TraLoi3", "TraLoi4" };
+    List<string> cotB = new List<string> { "TraLoi5", "TraLoi6", "TraLoi7", "TraLoi8" };
+    string[] ABCD = new string[] { "A", "B", "C", "D" };
+    string[] EFGH = new string[] { "E", "F", "G", "H" };
+    List<Tuple<string, bool>> lstDapAnCuaHocSinh = new List<Tuple<string, bool>>();
+    if (thongTin.TronTL == true)
+    {
+        cauHoi = cauHoi.TronTraLoi();
+    }
+    if (cauHoi.DapAnHocSinhChon != "@@Chưa trả lời")
+    {
+        //A╥A.ßB╥B.ßC╥C.ßD╥D.
+        //ßB╥B.ßß
+        //ßB╥B.ßC╥C.ß
+        //ßB╥B.ßC╥C.ßD╥D.
+        List<string> dsDapAn = new List<string>();
+        foreach (string a in cauHoi.GetType().GetProperties().Where(x => cotB.Contains(x.Name)).Select(x=>x.GetValue(cauHoi)))
+        {
+            dsDapAn.Add(a);
+        }
+        lstDapAnCuaHocSinh = cauHoi.DapAnHocSinhChon.Split('ß').Select(x => new Tuple<string,bool>(x,!string.IsNullOrEmpty(x))).ToList();
+        //Lưu trữ vị trí cập đang xét là 1, 2, 3, 4
+        //(, False) (, False) (C╥B., True) (D╥D., True)
+        int capThu = 0;
+        foreach (Tuple<string, bool> item in lstDapAnCuaHocSinh)
+        {
+            //Output.WriteLine(item);
+            if (item.Item2 == true)
+            {
+                //Đáp án của học sinh chọn tại cặp hiện tại
+                string dapAn = item.Item1.Split('╥')[1];
+                //Tìm nó trong dsDapAn
+                int viTriTimDuoc = dsDapAn.FindIndex(x => x.Equals(dapAn));
+                //Swap đáp án tại vị trí tìm được với vị trí hiện tại
+                string temp = dsDapAn[viTriTimDuoc];
+                dsDapAn[viTriTimDuoc] = dsDapAn[capThu];
+                dsDapAn[capThu] = temp;
+            }
+            capThu++;
+        }
+        capThu = 0;
+        foreach(string item in dsDapAn)
+        {
+            cauHoi.GetType().GetProperty("TraLoi" + (capThu + 5)).SetValue(cauHoi, dsDapAn[capThu++]);
+        }
+    }
+
+    string _option = "<option value=\"0\" selected >Chọn...</option>";
+    foreach (System.Reflection.PropertyInfo property in cauHoi.GetType().GetProperties().Where(x => x.Name.Contains("TraLoi") == true && x.Name.Contains("Pic") != true))
+    {
+        if (!cotA.Contains(property.Name))
+        {
+            _option += string.Format("<option value=\"{0}\">{0}</option>", Html.Raw(property.GetValue(cauHoi)));
+        }
+    }
+    string _select = string.Format("<select onchange=\"ghepNoiOnChange(this)\" quizId=\"{0}\" name=\"select-ghepnoi-{0}\">_blank</select>", cauHoi.Id);
+    _select = _select.Replace("_blank", _option);
+}
+<div class="ghepnoi desktop" id="ghepNoiContainer_@cauHoi.Id">
+    @for (int i = 0; i < cotA.Count(); i++)
+    {
+        string vluA = cauHoi.GetType().GetProperty(cotA[i]).GetValue(cauHoi).ToString();
+    string vluB = cauHoi.GetType().GetProperty(cotB[i]).GetValue(cauHoi).ToString();
+
+        <div id="ghepNoi_@cauHoi.Id" class="dong dong_@(i + 1)">
+            <div id="dapAn-cot-a_@(cauHoi.Id)_dong_@(i + 1)" class="cot cot-a dapan-@ABCD[i] sign-right @(lstDapAnCuaHocSinh.Count>0?lstDapAnCuaHocSinh[i].Item2==true?"connected":"":"")"  data-vitri-dong="dong_@(i + 1)" data-quizId="@cauHoi.Id">
+                <div class="textDapAn">
+                    @Html.Raw(vluA)
+                </div>
+            </div>
+            @*<div class="cot-b-container">*@
+                <div id="dapAn-cot-b_@(cauHoi.Id)_dong_@(i + 1)" class="cot cot-b dapan-@EFGH[i] chevron-right @(lstDapAnCuaHocSinh.Count>0?lstDapAnCuaHocSinh[i].Item2==true?"connected":"":"")" name="luachon-@cauHoi.Id" data-vitri-dong="dong_@(i + 1)" data-quizId="@cauHoi.Id" data-connect-with="" draggable="true">
+                    <div class="textDapAn">
+                        @Html.Raw(vluB)
+                    </div>
+                </div>
+            @*</div>*@
+        </div>
+    }
+</div>
+<div class="d-none question question_@cauHoi.Id ghepnoi mobile">
+    <span>
+        @Html.Raw(_select)
+    </span>
+</div>
+<script>
+    // Cách sử dụng
+    const ghepNoi_@cauHoi.Id = new GhepNoi(@cauHoi.Id);
+</script>

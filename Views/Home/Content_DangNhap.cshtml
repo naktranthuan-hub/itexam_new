@@ -1,18 +1,4 @@
-﻿@Scripts.Render(new NameOfBundles().jsBundle)
-
-<!--Link tới file js của DevExtreme-->
-@Scripts.Render(new NameOfBundles().jsDevCustom)
-@*<script src="~/Scripts/dx.custom_index.js"></script>*@
-@Scripts.Render(new NameOfBundles().jsDev)
-@*<script src="~/Scripts/aspnet/dx.aspnet.data.js"></script>
-    <script src="~/Scripts/aspnet/dx.aspnet.mvc.js"></script>*@
-@Styles.Render(new NameOfBundles().cssDev)
-@*<link href="~/Content/dx.light.css" rel="stylesheet" />*@
-<style>
-    .dx-texteditor-container {
-        height: unset;
-    }
-</style>
+﻿
 <div class="modal fade" id="container_DangNhap" tabindex="-1" role="dialog" aria-hidden="true">
     <div class="modal-dialog modal-lg" role="document">
         <div class="modal-content">
@@ -24,7 +10,7 @@
             </div>
             <div class="modal-footer">
                 <div class="grpButton_DangNhap">
-                    <button id="btnQuenMatKhau" type="button" onclick="" class="btn btn-outline-primary">Quên mật khẩu</button>
+                    <button id="btnQuenMatKhau" type="button" onclick="onClick_QuenMatKhau()" class="btn btn-outline-primary">Quên mật khẩu</button>
                     <button id="btnDangNhap" onclick="onClick_DoSignIn()" class="btn btn-outline-success">
                         <span class="loading-spinnder spinner-border spinner-border-sm text-light d-none" role="status">
                             <span class="sr-only">
@@ -32,25 +18,69 @@
                         </span>
                         Đăng nhập
                     </button>
-                    <button type="button" onclick='$("#container_DangNhap").modal("hide")' class="btn btn-outline-danger" data-dismiss="modal">Đóng</button>
+                    <button type="button" name="btnDong" onclick='$("#container_DangNhap").modal("hide")' class="btn btn-outline-danger" data-bs-dismiss="modal">Đóng</button>
                 </div>
             </div>
         </div>
     </div>
 </div>
+<style>
+    .swal2-html-container {
+        margin: -5px;
+    }
+
+    form#frmDangNhap .dx-lookup-field, form#frmDangNhap input {
+        color: black;
+        border: rgb(3, 164, 237) solid 1px;
+    }
+</style>
 <!--Script xử lý cho homepage-->
 <script>
     var daDangNhap = JSON.parse('@(AuthHelper.GetLoggedInUserInfo()!=null)'.toLowerCase());
     var autoPopupLogin = JSON.parse('@(TempData["AutoPopupLogin"]==null?false: TempData["AutoPopupLogin"])'.toLowerCase());
-    var autoLogin = JSON.parse('@(Model == null?false: Model)'.toLowerCase());;
+        //popup ===============================================HỘI THI=============================
+    const showPopup = () => {
+        if (typeof configPopup !== 'undefined' && configPopup.home.show)
+            Swal.fire({
+                html: "<h4>BÀI KIỂM TRA GIỮA KỲ LỚP 9</h4><br/><h2 style=\"color:red\">MÔN GIÁO DỤC ĐỊA PHƯƠNG<h2>",
+                //imageUrl: "../Images_Store/2-01.jpg",
+                showCancelButton: true,
+                showConfirmButton: true,
+                allowOutsideClick: false,
+                confirmButtonText: "Vào thi",
+                cancelButtonText: "Đóng",
+                padding: "2em",
+                confirmButtonColor: "#3085d6",
+                cancelButtonColor: "#d33",
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    window.location.href = "http://itexam.id.vn/dskythi";
+                }
+            });
+
+    };
+
     $(document).ready(function () {
-        if (autoPopupLogin == true || autoLogin==true) {
+        if (autoPopupLogin == true) {
             onClick_DangNhap();
         }
         $('#vaothi a').contents().filter(function () {
             return this.nodeType === 3;
         }).first().replaceWith('Đăng nhập');
+
+        showPopup();
     })
+    // Tạo mã ngẫu nhiên (ví dụ)
+    function generateRandomCode(length) {
+        const characters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+        let result = '';
+        for (let i = 0; i < length; i++) {
+            result += characters.charAt(Math.floor(Math.random() * characters.length));
+        }
+        return result;
+    }
+
+
     function onClick_DoSignIn() {
         var frmData =$("#frmDangNhap").serialize();
             $.ajax({
@@ -69,13 +99,18 @@
                     $("#container_DangNhap").modal('hide');
                     daDangNhap = true;
                     window.location.href = "/dskythi";
+                    const randomCode = generateRandomCode(10);
+                    localStorage.setItem('userCode', randomCode);
+                    localStorage.setItem('questionCount', 0);
+                    localStorage.setItem(randomCode, new Date());
                 }
             }
         });
     }
+
     //Click nút vào thi Đăng nhập để hiển thị popup Đăng nhập
     function onClick_DangNhap() {
-        if (daDangNhap != true || autoPopupLogin == true || autoLogin==true) {
+        if (daDangNhap != true || autoPopupLogin==true) {
             $.ajax({
                 url: "@Url.Action("getNoiDungPopupDangNhap", "TaiKhoan")",
                 data: { model: null },
@@ -95,52 +130,63 @@
     }
     function onClick_QuenMatKhau() {
         $(".dx-overlay-wrapper.dx-popup-wrapper.dx-overlay-modal").css('z-index', 101);
+        $("button[name='btnDong']").trigger("click");
         Swal.fire({
-            icon: "question",
-            title: "Bạn đã chọn đầy đủ thông tin?",
-            showDenyButton: true,
-            confirmButtonText: 'Đầy đủ',
-            denyButtonText: 'Chưa!!!',
-        }).then((result)=>{
-            if (result.isConfirmed)
-                Swal.fire({
-                    title: 'Nhập địa chỉ email vào đây!!!',
-                    input: 'text',
-                    inputAttributes: {
-                        autocapitalize: 'off'
-                    },
-                    showCancelButton: true,
-                    confirmButtonText: 'Email reset Password',
-                    showLoaderOnConfirm: true,
-                    allowOutsideClick: false,
-                    preConfirm: (email) => {
-                        var url = "@Url.Action("ResetPassword")";@*//@Request.Url.Scheme://@Request.Url.Host*@
-                        var lop = getLop();
-                        var hoten = getHocSinh();
-                        url = url + `?email=${email}&lop=${lop}&hoten=${hoten}`;
-                        return fetch(url)
-                            .then(response => {
-                               return response.json()
-                                    .then((resp) => {
-                                        if (resp != "OK") {
-                                            throw new Error(resp);
-                                        }
-                                        else return resp;
-                                    })
-                                    .catch(error => {
-                                    Swal.showValidationMessage(
-                                        `${error}`
-                                    )
-                                    })
-                            })
-                    },
+            title: 'Nhập đầy đủ thông tin',
+            html: `
+                    <input id="lop" class="swal2-input" placeholder="Nhập lớp" required data-validate-message="Bạn không được bỏ trong lớp">
+                    <input id="hoten" class="swal2-input" placeholder="Nhập họ và tên" required data-validate-message="Bạn không được bỏ trong họ và tên">
+                    <input id="email" class="swal2-input" placeholder="Nhập email" type="email"
+                        required data-validate-message="Email trống hoặc không hợp lệ">
+                  `,
+            showCancelButton: true,
+            cancelButtonText: 'Hủy',
+            confirmButtonText: 'Lấy mật khẩu',
+            showLoaderOnConfirm: true,
+            allowOutsideClick: () => !Swal.isLoading(),
+            preConfirm: async () => {
+                Swal.disableButtons();
+                const lopInput = Swal.getPopup().querySelector('#lop');
+                const hotenInput = Swal.getPopup().querySelector('#hoten');
+                const emailInput = Swal.getPopup().querySelector('#email');
 
-                }).then((result) => {
-                    if (result.isConfirmed) {
-                        Swal.fire("","Hãy kiểm tra email để khởi tạo lại mật khẩu","success")
+                if (!checkValidate(lopInput) || !checkValidate(hotenInput) || !checkValidate(emailInput)) return false;
+                try {
+                    var url = "@Url.Action("ResetPassword","TaiKhoan")";
+                    const lop = lopInput.value;
+                    const hoten = hotenInput.value;
+                    const email = emailInput.value;
+                    url = url + `?email=${email}&lop=${lop}&hoten=${hoten}`;
+                    const response = await fetch(url);
+                    if (!response.ok) {
+                        return Swal.showValidationMessage(`
+                          ${JSON.stringify(await response.json())}
+                        `);
                     }
+                    return response.json();
+                }
+                catch (error) {
+                    Swal.showValidationMessage(`
+                        Request failed: ${error}
+                    `);
+                };
+            },
+
+        }).then((result) => {
+            if (result.isConfirmed) {
+                Swal.fire({
+                    title: "Kiểm tra email để thay đổi lại mật khẩu!",
+                    icon: 'success'
                 })
+            }
         })
+    }
+    function checkValidate(input) {
+        if (!input.value || !input.checkValidity()) {
+            Swal.showValidationMessage(input.dataset.validateMessage);
+            return false;
+        }
+        return true;
     }
     function getFormInstance() {
         return $("#dxfrmDangNhap").dxForm("instance");
@@ -162,12 +208,12 @@
         return items.map(x => x.items[0]);
     }
     function reloadKhoi() {//load lại dữ liệu của CBO
-        $("#cboKhoi").dxLookup("getDataSource").reload();
+        $("#cboKhoi").dxSelectBox("getDataSource").reload();
     }
     function reloadLop() {
-        $("#cboLop").dxLookup("getDataSource").reload();
+        $("#cboLop").dxSelectBox("getDataSource").reload();
     }
     function reloadHocSinh() {
-        $("#cboHocSinh").dxLookup("getDataSource").reload();
+        $("#cboHocSinh").dxSelectBox("getDataSource").reload();
     }
 </script>

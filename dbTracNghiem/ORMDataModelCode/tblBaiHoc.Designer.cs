@@ -95,11 +95,20 @@ namespace TracNghiemHocSinh.dbTracNghiem
             get { return fViews; }
             set { SetPropertyValue<int>(nameof(Views), ref fViews, value); }
         }
-        int fKhoi;
-        public int Khoi
+        tblKhoi fKhoiId;
+        [Association(@"tblBaiHocReferencestblKhoi")]
+        public tblKhoi KhoiId
         {
-            get { return fKhoi; }
-            set { SetPropertyValue<int>(nameof(Khoi), ref fKhoi, value); }
+            get { return fKhoiId; }
+            set { SetPropertyValue<tblKhoi>(nameof(KhoiId), ref fKhoiId, value); }
+        }
+        string fMaMonHoc;
+        [Size(10)]
+        [ColumnDbDefaultValue("(N'tin')")]
+        public string MaMonHoc
+        {
+            get { return fMaMonHoc; }
+            set { SetPropertyValue<string>(nameof(MaMonHoc), ref fMaMonHoc, value); }
         }
     }
 

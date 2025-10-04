@@ -54,7 +54,8 @@ body {
     width: 100px;
     background: #fff;
     margin: 1px;
-    clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+    /*clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);*/
+    clip-path:circle();
     transition: 2s;
 }
 
@@ -93,7 +94,6 @@ body {
     .section .signin {
         position: absolute;
         width: 400px;
-        
         z-index: 1000;
         display: flex;
         justify-content: center;

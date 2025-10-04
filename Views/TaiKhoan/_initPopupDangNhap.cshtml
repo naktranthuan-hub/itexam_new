@@ -10,7 +10,7 @@
                                                 .ContentTemplate(new TemplateName("contentPopup_DangNhap"))
                                                 .Visible(false)
                                                 .DragEnabled(false)
-                                                .CloseOnOutsideClick(false)
+                                                .HideOnOutsideClick(false)
                                                 .Position(PositionAlignment.RightTop)
 )
 
@@ -25,93 +25,3 @@
     </div>
 
 }
-
-<script>
-    function onClick_QuenMatKhau() {
-        $(".dx-overlay-wrapper.dx-popup-wrapper.dx-overlay-modal").css('z-index', 101);
-        Swal.fire({
-            icon: "question",
-            title: "Bạn đã chọn đầy đủ thông tin?",
-            showDenyButton: true,
-            confirmButtonText: 'Đầy đủ',
-            denyButtonText: 'Chưa!!!',
-        }).then((result)=>{
-            if (result.isConfirmed)
-                Swal.fire({
-                    title: 'Nhập địa chỉ email vào đây!!!',
-                    input: 'text',
-                    inputAttributes: {
-                        autocapitalize: 'off'
-                    },
-                    showCancelButton: true,
-                    confirmButtonText: 'Email reset Password',
-                    showLoaderOnConfirm: true,
-                    allowOutsideClick: false,
-                    preConfirm: (email) => {
-                        var url = "@Url.Action("ResetPassword")";@*//@Request.Url.Scheme://@Request.Url.Host*@
-                        var lop = getLop();
-                        var hoten = getHocSinh();
-                        url = url + `?email=${email}&lop=${lop}&hoten=${hoten}`;
-                        return fetch(url)
-                            .then(response => {
-                               return response.json()
-                                    .then((resp) => {
-                                        if (resp != "OK") {
-                                            throw new Error(resp);
-                                        }
-                                        else return resp;
-                                    })
-                                    .catch(error => {
-                                    Swal.showValidationMessage(
-                                        `${error}`
-                                    )
-                                    })
-                            })
-                    },
-
-                }).then((result) => {
-                    if (result.isConfirmed) {
-                        Swal.fire("","Hãy kiểm tra email để khởi tạo lại mật khẩu","success")
-                    }
-                })
-        })
-    }
-    function getFormInstance() {
-        return $("#frmDangNhap").dxForm("instance");
-    }
-    function getMaTruong() {
-        return getFormInstance().option('formData').MaTruong;
-        //return "nak";
-    }
-    function getKhoi() {
-        return getFormInstance().option('formData').Khoi;
-    }
-    function getLop() {
-        return getFormInstance().option('formData').Lop;
-    }
-    function getPopupInstance() {
-        return $("#popup_DangNhap").dxPopup("instance");
-    }
-    function getHocSinh() {
-        return getFormInstance().option('formData').HoTen;
-    }
-    function openPopupDangNhap() {
-        getPopupInstance().show();
-    }
-    function onClick_Huy() {
-        getPopupInstance().hide();
-        //$('#frmDangNhap').dxForm('resetValues')
-    }
-    function setItem(items) {
-        return items.map(x => x.items[0]);
-    }
-    function reloadKhoi() {//load lại dữ liệu của CBO
-        $("#cboKhoi").dxLookup("getDataSource").reload();
-    }
-    function reloadLop() {
-        $("#cboLop").dxLookup("getDataSource").reload();
-    }
-    function reloadHocSinh() {
-        $("#cboHocSinh").dxLookup("getDataSource").reload();
-    }
-</script>

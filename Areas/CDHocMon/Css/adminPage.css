@@ -1,0 +1,159 @@
+﻿@font-face {
+    font-family: 'Font Awesome 6 Pro';
+    font-style: normal;
+    font-weight: 400;
+    font-display: block;
+    src: url("../../../../webfonts/fa-regular-400.woff2") format("woff2"), url("../../../../webfonts/fa-regular-400.ttf") format("truetype");
+}
+.top-toolbar{
+    display:flex;
+}
+.top-toolbar > .item {
+    flex: 1;
+    margin-right: 5px;
+}
+.top-toolbar > .item > .item-btn {
+    display: flex;
+}
+.top-toolbar > .item > .item-btn > .btn {
+    margin-right:5px;
+}
+/**Điều chỉnh top toolbar sang dạng cột*/
+@media(max-width:768px)
+{
+    .top-toolbar{
+        flex-direction:column;
+    }
+    .top-toolbar > .item > .item-btn{
+        flex-direction:column;
+    }
+    .top-toolbar > .item > .item-btn > .btn {
+        margin-bottom: 5px;
+    }
+    .bangdiem.d-none{
+        display:block !important;
+    }
+}
+
+@media(min-width:1000px) and (min-height:530px) {
+    #dvContainer{
+         max-height:484px;   
+    }
+    #dxGridCauHoi{
+        max-height:550px;
+    }
+    #gridKyKT{
+        max-height:559px;
+    }
+    #dxGridHocSinh{
+        max-height:559px;
+    }
+    .bangdiem.btn {
+        /* color:red; */
+        height: 36px;
+        padding: 2px;
+    }
+}
+@media(min-width:1000px) and (min-height:600px) {
+    #dvContainer, #dxGridHocSinh, #dxGridCauHoi, #gridKyKT {
+        max-height: 579px;
+    }
+    .bangdiem.btn {
+        /* color:red; */
+        height: 36px;
+        padding: 2px;
+    }
+}
+@media(min-width:1300px) and (min-height:600px) {
+    #dvContainer, #dxGridHocSinh, #dxGridCauHoi, #gridKyKT {
+        max-height: 800px;
+    }
+
+    .bangdiem.btn {
+        /* color:red; */
+        height: 36px;
+        padding: 2px;
+    }
+}
+@media(max-width:450px){
+    .dx-button-has-text .dx-button-text{
+        display:none;
+    }
+    .dx-button-has-icon .dx-icon{
+        margin-right:unset !important;
+    }
+}
+.modal-content img {
+    max-width: 766px;
+    max-height: 531px;
+    margin-left: auto;
+    margin-right: auto;
+}
+input:disabled {
+    background-color: #efd7d7;
+}
+.popup_phanloai input[type=checkbox] {
+    border: solid 2px red;
+    margin-left: 10px;
+    position: absolute;
+    right: 9000px;
+}
+.popup_phanloai label {
+    position: relative;
+    cursor: pointer;
+    color: #000000;
+    font-size: 20px;
+    width:70%;
+    text-align:left;
+}
+.popup_phanloai input[type=number] {
+    width: 25%;
+    right: 5%;
+    position: absolute;
+    margin-top: 2px;
+}
+
+/*Custom checkboxes style*/
+    .popup_phanloai input[type="checkbox"] + .popup_phanloai_label:before {
+        content: "\f0c8";
+        font-family: "Font Awesome 6 Pro";
+        speak: none;
+        font-style: normal;
+        font-weight: normal;
+        font-variant: normal;
+        text-transform: none;
+        line-height: 1;
+        -webkit-font-smoothing: antialiased;
+        width: 1em;
+        display: inline-block;
+        margin-right: 5px;
+    }
+
+    .popup_phanloai input[type="checkbox"]:checked + .popup_phanloai_label:before {
+        content: "\f4c8";
+        font-family: "Font Awesome 6 Pro";
+        color: royalblue;
+        font-weight: bolder;
+        animation: effect 250ms ease-in;
+    }
+/*Spin loading*/
+/* Add a CSS class to style the loading panel*/
+.loading {
+    border: 8px solid #f3f3f3;
+    border-top: 8px solid #3498db;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    animation: spin 2s linear infinite;
+    margin-left: 45%;
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}

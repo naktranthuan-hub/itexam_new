@@ -92,8 +92,17 @@ namespace TracNghiemHocSinh.dbTracNghiem
             get { return fEmail; }
             set { SetPropertyValue<string>(nameof(Email), ref fEmail, value); }
         }
+        long fGamePoint;
+        [ColumnDbDefaultValue("((1))")]
+        public long GamePoint
+        {
+            get { return fGamePoint; }
+            set { SetPropertyValue<long>(nameof(GamePoint), ref fGamePoint, value); }
+        }
         [Association(@"tblBangDiemReferencestblHocSinh")]
         public XPCollection<tblBangDiem> tblBangDiems { get { return GetCollection<tblBangDiem>(nameof(tblBangDiems)); } }
+        [Association(@"tblConversationsReferencestblHocSinh")]
+        public XPCollection<tblConversations> tblConversationsCollection { get { return GetCollection<tblConversations>(nameof(tblConversationsCollection)); } }
     }
 
 }

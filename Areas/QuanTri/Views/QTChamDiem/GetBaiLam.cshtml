@@ -1,26 +1,27 @@
 ﻿@model List<TracNghiemHocSinh.Areas.QuanTri.Controllers.BaiLamTuLuanModel>
-@(Html.DevExtreme().DataGrid<TracNghiemHocSinh.Areas.QuanTri.Controllers.BaiLamTuLuanModel>()
-    .ID("gridBangDiem")
-    .DataSource(Model)
-    .Columns(columns => {
 
-    columns.AddFor(m => m.Id).Caption("Mã học sinh").Width("5%").Visible(false);
-    columns.AddFor(m => m.MaBangDiem).CustomizeText("customText").Width("5%");
-        columns.AddFor(m => m.Lop).Width("5%");
-        columns.AddFor(m => m.STTTrongLop).Width("5%");
+@(Html.DevExtreme().DataGrid<TracNghiemHocSinh.Areas.QuanTri.Controllers.BaiLamTuLuanModel>()
+.ID("gridBangDiem")
+.DataSource(Model)
+.Columns(columns => {
+
+        columns.AddFor(m => m.Id).Caption("Mã học sinh").Visible(false);
+        columns.AddFor(m => m.MaBangDiem).CustomizeText("customText").Visible(false);
+        columns.AddFor(m => m.Lop).Visible(false);
+        columns.AddFor(m => m.STTTrongLop).Width("5%").Caption("STT");
         columns.AddFor(m => m.HoTen).Width("15%");
         columns.AddFor(m => m.NoiDung).Width("40%").EncodeHtml(false);
-        columns.AddFor(m => m.DapAnHocSinhChon).EncodeHtml(false).Width("10%")
-                .CellTemplate(@<text>
+        columns.AddFor(m => m.DapAnHocSinhChon).EncodeHtml(false).Width("15%")
+                    .CellTemplate(@<text>
                             @*<a href="#"> <%- data.DapAnHocSinhChon %></a>*@
                             <% if (data.DapAnHocSinhChon !="@@@@Chưa trả lời") { %>
-                                <a style="color:blue;text-decoration:underline;cursor:pointer"><%- data.DapAnHocSinhChon %></a>
+                                <a style="color:blue;text-decoration:underline;cursor:pointer;user-select:none">Click để mở bài làm</a>
                             <% } else { %>
-
+                                   <span style="color:red;cursor:pointer">Chưa trả lời</span>
                             <% } %>
                     </text>);
-        columns.AddFor(m => m.DiemChiTiet).Width("7.5%").CustomizeText("customText");
-        columns.AddFor(m => m.Diem).Caption("Điểm tổng").Width("7.5%").CellTemplate(@<text>
+        columns.AddFor(m => m.DiemChiTiet).Width("15%").CustomizeText("customText");
+        columns.AddFor(m => m.Diem).Caption("Điểm tổng toàn bài").Width("15%").CellTemplate(@<text>
                     <% if (data.Diem == -1){ %>
                             Chưa nộp bài
                     <% } else { %>
@@ -39,50 +40,17 @@
     .Width("100%")
     .OnCellClick("onCellClick")
     )
-<div id="poupContainer">
 
+<div id="popup_ChiTietBaiLam" class="modal show fade" aria-hidden="true" data-keyboard="true">
+    <div class="modal-dialog modal-fullscreen">
+        <div class="modal-content rainbow">
+            <div class="modal-body">
+                <div class="d-flex d-flex align-items-center" style="padding: 20% 0px 0px 35%;overflow: hidden;">
+                    @*<h1><span class="d-inline-flex align-items-center">Đang lấy dữ liệu</span></h1>
+                        <div class="spinner-border text-primary" role="status"></div>*@
+                    <h2 class="display-4">Đang lấy dữ liệu <i class="fa fa-sync fa-spin"></i></h2>
+                </div>
+            </div>
+        </div>
+    </div>
 </div>
-
-<script>
-    var rowData, rowIndex;
-    function cellTemplateMaBangDiem(container, options) {
-        var cellData = options.data.MaBangDiem;
-        var prevRowData = options.rowIndex > 0 ? options.component.getRowData(options.rowIndex - 1) : null;
-        if (prevRowData && prevRowData.column1 === cellData) {
-            options.rowSpan = 2;
-        }
-        else {
-            options.rowSpan = 1;
-            $("<div>")
-                .text(cellData)
-                .appendTo(container);
-        }
-    }
-    function customText(e) {
-        return (e.valueText || "Chưa có");
-    }
-    function gridInstance() {
-        return $("#gridBangDiem").dxDataGrid("instance");
-    }
-    function onCellClick(e) {
-        if (e.column.dataField === "DapAnHocSinhChon" && e.value != "@@@@Chưa trả lời") {
-            // Do something when a cell in the "Name" column is double-clicked
-            console.log("Cell double-clicked: " + e.data.ChiTietId);
-            rowData = e.data;
-            rowIndex = e.rowIndex;
-            $.ajax({
-                url: "@Url.Action("GetChiTietBaiLam")",
-                method: "POST",
-                data: { chiTietId: e.data.ChiTietId },
-                success: function (data) {
-                    $("#poupContainer").html(data);
-                    $("#popup_ChiTietBaiLam").modal("show");
-                }
-            })
-        }
-        else {
-            console.log("Chưa trả lời");
-        }
-    }
-
-</script>

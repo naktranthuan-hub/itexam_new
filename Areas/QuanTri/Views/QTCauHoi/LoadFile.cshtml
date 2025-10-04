@@ -1,0 +1,32 @@
+﻿@model List<TracNghiemHocSinh.Controllers.CauHoiViewModel>
+@(Html.DevExtreme().DataGrid<TracNghiemHocSinh.Controllers.CauHoiViewModel>()
+    .ID("dxGridCauHoi")
+    .Width("100%")
+    .Height("100%")
+    .DataSource(Model, new[] {"Id"})
+    .RemoteOperations(true)
+    .RowAlternationEnabled(true)
+    .ShowRowLines(true)
+    .ColumnChooser(c=>c.Enabled(true).Title("Các cột ẩn").Mode(GridColumnChooserMode.Select))
+    .Summary(sm => sm.TotalItems(i => i.AddFor(x => x.NoiDung).DisplayFormat("Tổng:{0}").SummaryType(SummaryType.Count)))
+    .Columns(columns => {
+
+        columns.AddFor(m => m.Id).ShowInColumnChooser(false).Visible(false);
+        columns.AddFor(m => m.NoiDung).Caption("Nội dung").Width(250).MinWidth(150);
+        columns.AddFor(m => m.TraLoi1).Caption("Trả lời 1").Width(190).MinWidth(100);
+        columns.AddFor(m => m.TraLoi2).Caption("Trả lời 2").Width(190).MinWidth(100);
+        columns.AddFor(m => m.TraLoi3).Caption("Trả lời 3").Width(190).MinWidth(100);
+        columns.AddFor(m => m.TraLoi4).Caption("Trả lời 4").Width(190).MinWidth(100);
+        columns.AddFor(m => m.TraLoi5).Caption("Trả lời 5").ShowInColumnChooser(true).Visible(false).Width(190).MinWidth(100);
+        columns.AddFor(m => m.TraLoi6).Caption("Trả lời 6").ShowInColumnChooser(true).Visible(false).Width(190).MinWidth(100);
+        columns.AddFor(m => m.TraLoi7).Caption("Trả lời 7").ShowInColumnChooser(true).Visible(false).Width(190).MinWidth(100);
+        columns.AddFor(m => m.TraLoi8).Caption("Trả lời 8").ShowInColumnChooser(true).Visible(false).Width(190).MinWidth(100);
+        columns.AddFor(m => m.DapAn).Caption("Đáp án").Width(70).MinWidth(70);
+        columns.AddFor(m => m.quizType).Caption("Loại câu hỏi").Lookup(l => l.DataSource(d => d.Array().Data(new JS("_quizTypeLookup")).Key("value"))
+                                        .ValueExpr("value").DisplayExpr("text")).RenderAsync(true).Width(150).MinWidth(50);
+    })
+    .Scrolling(s => s.Mode(GridScrollingMode.Virtual).ShowScrollbar(ShowScrollbarMode.Always))
+    //.Paging(p => p.Enabled(true))
+    //.Pager(p=>p.AllowedPageSizes(new JS("[5,10,15]")).Visible(true))
+    .FilterRow(f => f.Visible(true))
+)

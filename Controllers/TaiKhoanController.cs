@@ -1,11 +1,8 @@
 ﻿using DevExpress.Xpo;
 using Newtonsoft.Json;
 using System;
-using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Linq;
-using System.Net.Http.Formatting;
-using System.Web;
 using System.Web.Mvc;
 using TracNghiemHocSinh.dbTracNghiem;
 
@@ -13,27 +10,28 @@ namespace TracNghiemHocSinh.Controllers
 {
     public class hocSinhResetPassword
     {
-        [Display(Name ="Lớp")]
+        [Display(Name = "Lớp")]
         public string lop { get; set; }
-        [Display(Name ="Mật khẩu")]
-        [Required(ErrorMessage ="Không được bỏ trống mật khẩu")]
+        [Display(Name = "Mật khẩu")]
+        [Required(ErrorMessage = "Không được bỏ trống mật khẩu")]
         public string password { get; set; }
         [Display(Name = "Nhập lại mật khẩu")]
         [Required(ErrorMessage = "Không được bỏ trống nhập lại mật khẩu")]
-        [MinLength(8,ErrorMessage ="Mật khẩu ít nhất 8 ký tự")]
+        [MinLength(8, ErrorMessage = "Mật khẩu ít nhất 8 ký tự")]
         public string confirmPassword { get; set; }
-        [Display(Name ="Email")]
+        [Display(Name = "Email")]
         public string email { get; set; }
-        [Display(Name ="Họ tên")]
+        [Display(Name = "Họ tên")]
         public string hoten { get; set; }
+        public string oldPassword { get; set; }
     }
     public class TaiKhoanController : Controller
     {
         // GET: TaiKhoan
         public ActionResult getNoiDungPopupDangNhap(HocSinhViewModel model)
         {
-            if(model == null) model = new HocSinhViewModel();
-            return PartialView("_NoiDungPopupDangNhap",model);
+            if (model == null) model = new HocSinhViewModel();
+            return PartialView("_NoiDungPopupDangNhap", model);
         }
         public ActionResult initPopupDangNhap()
         {
@@ -43,7 +41,7 @@ namespace TracNghiemHocSinh.Controllers
         [Route("TaiKhoanDN")]
         [AllowAnonymous]
         [HttpGet]
-        public ActionResult DangNhap(string returnUrl,bool? AutoPopupLogin)
+        public ActionResult DangNhap(string returnUrl, bool? AutoPopupLogin)
         {
             TempData["AutoPopupLogin"] = AutoPopupLogin;
             return RedirectToAction("Index", "Home");
@@ -80,7 +78,7 @@ namespace TracNghiemHocSinh.Controllers
             return RedirectToAction("Index", "Home");
         }
         [AllowAnonymous]
-        public ActionResult ResetPassword(string email, string lop, string hoten,bool doReset=false)
+        public ActionResult ResetPassword(string email, string lop, string hoten, bool doReset = false)
         {
             using (UnitOfWork unit = new UnitOfWork())
             {
@@ -95,7 +93,7 @@ namespace TracNghiemHocSinh.Controllers
                     if (!doReset)
                     {
                         string strMessage = "Hãy nhấp vào link bên dưới để được khởi tạo lại mật khẩu </br>";
-                        string url = $"{Request.Url}&doReset=true";
+                        string url = $"{Request.Url}&oldPassword={hocSinh.MatKhau.Encrypt()}&doReset=true";
                         strMessage += $"<a href=\"{url}\">Nhấp vào đây</a>";
                         if (EmailProcess.SendEmail(email, hoten, "Reset mật khẩu", strMessage) == true)
                         {
@@ -111,15 +109,15 @@ namespace TracNghiemHocSinh.Controllers
                     else
                     {
                         Response.StatusCode = (Int32)System.Net.HttpStatusCode.OK;
-                        return RedirectToAction("ResetPasswordView",new hocSinhResetPassword()
+                        return RedirectToAction("ResetPasswordView", new hocSinhResetPassword()
                         {
                             email = email,
                             hoten = hoten,
                             lop = lop,
-                            //password="@",
+                            oldPassword = hocSinh.MatKhau.Encrypt(),
                             //confirmPassword="@"
                         });
-                    }    
+                    }
                 }
             }
         }
@@ -137,15 +135,24 @@ namespace TracNghiemHocSinh.Controllers
         [HttpPost]
         public ActionResult DoResetPassword(hocSinhResetPassword model)
         {
-            if (model.password != model.confirmPassword) ModelState.AddModelError("confirmPassword","Nhập lại không khớp");
+            if (model.password != model.confirmPassword) ModelState.AddModelError("confirmPassword", "Nhập lại không khớp");
             if (!ModelState.IsValid)
             {
-                return View("ResetPasswordView",model);
+                return View("ResetPasswordView", model);
             }
-            using(UnitOfWork unit = new UnitOfWork())
+            using (UnitOfWork unit = new UnitOfWork())
             {
                 tblHocSinh hocSinh = unit.Query<tblHocSinh>().Where(x => x.Lop == model.lop && x.HoTen == model.hoten && x.Email == model.email).FirstOrDefault();
-                if (hocSinh == null) return View("Error");
+                if (hocSinh == null)
+                {
+                    ModelState.AddModelError("hoten", "Thông tin học sinh không tìm thấy");
+                    return View("ResetPasswordView", model);
+                }
+                if (hocSinh.MatKhau.Encrypt() != model.oldPassword)
+                {
+                    ModelState.AddModelError("hoten", "Có vấn đề với link từ email");
+                    return View("ResetPasswordView", model);
+                }
                 else hocSinh.MatKhau = model.password;
                 unit.Save(hocSinh);
                 unit.CommitChanges();

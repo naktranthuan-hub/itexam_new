@@ -764,7 +764,7 @@ html, body {
     background-repeat: no-repeat;
     background-position: center center;
     background-size: cover;
-    padding: 226px 0px 120px;
+    padding: 226px 0px 40px;
     position: relative;
     overflow: hidden;
 }
@@ -873,7 +873,7 @@ html, body {
     background-repeat: no-repeat;
     background-position: center center;
     background-size: cover;
-    padding: 140px 0px 120px;
+    padding: 40px 0px 120px;
 }
 
 .about-us .left-image {
@@ -892,6 +892,7 @@ html, body {
 .about-us .services .item .icon img {
     margin: 10px;
     top: 10px;
+    padding:25px;
 }
 
 .about-us .services .item h4 {

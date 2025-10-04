@@ -1,0 +1,33 @@
+﻿@using TracNghiemHocSinh.Controllers
+@model CauHoi_KyThi
+@{
+    CauHoiViewModel cauHoi = (CauHoiViewModel)Model.cauHoi;
+    ThongTinKyThiv3 thongTin = Model.kyThiv3;
+    if (thongTin.TronTL == true)
+    {
+        cauHoi = cauHoi.TronTraLoi();
+    }
+    cauHoi.DapAnHocSinhChon = cauHoi.DapAnHocSinhChon.Right(-1);
+    List<string> lstDapAnDaChon = cauHoi.DapAnHocSinhChon.Split('╥').ToList();
+}
+<div class="custom-checkbox">
+    @{
+        // Tạo mảng chứa các đáp án
+        var answers = new[] { cauHoi.TraLoi1, cauHoi.TraLoi2, cauHoi.TraLoi3, cauHoi.TraLoi4, cauHoi.TraLoi5, cauHoi.TraLoi6, cauHoi.TraLoi7, cauHoi.TraLoi8 };
+        var answerLabels = new[] { "A", "B", "C", "D", "E", "F", "G", "H" };
+        int i = 0;
+    }
+    @foreach (string answer in answers)
+    {
+        var inputId = string.Format("TraLoi{0}_{1}", answerLabels[i++], cauHoi.Id);
+        if (answer != null)
+        {
+            <div class="form-check rounded @(lstDapAnDaChon.Contains(answer)?"checked":"")">
+                <input class="form-check-input" @(lstDapAnDaChon.Contains(answer)?"checked":"") type="checkbox" quizId="@cauHoi.Id" name="luachon-@cauHoi.Id" id="@inputId" value="@answer" onclick="nhieuLuaChon.onChange(this)" />
+                <label class="form-check-label col-12" for="@inputId">
+                    @answer
+                </label>
+            </div>
+        }
+    }
+</div>

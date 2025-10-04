@@ -7,6 +7,7 @@
     @(Html.DevExtreme().DataGrid<TracNghiemHocSinh.Controllers.APIQTBaiHocViewModel>()
     .DataSource(ds => ds.WebApi()
         .RouteName("APIQTBaiHocApi")
+        .LoadParams(new { matruong = AuthHelper.GetLoggedInUserInfo().MaTruong} )
         .LoadAction("Get")
         .InsertAction("Post")
         .UpdateAction("Put")
@@ -20,17 +21,18 @@
     .RemoteOperations(true)
     .ShowRowLines(true)
     .Columns(columns => {
-
-        columns.AddFor(m => m.TieuDe).Caption("Tiêu đề");//.Width("35%");
+        columns.AddFor(m => m.ChuDe).Caption("Chủ đề").Width(120);
+        columns.AddFor(m => m.Khoi).Caption("Khối").Width(100);
+        columns.AddFor(m => m.TieuDe).Caption("Tên bài").Width(400);
 
         columns.AddFor(m => m.NoiDung).Visible(false);
 
-        columns.AddFor(m => m.CreateTime).Width("10%").Caption("Ngày tạo");
-        columns.AddFor(m => m.ModifyTime).Width("10%").Caption("Ngày chỉnh sửa");
+        columns.AddFor(m => m.CreateTime).Width(152).Caption("Ngày tạo");
+        columns.AddFor(m => m.ModifyTime).Width(152).Caption("Ngày chỉnh sửa");
 
-        columns.AddFor(m => m.Show).Width("6%");
-        columns.AddFor(m => m.Views).Width("6%");
-        columns.Add().Type(GridCommandColumnType.Buttons).Width("10%")
+        columns.AddFor(m => m.Show).Width(100).Caption("Hiển thị");
+        columns.AddFor(m => m.Views).Width(100).Caption("Lượt xem");
+        columns.Add().Type(GridCommandColumnType.Buttons).Width(100)
         .Buttons(b1 =>
         {
             b1.Add().Hint("Chỉnh sửa/Xem nội dung").Icon("edit").OnClick("onClick_Edit");
@@ -57,10 +59,10 @@
     function onClick_Edit(e) {
         var baihocid = e.row.key;
         var uniqueName = `Update-baihoc-${baihocid}`;
-        var element = window.top.document.getElementById(`panel-${uniqueName}`);
+        var element = top.document.getElementById(`panel-${uniqueName}`);
         console.log(element);
         if (element == null)
-            window.top.iFrameInstance.createTab(`Cập nhật bài học -${baihocid}`, `/quantri/qtbaihoc/create?baihocid=${baihocid}`, uniqueName, true);
+            top.iFrameInstance.createTab(`Cập nhật bài học -${baihocid}`, `/quantri/qtbaihoc/create?baihocid=${baihocid}`, uniqueName, true);
         else
             top.iFrameInstance.switchTab(`#tab-${uniqueName}`, false);
     }
@@ -72,8 +74,8 @@
             showCancelButton: true,
             confirmButtonText: "Đồng ý",
             cancelButtonText: "Hủy",
-            confirmButtonColor: "var(--primary)",
-            cancelButtonColor: "var(--danger)",
+            confirmButtonColor: "var(--bs-primary)",
+            cancelButtonColor: "var(--bs-danger)",
         }).then((result) => {
             if (result.isConfirmed) {
                 //Xử lý xóa

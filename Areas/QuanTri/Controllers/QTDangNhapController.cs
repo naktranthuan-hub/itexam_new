@@ -1,6 +1,7 @@
 ﻿using DevExpress.Xpo;
+using Microsoft.Ajax.Utilities;
+using Newtonsoft.Json;
 using System;
-using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Web;
@@ -24,7 +25,7 @@ namespace TracNghiemHocSinh.Areas.QuanTri.Controllers
         [AllowAnonymous]
         public async Task<ActionResult> Index(APIQTGiaoVienViewModel model)
         {
-            if (!ModelState.IsValid)
+            if (model.MatKhau.IsNullOrWhiteSpace() || model.TenTaiKhoan.IsNullOrWhiteSpace() || model.MatKhau.IsNullOrWhiteSpace())
             {
                 return View(model);
             }
@@ -33,8 +34,11 @@ namespace TracNghiemHocSinh.Areas.QuanTri.Controllers
                 if (await AuthHelper.SignInAsyn(model))
                 {
                     HttpCookie cookie = new HttpCookie("User");
+                    string lopDay = JsonConvert.SerializeObject(unit.Query<tblLop>().Where(x => x.TenTaiKhoan.TenTaiKhoan == model.TenTaiKhoan).Select(x => x.Khoi.ToString()).Distinct().ToList());
                     cookie.Values.Add("MaTruong", model.MaTruong);
                     cookie.Values.Add("RoleType", ((ApplicationUser)HttpContext.Session["user"]).RoleType);
+                    cookie.Values.Add("MonHoc", ((ApplicationUser)HttpContext.Session["user"]).MonHoc);
+                    cookie.Values.Add("LopDay", lopDay);
                     cookie.Expires = DateTime.Now.AddHours(24);
                     Response.Cookies.Add(cookie);
                     return RedirectToAction("Index", "QTHome");
@@ -49,7 +53,7 @@ namespace TracNghiemHocSinh.Areas.QuanTri.Controllers
         public JsonResult DangXuat()
         {
             AuthHelper.SignOut();
-            return Json("done",JsonRequestBehavior.AllowGet);
+            return Json("done", JsonRequestBehavior.AllowGet);
         }
         [AllowAnonymous]
         public ActionResult QuenMatKhau()
@@ -69,7 +73,7 @@ namespace TracNghiemHocSinh.Areas.QuanTri.Controllers
                 Available = true,
                 Passcode = EmailProcess.GeneralPassCode(6),
             };
-            
+
             EmailChecker emailChecker = new EmailChecker();
             if (emailChecker.chkEmailExist(email) == EmailChecker.ResultOfEmail.EmailExists)
             {
@@ -81,12 +85,12 @@ namespace TracNghiemHocSinh.Areas.QuanTri.Controllers
             else
             {
                 Response.StatusCode = (Int32)System.Net.HttpStatusCode.NotFound;
-                return Json($"Không tìm thấy địa chỉ email {email}!",JsonRequestBehavior.AllowGet);
+                return Json($"Không tìm thấy địa chỉ email {email}!", JsonRequestBehavior.AllowGet);
             }
-            return Json(id,JsonRequestBehavior.AllowGet);
+            return Json(id, JsonRequestBehavior.AllowGet);
         }
         [HttpGet]
-        public JsonResult CheckPasscode(string id,string code)
+        public JsonResult CheckPasscode(string id, string code)
         {
             tblPasscode passcode = unit.GetObjectByKey<tblPasscode>(id.ToInt32());
             if (passcode == null)
@@ -112,7 +116,7 @@ namespace TracNghiemHocSinh.Areas.QuanTri.Controllers
                     {
                         Response.StatusCode = (Int32)System.Net.HttpStatusCode.NotFound;
                         return Json($"Mật mã <b>{code}</b> bị sai", JsonRequestBehavior.AllowGet);
-                    }    
+                    }
                 }
             }
         }
@@ -138,7 +142,7 @@ namespace TracNghiemHocSinh.Areas.QuanTri.Controllers
             string strSQL = $"Update tblPasscode set Available=0 where Id={idPassCode}";
             unit.ExecuteNonQuery(strSQL);
         }
-        private UnitOfWork unit= new UnitOfWork();
+        private UnitOfWork unit = new UnitOfWork();
         protected override void Dispose(bool disposing)
         {
             if (disposing)

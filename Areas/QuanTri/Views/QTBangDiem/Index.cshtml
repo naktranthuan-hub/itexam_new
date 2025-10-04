@@ -11,8 +11,9 @@
     <link href="~/Content/sweetalert2.min.css" rel="stylesheet" />
     <script src="~/Scripts/sweetalert2.all.min.js"></script>
 }
+
 <div class="container-fluid top-toolbar" style="width:98%; padding: 5px; border-bottom: solid #dddddd 2px">
-    <div class="item">
+    <div hidden class="item">
         <button onclick="onClick_ShowHide(this)" data-value="show" style="width:100%;margin-bottom:5px;" class="bangdiem btn btn-outline-primary fas fa-angle-double-up d-none"></button>
     </div>
     <div class="item item_toggle">
@@ -28,6 +29,9 @@
                         .ValueExpr("Value")
                         .DisplayExpr("Text")
                         .Placeholder("Tất cả")
+                        .Grouped(true)
+                        .DataSourceOptions(x=>x.Group("Khoi"))
+                        .GroupTemplate(@<text>Khối <%- key %></text>)
                         .ShowClearButton(true)
                         )
         </div>
@@ -40,19 +44,25 @@
                             .RouteName("APIQTKyKTApi")
                             .Area("QuanTri")
                             .LoadAction("GetForCauHoi")
-                            .LoadParams(new {maTruong = AuthHelper.GetLoggedInUserInfo().MaTruong})
+                            .LoadParams(new {maTruong = AuthHelper.GetLoggedInUserInfo().MaTruong, lop=new JS("function(){return getLop().option('text');}"), tenTaiKhoan = AuthHelper.GetLoggedInUserInfo().TenTaiKhoan })
                             .Key("Value"))
                         .DropDownOptions(dp=>dp.MinWidth(350))
+                        .Grouped(true)
+                        .DataSourceOptions(x=>x.Group("GroupHocKy"))
+                        .GroupTemplate(@<text>
+                            Group <%- key %>
+                        </text>)
                         .ValueExpr("Value")
                         .DisplayExpr("Text")
+                        .OnFocusIn("reloadData")
                         )
         </div>
     </div>
     <div class="item item_toggle">
         <div class="item-btn">
-            <button style="margin-right:5px;" class="bangdiem btn btn-outline-info" type="button" id="btnLoad">Lấy dữ liệu</button>
-            <button style="margin-right:5px;" class="bangdiem btn btn-outline-info" type="button" id="btnGetAllData">Lấy toàn bộ điểm</button>
-            <button style="margin-right:5px;" class="bangdiem btn btn-outline-info" type="button" id="btnExport">Xuất Excel</button>
+            @Html.DevExtreme().Button().Type(ButtonType.Danger).ElementAttr("class", "bangdiem btn").ID("btnLoad").Icon("exportselected").Text("Lấy dữ liệu")
+            @Html.DevExtreme().Button().Type(ButtonType.Success).ElementAttr("class", "bangdiem btn").ID("btnGetAllData").Icon("download").Text("Lấy toàn bộ bảng điểm")
+            @Html.DevExtreme().Button().Type(ButtonType.Default).ElementAttr("class", "bangdiem btn").ID("btnExport").Icon("exportxlsx").Text("Xuất Excel")
         </div>
     </div>
 </div>
@@ -63,6 +73,17 @@
 </div>
 
 <script>
+    function phongtohinh(picPath) {
+        Swal.fire({
+            imageUrl: `${picPath}`,
+            imageWidth: '100%',
+            imageHeight: '100%',
+            imageAlt: 'Custom image',
+        });
+    }
+    function reloadData(e) {
+        e.component.getDataSource().reload();
+    }
 function onClick_ShowHide(e) {
     e.classList.toggle("fa-angle-double-up");
     e.classList.toggle("fa-angle-double-down");
@@ -70,6 +91,9 @@ function onClick_ShowHide(e) {
         $(".item_toggle").fadeOut();
     }
     else { $(".item_toggle").fadeIn() }
+    }
+function getLop() {
+    return $(`#tenLop`).dxSelectBox("instance");
 }
 function getDataGridInstance(nameOfDatagrid) {
     return $(`#${nameOfDatagrid}`).dxDataGrid("instance");
@@ -167,6 +191,6 @@ $("#btnGetAllData").click(function () {
     grid.repaint();
 })
 function customText(e) {
-    return (e.valueText || "Chưa có");
+    return ((e.valueText==-1?"Đang làm":e.valueText) || "Chưa có");
 }
 </script>

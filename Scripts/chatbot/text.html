@@ -1,0 +1,39 @@
+<html>
+<head>
+<script src="../jquery-3.7.1.min.js"></script>
+</head>
+<body>
+	<input type="text" id="input-question" placeholder="Nhập câu hỏi của bạn">
+	<button id="send-button">Gửi</button>
+	<div id="result"></div>
+</body>
+<script>
+$(document).ready(function() {
+    // Lấy câu hỏi từ người dùng (ví dụ: từ một input)
+    var inputField = $('#input-question');
+    var sendButton = $('#send-button');
+
+    sendButton.click(function() {
+        var question = inputField.val(); // Lấy giá trị từ input
+        var apiKey = "7LVIK2MIFUXUHMVJSCR5TTHIXXEUSRXH"; // Thay thế bằng API key của bạn
+
+        $.ajax({
+            url: "https://api.wit.ai/message?v=20241107&q=" + encodeURIComponent(question),
+            type: "GET",
+            headers: {
+                "Authorization": "Bearer " + apiKey
+            },
+            success: function(response) {
+                console.log("Đã nhận được phản hồi từ API:", response);
+                // Xử lý kết quả trả về từ API ở đây
+                // Ví dụ: Hiển thị kết quả lên một thẻ div có id là result
+                $('#result').text(response.text);
+            },
+            error: function(jqXHR, textStatus, errorThrown) {
+                console.error("Đã xảy ra lỗi:", textStatus, errorThrown);
+            }
+        });
+    });
+});
+</script>
+</html>

@@ -1,0 +1,21 @@
+﻿@model int
+<span class="glow-text" style="text-align:center">Khối <i class="fa-regular fa-circle-@Model"></i></span>
+@(
+    Html.DevExtreme().DataGrid<TracNghiemHocSinh.Controllers.API_tblTaiLieuOnlinesViewModel>()
+        .ID("dsTaiLieuHocSinh")
+        .DataSource(d => d.WebApi()
+            .RouteName("API_tblTaiLieuOnlinesApi")
+            .LoadAction("Get")
+            .LoadParams(new { Lop = Model })
+            .Key("Id"))
+        .RowAlternationEnabled(true)
+        .Columns(c =>
+        {
+            c.AddFor(m => m.Mon).Caption("Môn").Width(180).SortOrder(SortOrder.Asc).AllowSorting(false);
+            c.AddFor(m => m.Url).Caption("Liên kết").Width(300).AllowSorting(false)
+            .CellTemplate(@<text>
+                    <a href="<%- data.Url %>" target="_blank" onclick="updateCount('<%- data.Id %>')"><%- data.Url %></a>
+                </text>);
+        })
+        .ElementAttr("style","padding:0 50px")
+)

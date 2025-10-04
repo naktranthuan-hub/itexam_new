@@ -1,0 +1,97 @@
+﻿@{
+    ViewBag.Title = "QuanTriTaiLieu";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+@*Nội dung popup đăng nhập*@
+@section body{
+    <!--JS và CSS cho trang chủ-->
+    <link href="~/Content/php-email-form/php-email-form.css" rel="stylesheet" />
+    <!--Link tới file js của DevExtreme-->
+    @*@Scripts.Render(new NameOfBundles().jsDevCustomAll)*@
+    <script src="~/Scripts/dx.all.js"></script>
+    <script src="~/Scripts/aspnet/dx.aspnet.data.js"></script>
+    <script src="~/Scripts/aspnet/dx.aspnet.mvc.js"></script>
+    @Styles.Render(new NameOfBundles().cssDev)
+    <link href="~/Content/QR/style.css" rel="stylesheet" />
+}
+
+@{
+    Html.RenderAction("Content_DangNhap", "Home");
+}
+
+<div class="hero-section">
+    <div class="container">
+        <div class="row justify-content-center w-100">
+            <div class="col-lg-9 col-xl-7">
+                <div class="text-center mb-5">
+                    <h1 class="hero-title">Link Tài liệu Online</h1>
+                </div>
+
+                <div class="action-cards">
+                    <div class="row g-4">
+                        <!-- Card Tạo mới -->
+                        <div class="col-md-6">
+                            <div class="action-card" id="btnThoiGian">
+                                <div class="card-icon create-icon">
+                                    <i class="fas fa-clock"></i>
+                                </div>
+                                <h3>Thời gian</h3>
+                                <p>Quản lý thời gian hết hạn</p>
+                                <div class="card-arrow">
+                                    <i class="fas fa-arrow-right"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card Quản lý -->
+                        <div class="col-md-6">
+                            <div class="action-card" id="btnQLTaiLieu">
+                                <div class="card-icon manage-icon">
+                                    <i class="fas fa-list-ul"></i>
+                                </div>
+                                <h3>Quản lý link tài liệu</h3>
+                                <p>Xem và quản lý link tài liệu</p>
+                                <div class="card-arrow">
+                                    <i class="fas fa-arrow-right"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Features -->
+                <div class="features mt-5">
+                    <div class="row g-3">
+                        <div class="col-md-4 text-center">
+                            <div class="feature-item">
+                                <i class="fas fa-bolt text-warning"></i>
+                                <span>Nhanh chóng</span>
+                            </div>
+                        </div>
+                        <div class="col-md-4 text-center">
+                            <div class="feature-item">
+                                <i class="fa-solid fa-brain-circuit text-priamry"></i>
+                                <span>Dễ dàng</span>
+                            </div>
+                        </div>
+                        <div class="col-md-4 text-center">
+                            <div class="feature-item">
+                                <i class="fas fa-shield-alt text-success"></i>
+                                <span>An toàn</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    document.getElementById("btnQLTaiLieu").addEventListener("click", function () {
+        window.location.href = "@Url.Action("QuanTriTaiLieu", "TaiLieuOnLine")";
+    });
+
+    document.getElementById("btnThoiGian").addEventListener("click", function () {
+        window.location.href = "@Url.Action("QuanTriThoiGian", "TaiLieuOnLine")";
+    });
+</script>

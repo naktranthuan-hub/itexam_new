@@ -32,6 +32,30 @@ namespace TracNghiemHocSinh.dbTracNghiem
             get { return fNoiDung; }
             set { SetPropertyValue<string>(nameof(NoiDung), ref fNoiDung, value); }
         }
+        string fTenChuDe;
+        [Size(50)]
+        [ColumnDbDefaultValue("(N'Chủ đề A')")]
+        public string TenChuDe
+        {
+            get { return fTenChuDe; }
+            set { SetPropertyValue<string>(nameof(TenChuDe), ref fTenChuDe, value); }
+        }
+        string fMaTruong;
+        [Size(10)]
+        [ColumnDbDefaultValue("(N'nak')")]
+        public string MaTruong
+        {
+            get { return fMaTruong; }
+            set { SetPropertyValue<string>(nameof(MaTruong), ref fMaTruong, value); }
+        }
+        string fMaMonHoc;
+        [Size(10)]
+        [ColumnDbDefaultValue("(N'tin')")]
+        public string MaMonHoc
+        {
+            get { return fMaMonHoc; }
+            set { SetPropertyValue<string>(nameof(MaMonHoc), ref fMaMonHoc, value); }
+        }
         [Association(@"tblBaiHocReferencestblChuDe")]
         public XPCollection<tblBaiHoc> tblBaiHocs { get { return GetCollection<tblBaiHoc>(nameof(tblBaiHocs)); } }
     }

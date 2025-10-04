@@ -1,4 +1,23 @@
-﻿.top-toolbar{
+﻿@font-face {
+    font-family: 'Font Awesome 6 Pro';
+    font-style: normal;
+    font-weight: 400;
+    font-display: block;
+    src: url("../../../../webfonts/fa-regular-400.woff2") format("woff2"), url("../../../../webfonts/fa-regular-400.ttf") format("truetype");
+}
+red {
+    color: red;
+}
+blue {
+    color: blue;
+}
+green {
+    color: green;
+}
+pink {
+    color: pink;
+}
+.top-toolbar{
     display:flex;
 }
 .top-toolbar > .item {
@@ -68,6 +87,14 @@
         padding: 2px;
     }
 }
+@media(max-width:450px){
+    .dx-button-has-text .dx-button-text{
+        display:none;
+    }
+    .dx-button-has-icon .dx-icon{
+        margin-right:unset !important;
+    }
+}
 .modal-content img {
     max-width: 766px;
     max-height: 531px;
@@ -89,6 +116,7 @@ input:disabled {
     color: #000000;
     font-size: 20px;
     width:70%;
+    text-align:left;
 }
 .popup_phanloai input[type=number] {
     width: 25%;
@@ -100,7 +128,7 @@ input:disabled {
 /*Custom checkboxes style*/
     .popup_phanloai input[type="checkbox"] + .popup_phanloai_label:before {
         content: "\f0c8";
-        font-family: "Font Awesome 5 Pro";
+        font-family: "Font Awesome 6 Pro";
         speak: none;
         font-style: normal;
         font-weight: normal;
@@ -115,7 +143,7 @@ input:disabled {
 
     .popup_phanloai input[type="checkbox"]:checked + .popup_phanloai_label:before {
         content: "\f4c8";
-        font-family: "Font Awesome 5 Pro";
+        font-family: "Font Awesome 6 Pro";
         color: royalblue;
         font-weight: bolder;
         animation: effect 250ms ease-in;
@@ -141,3 +169,26 @@ input:disabled {
         transform: rotate(360deg);
     }
 }
+
+.circularButton {
+    background-color: #dc3545; /* Background color */
+    border: none; /* Remove default border */
+    border-radius: 50%; /* Makes the button circular */
+    color: white; /* Text color */
+    width: 24px; /* Width of the button */
+    height: 24px; /* Height of the button, must equal width for a circular shape */
+    font-size: 16px; /* Font size of the icon */
+    cursor: pointer; /* Change cursor to pointer when hovering */
+    transition: background-color 0.3s; /* Smooth transition for background color */
+    display: flex; /* Center icon horizontally */
+    align-items: center; /* Center icon vertically */
+    justify-content: center; /* Center icon horizontally */
+}
+
+    .circularButton:hover {
+        background-color: #fd9b91; /* Change background color on hover */
+    }
+
+        .circularButton:hover i {
+            color: red;
+        }

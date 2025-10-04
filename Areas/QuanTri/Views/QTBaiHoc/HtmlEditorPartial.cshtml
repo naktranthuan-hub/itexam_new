@@ -1,5 +1,4 @@
-﻿
-@using TracNghiemHocSinh.Controllers;
+﻿@using TracNghiemHocSinh.Controllers;
 @{
     HtmlEditorToolbar htmlEditorToolbar = HtmlEditorToolbar.CreateStandardToolbar1();
     HtmlEditorToolbar htmlEditorToolbar2 = HtmlEditorToolbar.CreateStandardToolbar2();
@@ -13,7 +12,6 @@
     settings.Settings.SettingsHtmlView.ShowLineNumbers = true;
     settings.Styles.DesignViewArea.Font.Size = 14;
     settings.Styles.DesignViewArea.Font.Name = "Times New Roman";
-
     settings.Name = "NoiDung";
     settings.CallbackRouteValues = new { Controller = "QTBaiHoc", Action = "HtmlEditorPartial" };
     settings.Width = System.Web.UI.WebControls.Unit.Percentage(100);
@@ -26,8 +24,12 @@
     settings.SettingsDialogs.InsertImageDialog.SettingsImageUpload.UploadFolder = TracNghiemHocSinh.Areas.QuanTri.Controllers.BaiHocControllerHtmlEditorSettings.ImageUploadDirectory;
     settings.SettingsDialogs.InsertImageDialog.SettingsImageUpload.ValidationSettings.Assign(TracNghiemHocSinh.Areas.QuanTri.Controllers.BaiHocControllerHtmlEditorSettings.ImageUploadValidationSettings);
     settings.SettingsDialogs.InsertImageDialog.SettingsImageSelector.Assign(TracNghiemHocSinh.Areas.QuanTri.Controllers.BaiHocControllerHtmlEditorSettings.ImageSelectorSettings);
+    settings.SettingsDialogs.InsertImageDialog.ShowFileUploadSection = true;
+    settings.SettingsDialogs.InsertImageDialog.SettingsImageSelector.CommonSettings.AllowedFileExtensions = Setting.ImageExtensions;
     settings.SettingsDialogs.InsertImageDialog.SettingsImageSelector.EditingSettings.AllowCreate = true;
-    settings.SettingsDialogs.InsertImageDialog.ShowFileUploadSection = false;
+    settings.SettingsDialogs.InsertImageDialog.SettingsImageSelector.EditingSettings.AllowDelete = true;
+    settings.SettingsDialogs.InsertImageDialog.SettingsImageSelector.EditingSettings.AllowDownload = true;
+    settings.SettingsDialogs.InsertImageDialog.SettingsImageSelector.Enabled = true;
 
     settings.Toolbars.Add(htmlEditorToolbar);
     settings.Toolbars.Add(htmlEditorToolbar2);

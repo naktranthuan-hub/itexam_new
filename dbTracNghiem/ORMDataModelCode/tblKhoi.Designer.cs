@@ -18,12 +18,12 @@ namespace TracNghiemHocSinh.dbTracNghiem
 
     public partial class tblKhoi : XPLiteObject
     {
-        int fID;
+        int fKhoiId;
         [Key(true)]
-        public int ID
+        public int KhoiId
         {
-            get { return fID; }
-            set { SetPropertyValue<int>(nameof(ID), ref fID, value); }
+            get { return fKhoiId; }
+            set { SetPropertyValue<int>(nameof(KhoiId), ref fKhoiId, value); }
         }
         int fCap;
         public int Cap
@@ -38,6 +38,8 @@ namespace TracNghiemHocSinh.dbTracNghiem
             get { return fKhoi; }
             set { SetPropertyValue<int>(nameof(Khoi), ref fKhoi, value); }
         }
+        [Association(@"tblBaiHocReferencestblKhoi")]
+        public XPCollection<tblBaiHoc> tblBaiHocs { get { return GetCollection<tblBaiHoc>(nameof(tblBaiHocs)); } }
     }
 
 }

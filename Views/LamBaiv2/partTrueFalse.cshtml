@@ -1,0 +1,35 @@
+﻿@using TracNghiemHocSinh.Controllers
+@model CauHoiViewModel
+@{
+    string dapAn = Model.DapAn.Decrypt();
+    dapAn=dapAn.Substring(0,dapAn.Length -3);
+    int soluongDapAn = dapAn.Split('╥')[0].Split('ß').Length;
+    List<TextValueViewModel> dsCauTraLoi = Model.GetType().GetProperties().Where(p => p.Name.StartsWith("TraLoi") && !p.Name.Contains("Pic")).Take(soluongDapAn)
+        .Select(p => new TextValueViewModel() { Value = p.GetValue(Model) == null ? "" : p.GetValue(Model).ToString(), Text = p.Name }).ToList();
+    dsCauTraLoi = dsCauTraLoi.TronTraLoi();
+}
+<script>
+    initTempDapAn(@Model.chiTietBangDiemId, @soluongDapAn);
+</script>
+<div id="truefalse-@Model.chiTietBangDiemId">
+    @foreach (TextValueViewModel traloi in dsCauTraLoi)
+    {
+        if (traloi.Value != "")
+        {
+            <div class="mb-3 col-12 flex-row d-flex gap-1">
+                <div class="form-control">
+                    @traloi.Value
+                </div>
+
+                <div class="col-2 ml-1">
+                    <select class="form-select traloi-@traloi.Text" aria-label="select" onfocus="onFocus(this)" onchange="onSelectChange(this)" quizId="@Model.Id" data-indexTraLoi="@traloi.Text.Right(1)" data-traLoi="@traloi.Text" data-chiTietId="@Model.chiTietBangDiemId" >
+                        <option value="-1" selected>Chưa chọn</option>
+                        <option value="1">Đúng</option>
+                        <option value="0">Sai</option>
+                    </select>
+                </div>
+
+            </div>
+        }
+    }
+</div>

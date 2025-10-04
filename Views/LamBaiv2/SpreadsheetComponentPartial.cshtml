@@ -1,0 +1,19 @@
+﻿@Html.DevExpress().Spreadsheet(
+    settings =>
+    {
+        settings.Name = "spreadsheet";
+        settings.CallbackRouteValues = new { Controller = "ExcelProccess", Action = "DocumentManagementPartial" };
+        settings.CustomActionRouteValues = new { Controller = "ExcelProccess", Action = "OpenFile" };
+        settings.Width = System.Web.UI.WebControls.Unit.Percentage(100);
+        settings.Height = 700;
+        settings.ActiveTabIndex = 0;
+        settings.ReadOnly = true;
+        settings.RibbonMode = DevExpress.Web.ASPxSpreadsheet.SpreadsheetRibbonMode.None;
+        settings.ShowConfirmOnLosingChanges = false;
+        //settings.WorkDirectory = Server.MapPath("~/App_Data/TempleFile");
+        settings.SettingsDocumentSelector.UploadSettings.Enabled = true;
+        settings.SettingsLoadingPanel.Text = "Đang tải file...";
+        settings.ClientSideEvents.BeginCallback = "OnSpreadsheetBeginCallback";
+        settings.ClientSideEvents.EndCallback = "OnSpreadsheetEndCallback";
+    }
+).GetHtml()

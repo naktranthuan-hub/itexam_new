@@ -1,0 +1,36 @@
+﻿@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Areas/QuanTri/Views/Shared/_LayoutForIFrame.cshtml";
+}
+@(Html.DevExtreme().DataGrid<TracNghiemHocSinh.Controllers.APIQTChuDeViewModel>()
+    .DataSource(ds => ds.WebApi()
+        .RouteName("APIQTChuDeApi")
+        .LoadAction("Get").LoadParams(new {matruong=AuthHelper.GetLoggedInUserInfo().MaTruong})
+        .InsertAction("Post")
+        .UpdateAction("Put")
+        .Key("ChuDeId")
+    )
+    .RemoteOperations(true)
+    .Columns(columns => {
+
+        columns.AddFor(m => m.ChuDeId).Width(150).Visible(false);
+        columns.AddFor(m => m.MaTruong).Visible(false);
+        columns.AddFor(m => m.TenChuDe).Width(150).Caption("Tên chủ đề");
+        columns.AddFor(m => m.NoiDung).Width(450).Caption("Nội dung");
+        columns.AddFor(m => m.MaMonHoc).Width(150).Caption("Môn học").Lookup(l => l.DataSource(d => d.WebApi()
+                                                                                .Area("QuanTri")
+                                                                                .RouteName("APIQTMonHocsApi")
+                                                                                .LoadAction("Get")
+                                                                                .LoadParams(new { matruong = AuthHelper.GetLoggedInUserInfo().MaTruong })
+                                                                                .Key("MaMonHoc"))
+                                                                            .ValueExpr("MaMonHoc")
+                                                                            .DisplayExpr("TenMonHoc"));
+    })
+    .Editing(e => e
+        .AllowAdding(true)
+        .AllowUpdating(true)
+        .UseIcons(true)
+        .Mode(GridEditMode.Batch)
+    )
+    .OnInitNewRow("function(e){e.data={ChuDeId:0, MaTruong:'"+AuthHelper.GetLoggedInUserInfo().MaTruong+"'};}")
+)

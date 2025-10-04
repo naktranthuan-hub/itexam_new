@@ -1,0 +1,66 @@
+﻿
+<div class="container" style=" min-height: 698px; height: 100%; padding-top: 110px;">
+    <div style="min-width:100px;">
+        <a id="btnQuayLai" style="text-decoration:none" href="#" onclick="window.location.href='Index'"> ⇦ Quay lại</a>
+    </div>
+    <div id="content-wrapper" class="row button-container">
+        <button type="button" class="btn btn-outline-success" onclick="btn_onClick(6)">
+            Khối <i class="fa-regular fa-circle-6"></i>
+        </button>
+        <button type="button" class="btn btn-outline-danger" onclick="btn_onClick(7)">
+            Khối <i class="fa-regular fa-circle-7"></i>
+        </button>
+        <button type="button" class="btn btn-outline-primary" onclick="btn_onClick(8)">
+            Khối <i class="fa-regular fa-circle-8"></i>
+        </button>
+        <button type="button" class="btn btn-outline-info" onclick="btn_onClick(9)">
+            Khối <i class="fa-regular fa-circle-9"></i>
+        </button>
+    </div>
+</div>
+
+
+<script>
+    function btn_onClick(lop) {
+        $.ajax({
+            url: '@Url.Action("part_NoiDungHocSinh")',
+            data: { lop: lop },
+            success: function (data) {
+                $("#content-wrapper").removeClass("button-container");
+                $("#content-wrapper").html(data);
+                $("#btnQuayLai").click(function(event) {
+                    event.preventDefault(); // Ngăn không cho liên kết thực hiện hành động mặc định
+                    location.reload();
+                });
+            }
+        })
+    }
+    function updateCount(id) {
+        // Gửi yêu cầu AJAX để cập nhật dữ liệu
+        $.ajax({
+            url: `../api/API_tblTaiLieuOnlines/UpdateCount?Id=${id}`,  // Đường dẫn tới phương thức trong controller của bạn
+            type: 'POST',
+            success: function (response) {
+                console.log("Dữ liệu đã được cập nhật thành công!");
+            },
+            error: function (xhr, status, error) {
+                console.error("Có lỗi xảy ra: " + error);
+            }
+        });
+    } 
+</script>
+
+
+<style>
+    .button-container {
+        display: flex;
+        gap: 20px;
+        justify-content: center;
+        align-items: center;
+        height: 600px;
+    }
+        .button-container .btn {
+            height: 200px;
+            width: 200px;
+        }
+</style>

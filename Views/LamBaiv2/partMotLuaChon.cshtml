@@ -1,0 +1,45 @@
+﻿@using TracNghiemHocSinh.Controllers
+@model CauHoiViewModel
+@{ 
+    CauHoiViewModel cauHoi = (CauHoiViewModel)Model.TronTraLoi();
+}
+<div class="custom-radio">
+    @if (cauHoi.TraLoi1 != "@@")
+    {
+        <div class="form-check rounded">
+            <input class="form-check-input" type="radio" quizId="@cauHoi.Id" name="luachon-@cauHoi.Id" id="TraLoiA_@cauHoi.Id" value="@cauHoi.TraLoi1" onclick="radioChange(this)" />
+            <label class="form-check-label col-12" for="TraLoiA_@cauHoi.Id">
+                @cauHoi.TraLoi1
+            </label>
+        </div>
+    }
+
+
+    @if (cauHoi.TraLoi2 != "@@")
+    {
+        <div class="form-check rounded ">
+            <input class="form-check-input" type="radio" quizId="@cauHoi.Id" name="luachon-@cauHoi.Id" id="TraLoiB_@cauHoi.Id" value="@cauHoi.TraLoi2" onclick="radioChange(this)" />
+            <label class="form-check-label col-12" for="TraLoiB_@cauHoi.Id">
+                @cauHoi.TraLoi2
+            </label>
+        </div>
+    }
+    @if (cauHoi.TraLoi3 != "@@")
+    {
+        <div class="form-check rounded">
+            <input class="form-check-input" type="radio" quizId="@cauHoi.Id" name="luachon-@cauHoi.Id" id="TraLoiC_@cauHoi.Id" value="@cauHoi.TraLoi3" onclick="radioChange(this)" />
+            <label class="form-check-label col-12" for="TraLoiC_@cauHoi.Id">
+                @cauHoi.TraLoi3
+            </label>
+        </div>
+    }
+    @if (cauHoi.TraLoi4 != "@@")
+    {
+        <div class="form-check rounded">
+            <input class="form-check-input" type="radio" quizId="@cauHoi.Id" name="luachon-@cauHoi.Id" id="TraLoiD_@cauHoi.Id" value="@cauHoi.TraLoi4" onclick="radioChange(this)" />
+            <label class="form-check-label col-12" for="TraLoiD_@cauHoi.Id">
+                @cauHoi.TraLoi4
+            </label>
+        </div>
+    }
+    </div>

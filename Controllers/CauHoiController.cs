@@ -1,23 +1,17 @@
-﻿using DevExpress.Data.Filtering;
-using DevExpress.Xpo;
+﻿using DevExpress.Xpo;
 using DevExpress.Xpo.DB;
 using DevExtreme.AspNet.Data;
 using DevExtreme.AspNet.Mvc;
-using Newtonsoft.Json;
 using System;
-using System.Collections;
 using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations;
-using System.Globalization;
 using System.Linq;
 using System.Net;
 using System.Net.Http;
-using System.Net.Http.Formatting;
 using System.Threading.Tasks;
 using System.Web;
 using System.Web.Http;
-using System.Web.Http.ModelBinding;
 using TracNghiemHocSinh.dbTracNghiem;
+
 namespace TracNghiemHocSinh
 {
     public enum QuizType
@@ -26,8 +20,9 @@ namespace TracNghiemHocSinh
         NhieuLuaChon = 2,
         GhepNoi = 3,
         SapXep = 4,
-        TuLuan=5,
-        DragWord=6,
+        TuLuan = 5,
+        DragWord = 6,
+        TrueFalse = 7
     }
     public enum KeyCode
     {
@@ -51,9 +46,15 @@ namespace TracNghiemHocSinh.Controllers
         /// <summary>
         /// Dữ liệu được DeserializeObject từ JSon của API
         /// </summary>
-        public List<CauHoiViewModel> data { get; set;}
+        public List<CauHoiViewModel> data { get; set; }
+        public int RowCount { get { return data.Count; } }
     }
-    public class CauHoiViewModel {
+
+    public class CauHoiViewModel
+    {
+        /// <summary>
+        /// Mã câu hỏi
+        /// </summary>
         public int Id { get; set; }
         public string NoiDung { get; set; }
         public string TraLoi1 { get; set; }
@@ -72,7 +73,7 @@ namespace TracNghiemHocSinh.Controllers
         public string NoiDungPicPath { get; set; }
         public string TraLoi1PicPath { get; set; }
         public string TraLoi2PicPath { get; set; }
-        public string TraLoi3PicPath { get; set; } 
+        public string TraLoi3PicPath { get; set; }
         public string TraLoi4PicPath { get; set; }
         public string MaTruong { get; set; }
         public string DapAn { get; set; }
@@ -85,29 +86,29 @@ namespace TracNghiemHocSinh.Controllers
         /// </summary>
         public int chiTietBangDiemId { get; set; }
     }
-    
-    public enum model:int
+
+    public enum model : int
     {
-        STT=0,
-        Id=1,
-        NoiDung=2,
-        TraLoi1=3,
-        TraLoi2=4,
-        TraLoi3=5,
-        TraLoi4=6,
-        TraLoi5=7,
-        TraLoi6=8,
-        TraLoi7=9,
-        TraLoi8=10,
-        MaTruong=11,
-        DapAn=12,
-        Lop=13,
-        quizType=14,
-        NoiDungPicPath=15,
-        TraLoi1PicPath=16,
-        TraLoi2PicPath=17,
-        TraLoi3PicPath=18,
-        TraLoi4PicPath=19,
+        STT = 0,
+        Id = 1,
+        NoiDung = 2,
+        TraLoi1 = 3,
+        TraLoi2 = 4,
+        TraLoi3 = 5,
+        TraLoi4 = 6,
+        TraLoi5 = 7,
+        TraLoi6 = 8,
+        TraLoi7 = 9,
+        TraLoi8 = 10,
+        MaTruong = 11,
+        DapAn = 12,
+        Lop = 13,
+        quizType = 14,
+        NoiDungPicPath = 15,
+        TraLoi1PicPath = 16,
+        TraLoi2PicPath = 17,
+        TraLoi3PicPath = 18,
+        TraLoi4PicPath = 19,
     }
     [Route("api/CauHoi/{action}", Name = "CauHoiApi")]
     public class CauHoiController : ApiController
@@ -117,12 +118,48 @@ namespace TracNghiemHocSinh.Controllers
         private UnitOfWork _uow = new UnitOfWork();
 
         [HttpGet]
+        public HttpResponseMessage GetForLamBaiv2(tblKyKT kyKT, DataSourceLoadOptions loadOptions)
+        {
+            try
+            {
+                IEnumerable<CauHoiViewModel> tblcauhois;
+                if (kyKT.LuaChonPhanLoaiCauHoi == "1:0,2:0,3:0,4:0,5:0,6:0,7:0,8:0,9:0,10:0") throw new Exception("Chưa phân loại câu hỏi");
+                if (kyKT == null) return Request.CreateErrorResponse(HttpStatusCode.NoContent,"Lấy thông tin câu hỏi! Kỳ kiểm tra bị rỗng!");
+                SelectedData sproc = new SelectedData();
+                sproc = _uow.ExecuteQueryWithMetadata($"EXEC GetCauHoiByKyKT2 {kyKT.MaKyKT}, {kyKT.KhoiLop}");
+                int tongSoCauHoiCanLay = kyKT.TongSoCauHoi;
+
+                tblcauhois = XuLyDuLieuCauHoi(sproc);
+                if(tblcauhois.Count() == 0) return Request.CreateErrorResponse(HttpStatusCode.NoContent, "Lấy thông tin câu hỏi! Không có câu hỏi nào trong kỳ kiểm tra này!");
+                foreach (CauHoiViewModel cauHoi in tblcauhois.Where(x => x.quizType == (int)QuizType.DragWord))
+                {
+                    //Xử lý nội dung câu hỏi của câu hỏi điền khuyết
+                    if (cauHoi.quizType == (int)QuizType.DragWord)
+                    {
+                        cauHoi.NoiDung = cauHoi.NoiDung.Replace("<span class=\"dx-variable\" data-var-start-esc-char=\"\" data-var-end-esc-char=\"\" data-var-value=\"{blank}\">﻿<span contenteditable=\"false\">{blank}</span>﻿</span>", "{blank}");
+                    }
+                }
+                loadOptions.Take = tongSoCauHoiCanLay;
+                return Request.CreateResponse(DataSourceLoader.Load(tblcauhois, loadOptions));
+            }
+            catch (Exception e)
+            {
+                return Request.CreateErrorResponse(HttpStatusCode.NoContent, e.Message);
+            }
+        }
+        [HttpGet]
+        public HttpResponseMessage GetForLamBaiv3(tblKyKT kyKT,DataSourceLoadOptions loadOptions)
+        {
+            return GetForLamBaiv2(kyKT, loadOptions);
+        }
+
+        [HttpGet]
         public HttpResponseMessage Get(int makykt, string lop, DataSourceLoadOptions loadOptions)
         {
             try
             {
                 var kykt = _uow.Query<tblKyKT>().Where(x => x.MaKyKT == makykt).SingleOrDefault();
-                if (kykt.LuaChonPhanLoaiCauHoi == "1:0,2:0,3:0,4:0,5:0,6:0") throw new Exception("Chưa phân loại câu hỏi");
+                if (kykt.LuaChonPhanLoaiCauHoi == "1:0,2:0,3:0,4:0,5:0,6:0,7:0,8:0,9:0,10:0") throw new Exception("Chưa phân loại câu hỏi");
                 //string lop = "7";
                 //if (HttpContext.Current.Session != null && HttpContext.Current.Session["User"] != null) lop = (HttpContext.Current.Session["User"] as ApplicationUser).Lop.Substring(0, 1);
                 if (kykt == null) return null;
@@ -139,7 +176,7 @@ namespace TracNghiemHocSinh.Controllers
                 //Gửi tổng số câu hỏi cần lấy lên ViewBag để dùng cho tạo STTCauHoi
 
                 IEnumerable<CauHoiViewModel> tblcauhois;
-                tblcauhois = LayCauHoiTuBangCauHoi(sproc);
+                tblcauhois = XuLyDuLieuCauHoi(sproc);
                 if (trontl)
                 {
                     List<CauHoiViewModel> cauhois = new List<CauHoiViewModel>();
@@ -161,7 +198,7 @@ namespace TracNghiemHocSinh.Controllers
                         {
                             tl = new List<string> { cauHoi.TraLoi1, cauHoi.TraLoi2, cauHoi.TraLoi3, cauHoi.TraLoi4 };
                         }
-                        else if (cauHoi.quizType == (int)QuizType.NhieuLuaChon || cauHoi.quizType == (int)QuizType.SapXep || cauHoi.quizType==(int)QuizType.DragWord)
+                        else if (cauHoi.quizType == (int)QuizType.NhieuLuaChon || cauHoi.quizType == (int)QuizType.SapXep || cauHoi.quizType == (int)QuizType.DragWord)
                         {
                             tl = new List<string> { cauHoi.TraLoi1, cauHoi.TraLoi3, cauHoi.TraLoi2, cauHoi.TraLoi4 };
                             if (cauHoi.TraLoi5 != null) tl.Add(cauHoi.TraLoi5);
@@ -237,7 +274,7 @@ namespace TracNghiemHocSinh.Controllers
                 loadOptions.Take = tongSoCauHoiCanLay;
                 return Request.CreateResponse(DataSourceLoader.Load(tblcauhois, loadOptions));
             }
-            catch(Exception e)
+            catch (Exception e)
             {
                 return Request.CreateErrorResponse(HttpStatusCode.NoContent, e.Message);
             }
@@ -269,12 +306,18 @@ namespace TracNghiemHocSinh.Controllers
             //Gửi tổng số câu hỏi cần lấy lên ViewBag để dùng cho tạo STTCauHoi
 
             IEnumerable<CauHoiViewModel> tblcauhois;
-            tblcauhois = LayCauHoiTuBangCauHoi(sproc);
-            
+            tblcauhois = XuLyDuLieuCauHoi(sproc);
+
             loadOptions.Take = tongSoCauHoiCanLay;
             return Request.CreateResponse(DataSourceLoader.Load(tblcauhois, loadOptions));
         }
-        private IEnumerable<CauHoiViewModel> LayCauHoiTuBangCauHoi(SelectedData selectedData)
+
+        /// <summary>
+        /// Tiến hành xử lý dữ liệu từ bảng câu hỏi trả về kết quá là 1 IEnumerable<CauHoiViewModel>
+        /// </summary>
+        /// <param name="selectedData">Dữ liệu có từ ouw lấy trên DB</param>
+        /// <returns></returns>
+        private IEnumerable<CauHoiViewModel> XuLyDuLieuCauHoi(SelectedData selectedData)
         {
             var _index = selectedData.ResultSet[0].Rows.ToDictionary(row => row.Values[0].ToString(), row => selectedData.ResultSet[0].Rows.ToList().FindIndex(r => r == row));
             var data = from db in selectedData.ResultSet[1].Rows
@@ -296,10 +339,9 @@ namespace TracNghiemHocSinh.Controllers
                            TraLoi2PicPath = (string)db.Values[_index["TraLoi2PicPath"]] == null ? null : Setting.GetImagePath + (string)db.Values[_index["TraLoi2PicPath"]],
                            TraLoi3PicPath = (string)db.Values[_index["TraLoi3PicPath"]] == null ? null : Setting.GetImagePath + (string)db.Values[_index["TraLoi3PicPath"]],
                            TraLoi4PicPath = (string)db.Values[_index["TraLoi4PicPath"]] == null ? null : Setting.GetImagePath + (string)db.Values[_index["TraLoi4PicPath"]],
-                           DapAn = db.Values[_index["DapAn"]].ToString(),
+                           DapAn = (db.Values[_index["DapAn"]].ToString() + "♀" + NewMethod.RandomString()).Encrypt(),
                            Lop = db.Values[_index["Lop"]].ToString(),
                            MaTruong = db.Values[_index["MaTruong"]].ToString(),
-                           //quizType = (QuizType)Enum.ToObject(typeof(QuizType), db.Values[model.quizType.ToInt16()]),
                            quizType = (db.Values[_index["quizType"]]).ToInt16(),
                            DapAnHocSinhChon = "@@Chưa trả lời"
                        };
@@ -307,21 +349,25 @@ namespace TracNghiemHocSinh.Controllers
         }
 
         [HttpGet]
-        public async Task<HttpResponseMessage> tblDSTruongTHCSLookup(DataSourceLoadOptions loadOptions) {
+        public async Task<HttpResponseMessage> tblDSTruongTHCSLookup(DataSourceLoadOptions loadOptions)
+        {
             var lookup = from i in _uow.Query<tblDSTruongTHCS>()
                          orderby i.TenTruong
-                         select new {
+                         select new
+                         {
                              Value = i.MaTruong,
                              Text = i.TenTruong
                          };
             return Request.CreateResponse(await DataSourceLoader.LoadAsync(lookup, loadOptions));
         }
-        protected override void Dispose(bool disposing) {
-            if (disposing) {
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing)
+            {
                 _uow.Dispose();
             }
             base.Dispose(disposing);
         }
     }
-    
+
 }

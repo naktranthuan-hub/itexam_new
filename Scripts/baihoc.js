@@ -57,3 +57,11 @@ function searchContent(page) {
         $(".pagination").load("/baihoc/paging");
     });
 }
+function filterContent(page) {
+    var monHocId = $("select[name=\"monHocId\"]").val();
+    var khoiId = $("select[name=\"khoiId\"]").val();
+    var chuDeId = $("select[name=\"chuDeId\"]").val();
+    $(".card-body .content").load(`/baihoc/content?page=${page}&monHocId=${monHocId}&khoiId=${khoiId}&chuDeId=${chuDeId}`, function () {
+        $(".pagination").load("/baihoc/paging");
+    });
+}

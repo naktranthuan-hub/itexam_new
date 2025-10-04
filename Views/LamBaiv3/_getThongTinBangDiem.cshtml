@@ -1,0 +1,83 @@
+﻿@model TracNghiemHocSinh.Controllers.LamBaiV3Model
+@Html.HiddenFor(m => m.ThongTinBangDiemv3.MaBangDiem, new { @id = "MaBangDiem" })
+@Html.HiddenFor(m => m.ThongTinBangDiemv3.ThoiGianConLai, new { @id = "ThoiGianConLai" })
+
+@{
+    var thongTin = new { Model.ThongTinKyThiv3 }; 
+}
+
+@foreach (TracNghiemHocSinh.Controllers.ThongTinChiTietBangDiemv3 item in Model.ThongTinBangDiemv3.ChiTietBangDiemv3)
+{
+
+    var quiz = item.CauHoi;
+    TracNghiemHocSinh.Controllers.CauHoi_KyThi _model = new TracNghiemHocSinh.Controllers.CauHoi_KyThi()
+    {
+        cauHoi = quiz,
+        kyThiv3 = Model.ThongTinKyThiv3,
+    };
+
+    <div class="carousel-item item @(quiz.STT == 1 ? "active" : "")" data-Id="@quiz.Id" data-quizType="@quiz.quizType">
+        <div class="form-group d-none">
+            <input type="hidden" id="TraLoiCuaHocSinh_@quiz.Id" name="DapAnHocSinhChon" value="@quiz.DapAnHocSinhChon" />
+            <input type="hidden" name="STT" value="@string.Format("btnSTT{0}",quiz.STT)" />
+            <input type="hidden" name="quizType" value="@quiz.quizType" />
+            <input type="hidden" id="chiTietBangDiemId_@quiz.Id" name="chiTietBangDiemId" value="@quiz.chiTietBangDiemId" />
+        </div>
+        <div class="noidung1CauHoi-container @quiz.quizType.toQuizTypeString() @((quiz.NoiDungPicPath == null || quiz.NoiDungPicPath.IndexOf("NoImage.png") != -1)?"noImage":"")">
+            <div class="noidung">
+                <div style="min-height:60px;" class="col @(quiz.quizType==(int)QuizType.DragWord?"d-none":"")">
+                    <span style="font-size:26px;" id="NoiDung-@quiz.Id">
+                        <span style="font-weight:bolder">Câu @quiz.STT:</span> @Html.Raw(quiz.NoiDung)
+                        @if (quiz.quizType == (int)QuizType.GhepNoi)
+                        {
+                            <button type="button" onclick="(ghepNoi_@quiz.Id).resetConnectQuestion('@quiz.Id')" class="float-right btn btn-outline-primary btn-resetQuestion" data-chiTietBangDiemId="@quiz.chiTietBangDiemId" data-quizId="@quiz.Id"><span>Reset <i class="fa-light fa-rotate"></i></span></button>
+                        }
+                    </span>
+                </div>
+                @if (quiz.quizType == (int)QuizType.DragWord)
+                {
+                    <div style="min-height:60px;" class="col ">
+                        <span style="font-size:26px;" id="NoiDung-@quiz.Id"><span style="font-weight:bolder">Câu @quiz.STT:</span> Hãy đặt câu trả lời đúng vị trí<button type="button" onclick="resetDragQuestion(this)" class="float-right btn btn-outline-primary btn-resetQuestion" data-chiTietBangDiemId="@quiz.chiTietBangDiemId" data-quizId="@quiz.Id"><span>Reset <i class="fa-light fa-rotate"></i></span></button></span>
+                    </div>
+                }
+            </div>
+            <div class="hinhanh">
+                @if (quiz.quizType != (int)QuizType.DragWord)// && quiz.quizType != (int)QuizType.TuLuan)
+                {//Nếu như không phải loại câu hỏi ghép nối thì hiển thị nội dung của Picture hoặc có Place hole cho nội dung picture
+                 //nếu như là loại câu hỏi ghép nối thì bỏ hẳn luôn nội dung picture
+                    if (quiz.NoiDungPicPath != null && quiz.NoiDungPicPath.IndexOf("NoImage.png") == -1)
+                    {
+                        <img class="noidungpic" onclick="phongtohinh('@quiz.NoiDungPicPath')" src="@quiz.NoiDungPicPath" alt="Hình ảnh nội dung" />
+                    }
+                }
+            </div>
+            <div class="dapan">
+                @switch (quiz.quizType)
+                {
+                    case (int)QuizType.MotLuaChon:
+                        Html.RenderPartial("partMotLuaChon", _model);
+                        break;
+                    case (int)QuizType.NhieuLuaChon:
+                        Html.RenderPartial("partNhieuLuaChon", _model);
+                        break;
+                    case (int)QuizType.SapXep:
+                        Html.RenderPartial("partSapXep", _model);
+                        break;
+                    case (int)QuizType.GhepNoi:
+                        Html.RenderPartial("partGhepNoi", _model);
+                        break;
+                    case (int)QuizType.TrueFalse:
+                        Html.RenderPartial("partTrueFalse", _model);
+                        break;
+                        //case (int)QuizType.DragWord:
+                        //    Html.RenderPartial("partDragWord", quiz);
+                        //    break;
+                        //case (int)QuizType.TuLuan:
+                        //    Html.RenderPartial("partTuLuan", new { cauHoi = quiz, thongTin = new { Model.ThongTinBangDiemv3, Model.ThongTinHocSinhv3, Model.ThongTinKyThiv3 } });
+                        //    break;
+
+                }
+            </div>
+        </div>
+    </div>
+}

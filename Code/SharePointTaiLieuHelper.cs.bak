@@ -1,0 +1,1232 @@
+﻿using Azure.Core;
+using Azure.Identity;
+using Microsoft.AspNet.SignalR;
+using Microsoft.Graph;
+using Microsoft.Graph.Drives.Item.Items.Item.Preview;
+using Microsoft.Graph.Models;
+using Microsoft.Graph.Models.ODataErrors;
+using Microsoft.Identity.Client;
+using Microsoft.Kiota.Abstractions;
+using Microsoft.Kiota.Abstractions.Serialization;
+using Newtonsoft.Json;
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Net.Http;
+using System.Security.Policy;
+using System.Text;
+using System.Threading.Tasks;
+using TracNghiemHocSinh;
+using TracNghiemHocSinh.Code;
+using DriveUpload = Microsoft.Graph.Drives.Item.Items.Item.CreateUploadSession;
+
+
+public class SharePointTaiLieuHelper
+{
+    private static readonly Lazy<TokenCredential> _tokenCredential = new Lazy<TokenCredential>(() =>
+    {
+        var options = new TokenCredentialOptions { AuthorityHost = AzureAuthorityHosts.AzurePublicCloud };
+        return new ClientSecretCredential(secretKey.tenantId, secretKey.clientId, secretKey.clientSecret, options);
+    });
+    private GraphServiceClient graphClient;
+    static SecretKey secretKey = new SecretKey();
+    
+    // Cache cho SiteId và DriveId
+    private string _cachedSiteId;
+    private string _cachedDriveId;
+    private readonly object _cacheLock = new object();
+    public SharePointTaiLieuHelper()
+    {
+        secretKey = secretKey.GetSecretKey(TypeOfKey.TaiNguyen);
+        if (graphClient == null)
+        {
+            graphClient = GetGraphServiceClientLazy();
+        }
+    }
+
+    public async Task<string> GetId(string file_folder_name)
+    {
+        string siteId = await GetSiteId().ConfigureAwait(false);
+        string driveId = await GetDriveId(siteId).ConfigureAwait(false);
+        try
+        {
+            var files = await graphClient.Drives[driveId].Root.ItemWithPath(file_folder_name).GetAsync().ConfigureAwait(false);
+            return files.Id;
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine(ex.Message);
+            return null;
+        }
+    }
+    public async Task<string> GetFileIdByLink(string link)
+    {
+        if (string.IsNullOrWhiteSpace(link))
+            return null;
+
+        string base64 = Convert.ToBase64String(
+            Encoding.UTF8.GetBytes(link))
+            .TrimEnd('=')
+            .Replace('+', '-')
+            .Replace('/', '_');
+
+        string encoded = $"u!{base64}";
+
+        var driveItem = await graphClient
+            .Shares[encoded]
+            .DriveItem
+            .GetAsync()
+            .ConfigureAwait(false);
+
+        return driveItem?.Id;
+    }
+
+    public async Task<List<GraphItem>> GetAllItemsAsync(string folderID)
+    {
+        var result = new List<GraphItem>();
+
+        try
+        {
+            string driveId = await GetDriveId().ConfigureAwait(false);
+
+            // Lấy page đầu tiên
+            var itemsPage = await graphClient.Drives[driveId].Items[folderID].Children
+                .GetAsync(config =>
+                {
+                    // Tăng số items per page (mặc định là 200, max là 999)
+                    config.QueryParameters.Top = 999;
+
+                    // Chọn các fields cần thiết để giảm bandwidth
+                    config.QueryParameters.Select = new[] { "id", "name", "folder", "file", "size", "createdDateTime", "lastModifiedDateTime", "webUrl", "parentReference" };
+                }).ConfigureAwait(false);
+
+            // Lặp qua tất cả các pages
+            while (itemsPage != null)
+            {
+                if (itemsPage.Value != null)
+                {
+                    foreach (var item in itemsPage.Value)
+                    {
+                        result.Add(new GraphItem
+                        {
+                            id = item.Id,
+                            name = item.Name,
+                            folder = item.Folder,
+                            file = item.File,
+                            size = item.Size,
+                            createdDateTime = item.CreatedDateTime,
+                            lastModifiedDateTime = item.LastModifiedDateTime,
+                            webUrl = item.WebUrl,
+                            path = item.ParentReference?.Path
+                        });
+                    }
+                }
+
+                // Kiểm tra nếu có thêm page
+                if (!string.IsNullOrEmpty(itemsPage.OdataNextLink))
+                {
+                    // Sử dụng PageIterator để lấy page tiếp theo
+                    // Tuy nhiên cách đơn giản hơn là break và return kết quả
+                    // Vì thông thường số lượng items < 999
+
+                    // Nếu cần lấy nhiều hơn 999 items, có thể dùng raw HTTP request
+                    // hoặc PageIterator của SDK
+                    break;
+                }
+                else
+                {
+                    // Không còn page nào nữa
+                    break;
+                }
+            }
+        }
+        catch (ODataError odataEx)
+        {
+            Console.WriteLine($"OData Error getting items in folder '{folderID}': {odataEx.Error?.Code} - {odataEx.Error?.Message}");
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Error getting items in folder '{folderID}': {ex.Message}");
+        }
+
+        return result;
+    }
+
+    /// <summary>
+    /// Lấy tất cả items trong folder với pagination hoàn chỉnh (hỗ trợ > 999 items)
+    /// </summary>
+    public async Task<List<GraphItem>> GetAllItemsWithFullPaginationAsync(string folderID)
+    {
+        var result = new List<GraphItem>();
+
+        try
+        {
+            string driveId = await GetDriveId().ConfigureAwait(false);
+
+            // Sử dụng HttpClient để xử lý pagination thủ công
+            var accessToken = await GetAccessToken().ConfigureAwait(false);
+            using (var httpClient = new HttpClient())
+            {
+                httpClient.DefaultRequestHeaders.Authorization =
+                    new System.Net.Http.Headers.AuthenticationHeaderValue("Bearer", accessToken);
+
+                string requestUrl = $"https://graph.microsoft.com/v1.0/drives/{driveId}/items/{folderID}/children?$select=id,name,folder,file,size,createdDateTime,lastModifiedDateTime&$top=999";
+
+                while (!string.IsNullOrEmpty(requestUrl))
+                {
+                    var response = await httpClient.GetAsync(requestUrl).ConfigureAwait(false);
+                    response.EnsureSuccessStatusCode();
+
+                    var json = await response.Content.ReadAsStringAsync().ConfigureAwait(false);
+                    var data = JsonConvert.DeserializeObject<GraphResponse>(json);
+
+                    if (data?.value != null)
+                    {
+                        result.AddRange(data.value);
+                    }
+
+                    // Lấy URL của page tiếp theo
+                    requestUrl = data?.nextLink;
+                }
+            }
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Error getting all items with full pagination in folder '{folderID}': {ex.Message}");
+        }
+
+        return result;
+    }
+
+    /// <summary>
+    /// Trích xuất skiptoken từ nextLink URL
+    /// </summary>
+    private string ExtractSkipToken(string nextLink)
+    {
+        if (string.IsNullOrEmpty(nextLink))
+            return null;
+
+        var uri = new Uri(nextLink);
+        var query = System.Web.HttpUtility.ParseQueryString(uri.Query);
+        return query["$skiptoken"];
+    }
+
+    /// <summary>
+    /// Lấy chỉ các folders trong một folder
+    /// </summary>
+    public async Task<List<GraphItem>> GetFoldersAsync(string folderID)
+    {
+        var allItems = await GetAllItemsAsync(folderID).ConfigureAwait(false);
+        return allItems.Where(item => item.IsFolder).ToList();
+    }
+
+    /// <summary>
+    /// Lấy chỉ các files trong một folder
+    /// </summary>
+    public async Task<List<GraphItem>> GetFilesAsync(string folderID)
+    {
+        var allItems = await GetAllItemsAsync(folderID).ConfigureAwait(false);
+        return allItems.Where(item => item.IsFile).ToList();
+    }
+
+    /// <summary>
+    /// Tìm kiếm item theo tên trong một folder
+    /// </summary>
+    public async Task<GraphItem> FindItemByNameAsync(string folderID, string itemName)
+    {
+        try
+        {
+            string driveId = await GetDriveId().ConfigureAwait(false);
+
+            var itemsPage = await graphClient.Drives[driveId].Items[folderID].Children
+                .GetAsync(config =>
+                {
+                    config.QueryParameters.Filter = $"name eq '{itemName}'";
+                    config.QueryParameters.Select = new[] { "id", "name", "folder", "file", "size", "createdDateTime", "lastModifiedDateTime", "webUrl", "parentReference" };
+                }).ConfigureAwait(false);
+
+            var item = itemsPage?.Value?.FirstOrDefault();
+
+            if (item != null)
+            {
+                return new GraphItem
+                {
+                    id = item.Id,
+                    name = item.Name,
+                    folder = item.Folder,
+                    file = item.File,
+                    size = item.Size,
+                    createdDateTime = item.CreatedDateTime,
+                    lastModifiedDateTime = item.LastModifiedDateTime,
+                    webUrl = item.WebUrl,
+                    path = item.ParentReference?.Path
+                };
+            }
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Error finding item '{itemName}' in folder '{folderID}': {ex.Message}");
+        }
+
+        return null;
+    }
+
+    /// <summary>
+    /// Đếm số lượng items (folders và files) trong một folder
+    /// </summary>
+    public async Task<(int folderCount, int fileCount)> CountItemsAsync(string folderID)
+    {
+        var items = await GetAllItemsAsync(folderID).ConfigureAwait(false);
+
+        int folderCount = items.Count(item => item.IsFolder);
+        int fileCount = items.Count(item => item.IsFile);
+
+        return (folderCount, fileCount);
+    }
+
+    /// <summary>
+    /// Tạo share link cho một item (file hoặc folder)
+    /// </summary>
+    /// <param name="itemId">ID của item cần share</param>
+    /// <param name="scope">Phạm vi share: "anonymous" (ai cũng truy cập được), "organization" (chỉ trong tổ chức)</param>
+    /// <param name="type">Loại quyền: "view" (chỉ xem), "edit" (chỉnh sửa), "embed" (nhúng)</param>
+    /// <returns>Share link URL</returns>
+    public async Task<string> CreateShareLinkAsync(string itemId, string scope = "anonymous", string type = "view")
+    {
+        try
+        {
+            string driveId = await GetDriveId().ConfigureAwait(false);
+
+            var permission = await graphClient.Drives[driveId].Items[itemId]
+                .CreateLink
+                .PostAsync(new Microsoft.Graph.Drives.Item.Items.Item.CreateLink.CreateLinkPostRequestBody
+                {
+                    Type = type,
+                    Scope = scope
+                }).ConfigureAwait(false);
+
+            return permission?.Link?.WebUrl;
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Error creating share link for item '{itemId}': {ex.Message}");
+            return null;
+        }
+    }
+
+    /// <summary>
+    /// Lấy tất cả share links hiện có của một item
+    /// </summary>
+    public async Task<List<string>> GetExistingShareLinksAsync(string itemId)
+    {
+        var shareLinks = new List<string>();
+
+        try
+        {
+            string driveId = await GetDriveId().ConfigureAwait(false);
+
+            var permissions = await graphClient.Drives[driveId].Items[itemId].Permissions
+                .GetAsync().ConfigureAwait(false);
+
+            if (permissions?.Value != null)
+            {
+                foreach (var permission in permissions.Value)
+                {
+                    if (permission.Link != null && !string.IsNullOrEmpty(permission.Link.WebUrl))
+                    {
+                        shareLinks.Add(permission.Link.WebUrl);
+                    }
+                }
+            }
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Error getting share links for item '{itemId}': {ex.Message}");
+        }
+
+        return shareLinks;
+    }
+
+    /// <summary>
+    /// Lấy hoặc tạo share link cho item
+    /// Nếu đã có share link thì trả về link đó, nếu chưa có thì tạo mới
+    /// </summary>
+    public async Task<string> GetOrCreateShareLinkAsync(string itemId, string scope = "anonymous", string type = "view")
+    {
+        // Kiểm tra xem đã có share link chưa
+        var existingLinks = await GetExistingShareLinksAsync(itemId).ConfigureAwait(false);
+
+        if (existingLinks.Count > 0)
+        {
+            return existingLinks[0]; // Trả về link đầu tiên
+        }
+
+        // Nếu chưa có, tạo mới
+        return await CreateShareLinkAsync(itemId, scope, type).ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// Lấy tất cả items với share links
+    /// </summary>
+    public async Task<List<GraphItem>> GetAllItemsWithShareLinksAsync(string folderID, string scope = "anonymous", string type = "view")
+    {
+        var items = await GetAllItemsAsync(folderID).ConfigureAwait(false);
+
+        // Lấy share link cho từng item
+        foreach (var item in items)
+        {
+            item.shareUrl = await GetOrCreateShareLinkAsync(item.id, scope, type).ConfigureAwait(false);
+        }
+
+        return items;
+    }
+    
+    /// <summary>
+    /// Lấy thông tin chi tiết của share link từ URL
+    /// </summary>
+    /// <param name="shareUrl">URL share link như: https://3ct8t8.sharepoint.com/:f:/g/EjyoDvq0gIlFrbMia9THJ_kB1RYM3gvxHL7ljgTaWzti7A</param>
+    /// <returns>Thông tin chi tiết về share link</returns>
+    public async Task<ShareLinkInfo> GetShareLinkInfoAsync(string shareUrl)
+    {
+        try
+        {
+            // Encode share URL
+            string base64 = Convert.ToBase64String(Encoding.UTF8.GetBytes(shareUrl))
+                .TrimEnd('=')
+                .Replace('+', '-')
+                .Replace('/', '_');
+            
+            string encoded = $"u!{base64}";
+
+            // Lấy thông tin drive item từ share link
+            var driveItem = await graphClient.Shares[encoded].DriveItem.GetAsync();
+                //.GetAsync(config =>
+                //{
+                //    config.QueryParameters.Select = new[] { "id", "name", "webUrl" };
+                //    config.QueryParameters.Expand = new[] { "permissions" };
+                //}).ConfigureAwait(false);
+            
+            if (driveItem == null)
+                return null;
+            
+            // Lấy thông tin permissions
+            var permissions = await graphClient.Shares[encoded].Permission
+                .GetAsync().ConfigureAwait(false);
+            
+            var shareLinkInfo = new ShareLinkInfo
+            {
+                itemId = driveItem.Id,
+                permissionId = permissions?.Id,
+                shareUrl = shareUrl,
+                type = permissions?.Link?.Type,
+                scope = permissions?.Link?.Scope,
+                expirationDateTime = permissions?.ExpirationDateTime,
+                createdDateTime = permissions?.GrantedToV2?.User?.DisplayName != null ? DateTimeOffset.Now : null,
+                hasPassword = permissions?.HasPassword ?? false
+            };
+            
+            return shareLinkInfo;
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Error getting share link info: {ex.Message}");
+            return null;
+        }
+    }
+    
+    /// <summary>
+    /// Lấy thông tin chi tiết của share link từ URL - Version nâng cao
+    /// Phương thức này sử dụng API trực tiếp để lấy thông tin mà không cần truy cập vào nội dung
+    /// Hoạt động với tất cả loại share link: public, password-protected, email-required
+    /// </summary>
+    /// <param name="shareUrl">URL share link</param>
+    /// <returns>Thông tin chi tiết về share link</returns>
+    public async Task<ShareLinkInfo> GetShareLinkInfoEnhancedAsync(string shareUrl, string password=null)
+    {
+        try
+        {
+            var accessToken = await GetAccessToken().ConfigureAwait(false);
+            
+            using (var httpClient = new HttpClient())
+            {
+                httpClient.DefaultRequestHeaders.Authorization = 
+                    new System.Net.Http.Headers.AuthenticationHeaderValue("Bearer", accessToken);
+                
+                // Encode share URL
+                string base64 = Convert.ToBase64String(Encoding.UTF8.GetBytes(shareUrl))
+                    .TrimEnd('=')
+                    .Replace('+', '-')
+                    .Replace('/', '_');
+                
+                string encoded = $"u!{base64}";
+                
+                // Bước 1: Lấy drive item ID từ share link
+                string apiUrl = $"https://graph.microsoft.com/v1.0/shares/{encoded}/driveItem?$select=id,name,webUrl,parentReference";
+                
+                var response = await httpClient.GetAsync(apiUrl).ConfigureAwait(false);
+                
+                if (!response.IsSuccessStatusCode)
+                {
+                    var errorContent = await response.Content.ReadAsStringAsync().ConfigureAwait(false);
+                    Console.WriteLine($"Error getting drive item: {response.StatusCode} - {errorContent}");
+                    
+                    // Nếu lỗi là do password/permission, vẫn cố gắng lấy thông tin permission
+                    return await GetShareLinkInfoFromPermissionOnlyAsync(shareUrl, encoded, httpClient).ConfigureAwait(false);
+                }
+                
+                var json = await response.Content.ReadAsStringAsync().ConfigureAwait(false);
+                dynamic driveItemData = JsonConvert.DeserializeObject(json);
+                
+                string itemId = driveItemData?.id;
+                string driveId = driveItemData?.parentReference?.driveId;
+                
+                if (string.IsNullOrEmpty(itemId) || string.IsNullOrEmpty(driveId))
+                {
+                    return await GetShareLinkInfoFromPermissionOnlyAsync(shareUrl, encoded, httpClient).ConfigureAwait(false);
+                }
+                
+                // Bước 2: Lấy tất cả permissions của item này
+                apiUrl = $"https://graph.microsoft.com/v1.0/drives/{driveId}/items/{itemId}/permissions";
+                
+                response = await httpClient.GetAsync(apiUrl).ConfigureAwait(false);
+                response.EnsureSuccessStatusCode();
+                
+                json = await response.Content.ReadAsStringAsync().ConfigureAwait(false);
+                dynamic permissionsData = JsonConvert.DeserializeObject(json);
+                
+                // Tìm permission matching với share URL
+                ShareLinkInfo result = null;
+                
+                if (permissionsData?.value != null)
+                {
+                    foreach (var perm in permissionsData.value)
+                    {
+                        if (perm?.link?.webUrl != null)
+                        {
+                            string permWebUrl = perm.link.webUrl.ToString();
+                            
+                            // So sánh URL (bỏ qua query parameters)
+                            if (NormalizeShareUrl(permWebUrl) == NormalizeShareUrl(shareUrl))
+                            {
+                                result = new ShareLinkInfo
+                                {
+                                    itemId = itemId,
+                                    permissionId = perm.id?.ToString(),
+                                    shareUrl = shareUrl,
+                                    type = perm.link?.type?.ToString(),
+                                    scope = perm.link?.scope?.ToString(),
+                                    expirationDateTime = perm.expirationDateTime != null 
+                                        ? DateTimeOffset.Parse(perm.expirationDateTime.ToString()) 
+                                        : (DateTimeOffset?)null,
+                                    hasPassword = perm.hasPassword != null && (bool)perm.hasPassword,
+                                    createdBy = perm.grantedToV2?.user?.displayName?.ToString(),
+                                    createdDateTime = perm.createdDateTime != null
+                                        ? DateTimeOffset.Parse(perm.createdDateTime.ToString())
+                                        : (DateTimeOffset?)null
+                                };
+                                break;
+                            }
+                        }
+                    }
+                }
+                
+                // Nếu không tìm thấy permission matching, trả về permission đầu tiên (fallback)
+                if (result == null && permissionsData?.value != null && permissionsData.value.Count > 0)
+                {
+                    var perm = permissionsData.value[0];
+                    result = new ShareLinkInfo
+                    {
+                        itemId = itemId,
+                        permissionId = perm.id?.ToString(),
+                        shareUrl = shareUrl,
+                        type = perm.link?.type?.ToString(),
+                        scope = perm.link?.scope?.ToString(),
+                        expirationDateTime = perm.expirationDateTime != null 
+                            ? DateTimeOffset.Parse(perm.expirationDateTime.ToString()) 
+                            : (DateTimeOffset?)null,
+                        hasPassword = perm.hasPassword != null && (bool)perm.hasPassword,
+                        createdBy = perm.grantedToV2?.user?.displayName?.ToString(),
+                        createdDateTime = perm.createdDateTime != null
+                            ? DateTimeOffset.Parse(perm.createdDateTime.ToString())
+                            : (DateTimeOffset?)null
+                    };
+                }
+                
+                return result;
+            }
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Error getting share link info (enhanced): {ex.Message}");
+            Console.WriteLine($"Stack trace: {ex.StackTrace}");
+            return null;
+        }
+    }
+    
+    /// <summary>
+    /// Lấy thông tin từ permission endpoint khi không thể truy cập drive item
+    /// </summary>
+    private async Task<ShareLinkInfo> GetShareLinkInfoFromPermissionOnlyAsync(string shareUrl, string encodedUrl, HttpClient httpClient)
+    {
+        try
+        {
+            // Thử lấy thông tin từ permission endpoint
+            string apiUrl = $"https://graph.microsoft.com/v1.0/shares/{encodedUrl}/permission";
+            
+            var response = await httpClient.GetAsync(apiUrl).ConfigureAwait(false);
+            
+            if (!response.IsSuccessStatusCode)
+            {
+                return null;
+            }
+            
+            var json = await response.Content.ReadAsStringAsync().ConfigureAwait(false);
+            dynamic permData = JsonConvert.DeserializeObject(json);
+            
+            return new ShareLinkInfo
+            {
+                permissionId = permData?.id?.ToString(),
+                shareUrl = shareUrl,
+                type = permData?.link?.type?.ToString(),
+                scope = permData?.link?.scope?.ToString(),
+                expirationDateTime = permData?.expirationDateTime != null 
+                    ? DateTimeOffset.Parse(permData.expirationDateTime.ToString()) 
+                    : (DateTimeOffset?)null,
+                hasPassword = permData?.hasPassword != null && (bool)permData.hasPassword,
+                // ItemId sẽ không có trong trường hợp này
+                itemId = null
+            };
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Error getting permission only info: {ex.Message}");
+            return null;
+        }
+    }
+    
+    /// <summary>
+    /// Normalize share URL để so sánh (bỏ query parameters và trailing slash)
+    /// </summary>
+    private string NormalizeShareUrl(string url)
+    {
+        if (string.IsNullOrEmpty(url))
+            return string.Empty;
+        
+        try
+        {
+            var uri = new Uri(url);
+            // Lấy phần path + query nhưng bỏ access_token và các query params khác
+            string normalized = uri.GetLeftPart(UriPartial.Path);
+            return normalized.TrimEnd('/').ToLowerInvariant();
+        }
+        catch
+        {
+            return url.TrimEnd('/').ToLowerInvariant();
+        }
+    }
+    
+    /// <summary>
+    /// Lấy thông tin của nhiều share links cùng lúc (batch processing)
+    /// Nhanh hơn nhiều so với gọi GetShareLinkInfoAsync từng cái một
+    /// </summary>
+    /// <param name="shareUrls">Danh sách các share URLs</param>
+    /// <param name="batchSize">Số lượng request xử lý song song (mặc định 10)</param>
+    /// <param name="useEnhanced">Sử dụng enhanced method để xử lý link có password/email (mặc định true)</param>
+    /// <returns>Dictionary với key là shareUrl và value là ShareLinkInfo</returns>
+    public async Task<Dictionary<string, ShareLinkInfo>> GetShareLinkInfoBatchAsync(List<string> shareUrls, int batchSize = 10, bool useEnhanced = true)
+    {
+        var results = new Dictionary<string, ShareLinkInfo>();
+        var semaphore = new System.Threading.SemaphoreSlim(batchSize);
+        var tasks = new List<Task>();
+        
+        foreach (var shareUrl in shareUrls)
+        {
+            await semaphore.WaitAsync().ConfigureAwait(false);
+            
+            var task = Task.Run(async () =>
+            {
+                try
+                {
+                    ShareLinkInfo info;
+                    
+                    if (useEnhanced)
+                    {
+                        // Sử dụng enhanced method để xử lý tất cả loại link
+                        info = await GetShareLinkInfoEnhancedAsync(shareUrl).ConfigureAwait(false);
+                    }
+                    else
+                    {
+                        // Sử dụng method cũ (chỉ hoạt động với public links)
+                        info = await GetShareLinkInfoAsync(shareUrl).ConfigureAwait(false);
+                    }
+                    
+                    lock (results)
+                    {
+                        results[shareUrl] = info;
+                    }
+                }
+                catch (Exception ex)
+                {
+                    Console.WriteLine($"Error processing {shareUrl}: {ex.Message}");
+                    lock (results)
+                    {
+                        results[shareUrl] = null;
+                    }
+                }
+                finally
+                {
+                    semaphore.Release();
+                }
+            });
+            
+            tasks.Add(task);
+        }
+        
+        await Task.WhenAll(tasks).ConfigureAwait(false);
+        
+        return results;
+    }
+    
+    /// <summary>
+    /// Cập nhật expiration date cho nhiều share links cùng lúc
+    /// </summary>
+    /// <param name="updates">Dictionary với key là shareUrl và value là expirationDateTime mới</param>
+    /// <param name="batchSize">Số lượng request xử lý song song (mặc định 10)</param>
+    /// <returns>Dictionary với key là shareUrl và value là true/false (thành công/thất bại)</returns>
+    public async Task<Dictionary<string, bool>> UpdateShareLinkExpirationBatchAsync(
+        Dictionary<string, DateTimeOffset> updates, 
+        int batchSize = 10)
+    {
+        var results = new Dictionary<string, bool>();
+        var semaphore = new System.Threading.SemaphoreSlim(batchSize);
+        var tasks = new List<Task>();
+        
+        // Cache driveId để không phải gọi nhiều lần
+        var driveId = await GetDriveId().ConfigureAwait(false);
+        
+        foreach (var kvp in updates)
+        {
+            await semaphore.WaitAsync().ConfigureAwait(false);
+            
+            var shareUrl = kvp.Key;
+            var expirationDateTime = kvp.Value;
+            
+            var task = Task.Run(async () =>
+            {
+                try
+                {
+                    var success = await UpdateShareLinkExpirationByUrlAsync(shareUrl, expirationDateTime).ConfigureAwait(false);
+                    lock (results)
+                    {
+                        results[shareUrl] = success;
+                    }
+                }
+                catch (Exception ex)
+                {
+                    Console.WriteLine($"Error updating {shareUrl}: {ex.Message}");
+                    lock (results)
+                    {
+                        results[shareUrl] = false;
+                    }
+                }
+                finally
+                {
+                    semaphore.Release();
+                }
+            });
+            
+            tasks.Add(task);
+        }
+        
+        await Task.WhenAll(tasks).ConfigureAwait(false);
+        
+        return results;
+    }
+    
+    /// <summary>
+    /// Lấy item ID từ share URL
+    /// </summary>
+    /// <param name="shareUrl">URL share link</param>
+    /// <returns>ID của item</returns>
+    public async Task<string> GetItemIdFromShareUrlAsync(string shareUrl)
+    {
+        var info = await GetShareLinkInfoAsync(shareUrl).ConfigureAwait(false);
+        return info?.itemId;
+    }
+    
+    /// <summary>
+    /// Lấy tất cả thông tin permissions của một item
+    /// </summary>
+    public async Task<List<ShareLinkInfo>> GetAllShareLinkInfoAsync(string itemId)
+    {
+        var result = new List<ShareLinkInfo>();
+        
+        try
+        {
+            string driveId = await GetDriveId().ConfigureAwait(false);
+            
+            var permissions = await graphClient.Drives[driveId].Items[itemId].Permissions
+                .GetAsync().ConfigureAwait(false);
+            
+            if (permissions?.Value != null)
+            {
+                foreach (var permission in permissions.Value)
+                {
+                    if (permission.Link != null)
+                    {
+                        result.Add(new ShareLinkInfo
+                        {
+                            permissionId = permission.Id,
+                            itemId = itemId,
+                            shareUrl = permission.Link.WebUrl,
+                            type = permission.Link.Type,
+                            scope = permission.Link.Scope,
+                            expirationDateTime = permission.ExpirationDateTime,
+                            hasPassword = permission.HasPassword ?? false,
+                            createdBy = permission.GrantedToV2?.User?.DisplayName,
+                            createdDateTime = permission.GrantedToV2?.User?.DisplayName != null ? DateTimeOffset.Now : null
+                        });
+                    }
+                }
+            }
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Error getting all share link info for item '{itemId}': {ex.Message}");
+        }
+        
+        return result;
+    }
+    
+    /// <summary>
+    /// Cập nhật expiration date cho share link
+    /// </summary>
+    /// <param name="itemId">ID của item được share</param>
+    /// <param name="permissionId">ID của permission (lấy từ GetShareLinkInfoAsync hoặc GetAllShareLinkInfoAsync)</param>
+    /// <param name="expirationDateTime">Thời gian hết hạn mới</param>
+    /// <returns>True nếu thành công</returns>
+    public async Task<bool> UpdateShareLinkExpirationAsync(string itemId, string permissionId, DateTimeOffset expirationDateTime)
+    {
+        try
+        {
+            string driveId = await GetDriveId().ConfigureAwait(false);
+            
+            var permission = new Permission
+            {
+                ExpirationDateTime = expirationDateTime
+            };
+            
+            await graphClient.Drives[driveId].Items[itemId].Permissions[permissionId]
+                .PatchAsync(permission).ConfigureAwait(false);
+            
+            return true;
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Error updating share link expiration: {ex.Message}");
+            return false;
+        }
+    }
+    
+    /// <summary>
+    /// Cập nhật expiration date cho share link bằng share URL
+    /// </summary>
+    /// <param name="shareUrl">URL của share link</param>
+    /// <param name="expirationDateTime">Thời gian hết hạn mới</param>
+    /// <returns>True nếu thành công</returns>
+    public async Task<bool> UpdateShareLinkExpirationByUrlAsync(string shareUrl, DateTimeOffset expirationDateTime)
+    {
+        try
+        {
+            // Lấy thông tin chi tiết từ share URL
+            var linkInfo = await GetShareLinkInfoAsync(shareUrl).ConfigureAwait(false);
+            
+            if (linkInfo == null || string.IsNullOrEmpty(linkInfo.itemId) || string.IsNullOrEmpty(linkInfo.permissionId))
+            {
+                Console.WriteLine("Cannot get item ID or permission ID from share URL");
+                return false;
+            }
+            
+            // Cập nhật expiration date
+            return await UpdateShareLinkExpirationAsync(linkInfo.itemId, linkInfo.permissionId, expirationDateTime).ConfigureAwait(false);
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Error updating share link expiration by URL: {ex.Message}");
+            return false;
+        }
+    }
+    
+    /// <summary>
+    /// Tạo share link với expiration date và password
+    /// </summary>
+    /// <param name="itemId">ID của item cần share</param>
+    /// <param name="expirationDateTime">Thời gian hết hạn (nullable)</param>
+    /// <param name="password">Mật khẩu bảo vệ (nullable)</param>
+    /// <param name="scope">Phạm vi: "anonymous" hoặc "organization"</param>
+    /// <param name="type">Loại: "view", "edit", "embed"</param>
+    /// <returns>Share link info</returns>
+    public async Task<ShareLinkInfo> CreateShareLinkWithOptionsAsync(
+        string itemId, 
+        DateTimeOffset? expirationDateTime = null,
+        string password = null,
+        string scope = "anonymous", 
+        string type = "view")
+    {
+        try
+        {
+            string driveId = await GetDriveId().ConfigureAwait(false);
+            
+            var requestBody = new Microsoft.Graph.Drives.Item.Items.Item.CreateLink.CreateLinkPostRequestBody
+            {
+                Type = type,
+                Scope = scope,
+                ExpirationDateTime = expirationDateTime,
+                Password = password
+            };
+            
+            var permission = await graphClient.Drives[driveId].Items[itemId]
+                .CreateLink
+                .PostAsync(requestBody).ConfigureAwait(false);
+            
+            return new ShareLinkInfo
+            {
+                permissionId = permission?.Id,
+                itemId = itemId,
+                shareUrl = permission?.Link?.WebUrl,
+                type = permission?.Link?.Type,
+                scope = permission?.Link?.Scope,
+                expirationDateTime = permission?.ExpirationDateTime,
+                hasPassword = !string.IsNullOrEmpty(password),
+                password = password // Lưu ý: password chỉ có thể set khi tạo, không get được sau này
+            };
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Error creating share link with options: {ex.Message}");
+            return null;
+        }
+    }
+    
+    /// <summary>
+    /// Xóa share link (revoke permission)
+    /// </summary>
+    public async Task<bool> DeleteShareLinkAsync(string itemId, string permissionId)
+    {
+        try
+        {
+            string driveId = await GetDriveId().ConfigureAwait(false);
+            
+            await graphClient.Drives[driveId].Items[itemId].Permissions[permissionId]
+                .DeleteAsync().ConfigureAwait(false);
+            
+            return true;
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Error deleting share link: {ex.Message}");
+            return false;
+        }
+    }
+
+    private async Task<string> GetDriveId(string siteId)
+    {
+        var drive = await graphClient.Sites[siteId].Drive.GetAsync().ConfigureAwait(false);
+        return drive.Id;
+    }
+    
+    public async Task<string> GetDriveId()
+    {
+        // Sử dụng cache để tránh gọi API nhiều lần
+        if (!string.IsNullOrEmpty(_cachedDriveId))
+        {
+            return _cachedDriveId;
+        }
+        
+        lock (_cacheLock)
+        {
+            // Double-check locking pattern
+            if (!string.IsNullOrEmpty(_cachedDriveId))
+            {
+                return _cachedDriveId;
+            }
+        }
+        
+        var siteId = await GetSiteId().ConfigureAwait(false);
+        var drive = await graphClient.Sites[siteId].Drive.GetAsync().ConfigureAwait(false);
+        
+        lock (_cacheLock)
+        {
+            _cachedDriveId = drive.Id;
+        }
+        
+        return _cachedDriveId;
+    }
+
+    public async Task<string> GetAccessToken()
+    {
+        var app = ConfidentialClientApplicationBuilder.Create(secretKey.clientId)
+            .WithClientSecret(secretKey.clientSecret)
+            .WithAuthority(new Uri($"https://login.microsoftonline.com/{secretKey.tenantId}/v2.0"))
+            .Build();
+
+        string[] scopes = { "https://graph.microsoft.com/.default" };
+        var result = await app.AcquireTokenForClient(scopes).ExecuteAsync().ConfigureAwait(false);
+
+        return result.AccessToken;
+    }
+    //public async Task<string> GetUserId()
+    //{
+    //    string userPrincipalName = "vf.admin@itexam.online";
+    //    return await GetUserId(userPrincipalName).ConfigureAwait(false);
+    //}
+    //public async Task<string> GetUserId(string userPrincipalName)
+    //{
+    //    //var graphServiceClient = GetGraphServiceClient();
+    //    // Sử dụng graphServiceClient để thực hiện các hoạt động
+    //    try
+    //    {
+    //        var me = await graphClient.Users.GetAsync().ConfigureAwait(false);
+    //        return "me";//.Id;
+    //    }
+    //    catch (Exception ex)
+    //    {
+    //        Console.WriteLine(ex.Message);
+    //        return null;
+    //    }
+    //}
+    public async Task<string> GetSiteId() //xài được
+    {
+        string siteName = "Tài nguyên Online";
+        return await GetSiteId(siteName).ConfigureAwait(false);
+    }
+    
+    public async Task<string> GetSiteId(string siteName)
+    {
+        // Sử dụng cache để tránh gọi API nhiều lần
+        if (!string.IsNullOrEmpty(_cachedSiteId))
+        {
+            return _cachedSiteId;
+        }
+        
+        lock (_cacheLock)
+        {
+            // Double-check locking pattern
+            if (!string.IsNullOrEmpty(_cachedSiteId))
+            {
+                return _cachedSiteId;
+            }
+        }
+        
+        try
+        {
+            // Tìm kiếm site bằng tên
+            var sites = await graphClient.Sites.GetAsync().ConfigureAwait(false);
+            var site = sites.Value.Find(x => x.DisplayName == siteName);
+            
+            if (site != null)
+            {
+                lock (_cacheLock)
+                {
+                    _cachedSiteId = site.Id;
+                }
+                return _cachedSiteId;
+            }
+            
+            return null;
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine(ex.Message);
+            return null;
+        }
+    }
+
+    #region Private Members
+    private GraphServiceClient GetGraphServiceClientLazy()
+    {
+        var scopes = new[] { "https://graph.microsoft.com/.default" };
+        var graphServiceClient = new GraphServiceClient(_tokenCredential.Value, scopes);
+        return graphServiceClient;
+    }
+    
+    /// <summary>
+    /// Xóa cache của SiteId và DriveId
+    /// Sử dụng khi cần refresh hoặc khi có lỗi
+    /// </summary>
+    public void ClearCache()
+    {
+        lock (_cacheLock)
+        {
+            _cachedSiteId = null;
+            _cachedDriveId = null;
+        }
+    }
+    
+    /// <summary>
+    /// Pre-load cache cho SiteId và DriveId
+    /// Gọi method này khi khởi tạo để tránh delay lần đầu
+    /// </summary>
+    public async Task PreloadCacheAsync()
+    {
+        await GetSiteId().ConfigureAwait(false);
+        await GetDriveId().ConfigureAwait(false);
+    }
+    #endregion
+}
+public enum TypeOfKey
+{
+    TaiNguyen = 1,
+    NopBai = 2
+}
+public class SecretKey
+{
+
+    public SecretKey() { }
+    public SecretKey GetSecretKey(TypeOfKey typeOfKey)
+    {
+        SecretKey secretKey;
+        switch (typeOfKey)
+        {
+            case TypeOfKey.TaiNguyen:
+                secretKey = new SecretKey
+                {
+                    tenantId = "040a68a4-986c-4029-91d3-804e26032a77",
+                    clientId = "2cee2afd-952d-4707-85fb-8024869f3fa7",
+                    clientSecret = LoadXML.GetConfigValue("clientSecret_SharePoint_TaiNguyenOnline", true)
+                };
+                break;
+            case TypeOfKey.NopBai:
+                secretKey = new SecretKey
+                {
+                    tenantId = "fd3a56c8-5a00-4817-ac69-f1cf4c8974ea",
+                    clientId = "93b0d5cc-6483-4715-8e9d-d1a091937c94",
+                    clientSecret = LoadXML.GetConfigValue("clientSecret_OfficeAPI", true)
+                };
+                break;
+            default:
+                secretKey = new SecretKey();
+                break;
+        }
+        return secretKey;
+    }
+    public string tenantId { get; private set; }
+    public string clientId { get; private set; }
+    public string clientSecret { get; private set; }
+}
+
+public class GraphItem
+{
+    public string id { get; set; }
+    public string name { get; set; }
+    public object folder { get; set; }
+    public object file { get; set; }
+
+    /// <summary>
+    /// Kiểm tra xem item này có phải là folder không
+    /// </summary>
+    public bool IsFolder => folder != null;
+
+    /// <summary>
+    /// Kiểm tra xem item này có phải là file không
+    /// </summary>
+    public bool IsFile => file != null;
+
+    /// <summary>
+    /// Kích thước file (nếu là file)
+    /// </summary>
+    public long? size { get; set; }
+
+    /// <summary>
+    /// Thời gian tạo
+    /// </summary>
+    public DateTimeOffset? createdDateTime { get; set; }
+
+    /// <summary>
+    /// Thời gian chỉnh sửa cuối cùng
+    /// </summary>
+    public DateTimeOffset? lastModifiedDateTime { get; set; }
+
+    /// <summary>
+    /// URL để xem/mở item trên SharePoint
+    /// </summary>
+    public string webUrl { get; set; }
+
+    /// <summary>
+    /// URL để share item (nếu có)
+    /// </summary>
+    public string shareUrl { get; set; }
+
+    /// <summary>
+    /// Đường dẫn đầy đủ của item
+    /// </summary>
+    public string path { get; set; }
+}
+
+/// <summary>
+/// Thông tin chi tiết về share link
+/// </summary>
+public class ShareLinkInfo
+{
+    /// <summary>
+    /// ID của permission/share link
+    /// </summary>
+    public string permissionId { get; set; }
+    
+    /// <summary>
+    /// ID của item được share
+    /// </summary>
+    public string itemId { get; set; }
+    
+    /// <summary>
+    /// URL của share link
+    /// </summary>
+    public string shareUrl { get; set; }
+    
+    /// <summary>
+    /// Loại link: view, edit, embed
+    /// </summary>
+    public string type { get; set; }
+    
+    /// <summary>
+    /// Phạm vi: anonymous, organization
+    /// </summary>
+    public string scope { get; set; }
+    
+    /// <summary>
+    /// Mật khẩu bảo vệ (nếu có)
+    /// </summary>
+    public string password { get; set; }
+    
+    /// <summary>
+    /// Có yêu cầu mật khẩu không
+    /// </summary>
+    public bool hasPassword { get; set; }
+    
+    /// <summary>
+    /// Ngày hết hạn
+    /// </summary>
+    public DateTimeOffset? expirationDateTime { get; set; }
+    
+    /// <summary>
+    /// Người tạo share link
+    /// </summary>
+    public string createdBy { get; set; }
+    
+    /// <summary>
+    /// Thời gian tạo
+    /// </summary>
+    public DateTimeOffset? createdDateTime { get; set; }
+    
+    /// <summary>
+    /// Link có cho phép download không
+    /// </summary>
+    public bool? preventDownload { get; set; }
+}
+
+public class GraphResponse
+{
+    public List<GraphItem> value { get; set; }
+    public string nextLink { get; set; }
+}

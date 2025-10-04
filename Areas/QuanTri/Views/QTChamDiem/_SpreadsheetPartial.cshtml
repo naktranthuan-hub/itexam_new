@@ -1,0 +1,17 @@
+﻿@Html.DevExpress().Spreadsheet(settings => {
+    settings.Name = "spreadSheet";
+    settings.CallbackRouteValues = new { Controller = "QTChamDiem", Action = "OpenFile" };
+    //settings.CustomActionRouteValues = new { Controller = "QTChamDiem", Action = "OpenFile" };
+    settings.Width = System.Web.UI.WebControls.Unit.Percentage(100);
+    settings.Height = System.Web.UI.WebControls.Unit.Percentage(98);
+    settings.ReadOnly = true;
+    settings.WorkDirectory = "/App_Data";
+    settings.RibbonMode = SpreadsheetRibbonMode.None;
+    settings.ClientSideEvents.BeginCallback = "OnSpreadsheetBeginCallback";
+    settings.ClientSideEvents.EndCallback = "OnSpreadsheetEndCallback";
+    settings.ClientSideEvents.Init = "OnInited";
+    settings.ShowConfirmOnLosingChanges = false;
+    settings.SettingsLoadingPanel.Text = "Đang tải file...";
+    settings.SettingsLoadingPanel.Enabled = true;
+    settings.ShowSheetTabs = false;
+}).GetHtml()

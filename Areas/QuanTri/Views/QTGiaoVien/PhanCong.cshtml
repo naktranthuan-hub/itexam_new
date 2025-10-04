@@ -11,6 +11,15 @@
                 .LoadAction("GetPhanCong")
                 .UpdateAction("UpdatePhanCong")
                 .LoadParams(new {matruong = AuthHelper.GetLoggedInUserInfo().MaTruong })
+                .OnBeforeSend(@<text>
+                    function (operation, ajaxOptions) {
+                        if (operation !== "load") {
+                            ajaxOptions.headers={
+                                tenTaiKhoan : "@AuthHelper.GetLoggedInUserInfo().TenTaiKhoan"
+                            };
+                        }
+                    }
+                </text>)
                 .Key("TenTaiKhoan"))
             .Scrolling(s => s.Mode(GridScrollingMode.Virtual).ShowScrollbar(ShowScrollbarMode.OnScroll))
             .FilterRow(f => f.Visible(true))

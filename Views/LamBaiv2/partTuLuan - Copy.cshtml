@@ -1,0 +1,78 @@
+﻿@model TracNghiemHocSinh.Controllers.CauHoiViewModel
+@{
+    string fileType = Model.DapAn.Decrypt();
+    fileType = fileType.Left(fileType.Length - 3);
+}
+<style>
+    #progress-container {
+        width: 100%;
+        background-color: #f0f0f0;
+        border-radius: 5px;
+        overflow: hidden;
+    }
+
+    #progress-bar {
+        width: 0;
+        height: 20px;
+        background-color: #4CAF50;
+        transition: width 0.3s ease-out;
+    }
+</style>
+@switch (fileType.ToFileType())
+{
+    case FileType.Word:
+    case FileType.Excel:
+    case FileType.PowerPoint:
+        {
+            <div class="custom-file">
+                <ul>
+                    <li>
+                        <span>Bước 1:</span>
+                        <label for="tuluan-file-input-@Model.Id" class="btn btn-outline-success">Chọn tệp</label>
+                        <input type="file" id="tuluan-file-input-@Model.Id" class="tuluan-file-input"
+                               accept="@fileType" onchange="fileInputChange(this)" data-fileType="@fileType" data-chiTietBangDiemId="@Model.chiTietBangDiemId" data-quizId="@Model.Id" />
+                        <span class="tuluan-file-name" id="file-name-@Model.Id">Chưa chọn tệp</span>
+                    </li>
+                    <li class="tuluan-buoc2-@Model.Id d-none">
+                        <span>Bước 2:</span>
+                        <button id="btnUpload-@Model.Id" class="btn btn-primary">
+                            Lưu tệp bài làm
+                            <span class="spinner-border spinner-border-sm d-none spinner-@Model.Id"></span>
+                        </button>
+
+                    </li>
+                    <li id="tuluan-buoc3-@Model.Id" class="tuluan-buoc3 d-none">
+                        Tệp tin đã được lưu.
+                    </li>
+                </ul>
+            </div>
+
+            break;
+        }
+    case FileType.ShortAnswer:
+        {
+            <div class="form-group row">
+                <label for="tuluan-shortAnswer-input-@Model.Id">Câu trả lời</label>
+                <div>
+                    <textarea type="text" multiple="multiple" rows="5" class="form-control" onchange="shortAnswerChange(this)" data-fileType="@fileType" data-chiTietBangDiemId="@Model.chiTietBangDiemId" 
+                           data-quizId="@Model.Id" id="tuluan-shortAnswer-input-@Model.Id" placeholder="Nhập câu trả lời vào đây!"></textarea>
+                    <small class="form-text text-danger yellow">Câu trả lời không phân biệt chữ HOA hay thường</small>
+                </div>
+
+            </div>
+            break;
+        }
+    case FileType.Video:
+        {
+            <div class="form-group row">
+                <label for="tuluan-link-input-@Model.Id">Link video trên Youtube</label>
+                <div>
+                    <input type="text" class="form-control" onchange="linkOnChange(this)" data-fileType="@fileType" data-chiTietBangDiemId="@Model.chiTietBangDiemId" 
+                           data-quizId="@Model.Id" id="tuluan-link-input-@Model.Id" placeholder="Dán liên kết Youtube vào đây!">
+                    <small class="form-text text-danger yellow">Vui lòng nhập thông tin chính xác.</small>
+                </div>
+
+            </div>
+            break;
+        }
+}

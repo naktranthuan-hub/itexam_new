@@ -1,0 +1,4 @@
+﻿[*.cs]
+
+# Default severity for analyzer diagnostics with category 'Async/await'
+dotnet_analyzer_diagnostic.category-Async/await.severity = silent

@@ -1,0 +1,47 @@
+﻿
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+@*Nội dung popup đăng nhập*@
+@section body{
+    <!--JS và CSS cho trang chủ-->
+    <link href="~/Content/php-email-form/php-email-form.css" rel="stylesheet" />
+    <!--Link tới file js của DevExtreme-->
+    @*@Scripts.Render(new NameOfBundles().jsDevCustomAll)*@
+    <script src="~/Scripts/dx.all.js"></script>
+    <script src="~/Scripts/aspnet/dx.aspnet.data.js"></script>
+    <script src="~/Scripts/aspnet/dx.aspnet.mvc.js"></script>
+    @Styles.Render(new NameOfBundles().cssDev)
+}
+
+@{
+    Html.RenderAction("Content_DangNhap", "Home");
+}
+
+@*==================================================Nội dung view Tài liệu online*@
+<div id="noidung">
+    <div class="container" style=" min-height: 698px; height: 100%; padding-top: 110px;">
+        <div style="min-width:100px;">
+            <a style="text-decoration:none" href="#" onclick="window.location.href='Index'"> ⇦ Quay lại</a>
+        </div>
+    </div>
+</div>
+<script>
+    $(document).ready(function () {
+        $.ajax({
+            url: '@Url.Action("part_NoiDungHocSinh_Button")',
+            success: function (data) {
+                $("#noidung").html(data)
+            }
+        })
+    })
+</script>
+<style>
+    .glow-text {
+        font-size: 40px;
+        color: #fff; /* Màu văn bản */
+        text-shadow: 0 0 10px #ff0000, /* Màu phát quang đỏ */
+        0 0 20px #ff0000, 0 0 30px #ff0000, 0 0 40px #ff0000, 0 0 50px #ff0000, 0 0 60px #ff0000, 0 0 70px #ff0000;
+    }
+</style>

@@ -23,7 +23,7 @@
                 .LoadParams(new {matruong = AuthHelper.GetLoggedInUserInfo().MaTruong })
                 .Key("MaKyKT"))
             .RowAlternationEnabled(true)
-            .Scrolling(s => s.Mode(GridScrollingMode.Standard).ShowScrollbar(ShowScrollbarMode.OnScroll))
+            .Scrolling(s => s.Mode(GridScrollingMode.Standard).ShowScrollbar(ShowScrollbarMode.Always))
             .FilterRow(f => f.Visible(true))
             .HeaderFilter(h => h.Visible(false))
             .RemoteOperations(true)
@@ -33,10 +33,10 @@
             .Columns(columns => {
                 columns.AddFor(m => m.HocKy).Caption("Học kỳ").GroupIndex(1).Visible(false);
                 columns.AddFor(m => m.OnTap_KiemTra).Caption("Loại").GroupIndex(0).Visible(false);
-                columns.AddFor(m => m.MaKyKT).Width("3%").Caption("Id").SortOrder(SortOrder.Asc).SortIndex(1);
-                columns.AddFor(m => m.OrderNo).Width("3%").Caption("No.").SortOrder(SortOrder.Asc).SortIndex(0);
-                columns.AddFor(m => m.TenKyKT).Width("20%").Caption("Tên");
-                columns.AddFor(m => m.KhoiLop).Width("7%").Caption("Khối")
+                columns.AddFor(m => m.MaKyKT).Width("3%").Visible(false).Caption("Id").SortOrder(SortOrder.Asc).SortIndex(1);
+                columns.AddFor(m => m.OrderNo).Width(50).MinWidth(50).Caption("No.").SortOrder(SortOrder.Asc).SortIndex(0);
+                columns.AddFor(m => m.TenKyKT).Width(300).MinWidth(250).Caption("Tên");
+                columns.AddFor(m => m.KhoiLop).Width("10%").MinWidth(75).Caption("Khối")
                                                             //.Lookup(l=>l.DataSource(d=>d.WebApi()
                                                             //                        .Area("QuanTri")
                                                             //                        .RouteName("APIQTLopApi")
@@ -54,22 +54,22 @@
                                                             .CellTemplate(new JS("cellTemplate"))
                                                             .AllowSorting(false).AllowFiltering(false)
                                                             .EditCellTemplate(new TemplateName("tempKhoi"));
-                columns.AddFor(m => m.TongSoCauHoi).Width("8%").Caption("Tổng số câu hỏi");
-                columns.AddFor(m => m.LuaChonPhanLoaiCauHoi).Width("7%").AllowSorting(false).AllowFiltering(false).Caption("Phân loại").EditCellTemplate(new TemplateName("tempPhanLoai")).CellTemplate(
+                columns.AddFor(m => m.TongSoCauHoi).Width(100).Caption("Tổng số câu hỏi");
+                columns.AddFor(m => m.LuaChonPhanLoaiCauHoi).Width(120).AllowSorting(false).AllowFiltering(false).Caption("Phân loại").EditCellTemplate(new TemplateName("tempPhanLoai")).CellTemplate(
                                                             @<text>
-                                                            <% if (data.LuaChonPhanLoaiCauHoi == "1:0,2:0,3:0,4:0,5:0,6:0") {%>
+                                                            <% if (data.LuaChonPhanLoaiCauHoi == "1:0,2:0,3:0,4:0,5:0,6:0,7:0,8:0,9:0,10:0") {%>
                                                                    <span style="color:red">Lỗi phân loại</span>
                                                             <% } else {%>
                                                                    <span style="color:blue">DbClick to edit</span>
                                                             <% } %>
                                                             </text>);
-                columns.AddFor(m => m.HeSo).Width("5%").Caption("Hệ số");
-                columns.AddFor(m => m.MatMa).Width("7%").Caption("Mật mã");
-                columns.AddFor(m => m.ThoiGianLamBai).Width("10%").Caption("Thời gian làm bài (giây)");
-                columns.AddFor(m => m.TronTL).Width("10%").Caption("Trộn câu trả lời");
-                columns.AddFor(m => m.ChoPhepKT).Caption("Cho phép kiểm tra").Width("5%");
-                columns.AddFor(m => m.HienThiDiem).Caption("Báo điểm");
-                columns.AddFor(m => m.Show).Caption("Bảng điểm");
+                columns.AddFor(m => m.HeSo).Width(80).Caption("Hệ số");
+                columns.AddFor(m => m.MatMa).Width(100).Caption("Mật mã");
+                columns.AddFor(m => m.ThoiGianLamBai).Width(80).Caption("Thời gian làm bài (giây)");
+                columns.AddFor(m => m.TronTL).Caption("Trộn câu trả lời").Width(120);
+                columns.AddFor(m => m.ChoPhepKT).Caption("Cho phép kiểm tra").MinWidth(70);
+                columns.AddFor(m => m.HienThiDiem).Caption("Báo điểm").MinWidth(70);
+                columns.AddFor(m => m.Show).Caption("Bảng điểm").MinWidth(70);
             })
             .Editing(e => e.AllowUpdating(true).AllowAdding(true).StartEditAction(GridStartEditAction.DblClick).Mode(GridEditMode.Batch))
             //.OnInitNewRow("function(e){e.data={MaKyKT:0,KhoiLop:['6','7','8','9']};}")
@@ -122,7 +122,10 @@
             success: function (html) {
                 Swal.close();
                 var myDataGrid = $("#gridKyKT").dxDataGrid("instance");
-                // Display the partial view in a SweetAlert2 dialog
+                // Lấy thông tin hàng hiện tại
+                var currentRow = myDataGrid.getVisibleRows()[rowIndex];
+                var isNewRow = currentRow && currentRow.isNewRow;
+
                 Swal.fire({
                     title: 'Nhập phân loại câu hỏi <br/><h6 style="color:blue">Tick vào loại câu hỏi phía trước và cho biết tổng số câu hỏi theo loại đó</h6>',
                     html: html,
@@ -177,15 +180,39 @@
                         }
                     }
                     else {
-                        myDataGrid.cancelEditData();
-                        Swal.fire({
-                            icon: 'error',
-                            toast: true,
-                            position: 'top-end',
-                            showConfirmButton: false,
-                            title: 'Hủy bỏ gán dữ liệu mới',
-                            timer: 1000,
-                        });
+                        // Người dùng nhấn "Hủy"
+                        if (isNewRow) {
+                            // Nếu là hàng mới, chỉ đóng popup
+                            Swal.fire({
+                                icon: 'warning',
+                                toast: true,
+                                position: 'top-end',
+                                showConfirmButton: false,
+                                title: 'Đã đóng popup',
+                                timer: 1000,
+                            });
+                        } else {
+                            // Nếu là chỉnh sửa, hủy chỉnh sửa
+                            myDataGrid.cancelEditData();
+                            Swal.fire({
+                                icon: 'error',
+                                toast: true,
+                                position: 'top-end',
+                                showConfirmButton: false,
+                                title: 'Hủy bỏ gán dữ liệu mới',
+                                timer: 1000,
+                            });
+                        }
+                        //if(myDataGrid.
+                        //myDataGrid.cancelEditData();
+                        //Swal.fire({
+                        //    icon: 'error',
+                        //    toast: true,
+                        //    position: 'top-end',
+                        //    showConfirmButton: false,
+                        //    title: 'Hủy bỏ gán dữ liệu mới',
+                        //    timer: 1000,
+                        //});
                     }
                 });
             }
@@ -200,6 +227,7 @@
     function onNewRow(e) {
         e.data = {
             MaKyKT: 0,
+            TenKyKT:'(Mẫu) HKI - Ôn tập thường xuyên 1 - Lớp 6',
             //KhoiLop: ['6', '7', '8', '9']
         };
     }

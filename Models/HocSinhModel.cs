@@ -1,10 +1,5 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
+﻿using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
-using System.Linq;
-using System.Web;
-using TracNghiemHocSinh.dbTracNghiem;
 
 namespace TracNghiemHocSinh.Models
 {
@@ -27,7 +22,7 @@ namespace TracNghiemHocSinh.Models
         [DisplayName("Mật khẩu")]
         [DataType(DataType.Password)]
         public string MatKhau { get; set; }
-
+        public long GamePoint { get; set; }
         public string Email;
     }
 }

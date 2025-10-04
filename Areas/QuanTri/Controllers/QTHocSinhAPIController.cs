@@ -1,13 +1,10 @@
 ﻿using DevExpress.Xpo;
-using DevExpress.Xpo.DB;
 using DevExtreme.AspNet.Data;
 using DevExtreme.AspNet.Mvc;
 using Newtonsoft.Json;
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations;
-using System.Globalization;
 using System.Linq;
 using System.Net;
 using System.Net.Http;
@@ -20,7 +17,8 @@ using TracNghiemHocSinh.dbTracNghiem;
 namespace TracNghiemHocSinh.Controllers
 {
     // If you need to use Data Annotation attributes, attach them to this view model instead of an XPO data model.
-    public class QTHocSinhViewModel {
+    public class QTHocSinhViewModel
+    {
         public int Id { get; set; }
         public int STTTrongLop { get; set; }
         public string HoTen { get; set; }
@@ -40,11 +38,12 @@ namespace TracNghiemHocSinh.Controllers
         // For additional information, refer to the following help topic: https://docs.devexpress.com/XPO/14810/design-time-features/data-model-wizard#4
         private UnitOfWork _uow = new UnitOfWork();
 
-        
+
 
         [HttpGet]
-        public async Task<HttpResponseMessage> Get(string tentaikhoan, string matruong,DataSourceLoadOptions loadOptions) {
-            List<string> tblLops = _uow.Query<tblLop>().Where(x=>x.TenTaiKhoan.TenTaiKhoan==tentaikhoan).Select(i=>i.TenLop).ToList();
+        public async Task<HttpResponseMessage> Get(string tentaikhoan, string matruong, DataSourceLoadOptions loadOptions)
+        {
+            List<string> tblLops = _uow.Query<tblLop>().Where(x => x.TenTaiKhoan.TenTaiKhoan == tentaikhoan).Select(i => i.TenLop).ToList();
             var hocsinh = _uow.Query<tblHocSinh>().Select(i => new QTHocSinhViewModel
             {
                 Id = i.Id,
@@ -57,7 +56,7 @@ namespace TracNghiemHocSinh.Controllers
                 MatKhau = i.MatKhau,
                 RoleType = i.RoleType,
                 Email = i.Email
-            }).Where(x => x.MaTruong == matruong && tblLops.Contains(x.Lop)).Select(x=>x);
+            }).Where(x => x.MaTruong == matruong && tblLops.Contains(x.Lop)).Select(x => x);
             //var tblhocsinhs = _uow.Query<tblHocSinh>().Where(x=>x.MaTruong.MaTruong==matruong).Select(i => new QTHocSinhViewModel {
             //    Id = i.Id,
             //    STTTrongLop = i.STTTrongLop,
@@ -70,7 +69,7 @@ namespace TracNghiemHocSinh.Controllers
             //    RoleType = i.RoleType,
             //    Email = i.Email
             //});
-           //.Any(x => tblLops.Contains(x.Lop))
+            //.Any(x => tblLops.Contains(x.Lop))
             // If underlying data is a large SQL table, specify PrimaryKey and PaginateViaPrimaryKey.
             // This can make SQL execution plans more efficient.
             // For more detailed information, please refer to this discussion: https://github.com/DevExpress/DevExtreme.AspNet.Data/issues/336.
@@ -81,7 +80,8 @@ namespace TracNghiemHocSinh.Controllers
         }
 
         [HttpPost]
-        public async Task<HttpResponseMessage> Post(FormDataCollection form) {
+        public async Task<HttpResponseMessage> Post(FormDataCollection form)
+        {
             var model = new tblHocSinh(_uow);
             var viewModel = new QTHocSinhViewModel();
             var values = JsonConvert.DeserializeObject<IDictionary>(form.Get("values"));
@@ -99,20 +99,22 @@ namespace TracNghiemHocSinh.Controllers
             }
             catch (Exception ex)
             {
-                return Request.CreateErrorResponse(HttpStatusCode.BadRequest,ex.Message);
+                return Request.CreateErrorResponse(HttpStatusCode.BadRequest, ex.Message);
             }
 
             return Request.CreateResponse(HttpStatusCode.Created, new { model.Id });
         }
 
         [HttpPut]
-        public async Task<HttpResponseMessage> Put(FormDataCollection form) {
+        public async Task<HttpResponseMessage> Put(FormDataCollection form)
+        {
             var key = Convert.ToInt32(form.Get("key"));
             var model = _uow.GetObjectByKey<tblHocSinh>(key, true);
-            if(model == null)
+            if (model == null)
                 return Request.CreateResponse(HttpStatusCode.Conflict, "Object not found");
 
-            var viewModel = new QTHocSinhViewModel {
+            var viewModel = new QTHocSinhViewModel
+            {
                 Id = model.Id,
                 STTTrongLop = model.STTTrongLop,
                 HoTen = model.HoTen,
@@ -140,7 +142,8 @@ namespace TracNghiemHocSinh.Controllers
         }
 
         [HttpDelete]
-        public async Task Delete(FormDataCollection form) {
+        public async Task Delete(FormDataCollection form)
+        {
             var key = Convert.ToInt32(form.Get("key"));
             var model = _uow.GetObjectByKey<tblHocSinh>(key, true);
 
@@ -150,21 +153,24 @@ namespace TracNghiemHocSinh.Controllers
 
 
         [HttpGet]
-        public async Task<HttpResponseMessage> tblDSTruongTHCSLookup(DataSourceLoadOptions loadOptions) {
+        public async Task<HttpResponseMessage> tblDSTruongTHCSLookup(DataSourceLoadOptions loadOptions)
+        {
             var lookup = from i in _uow.Query<tblDSTruongTHCS>()
                          orderby i.TenTruong
-                         select new {
+                         select new
+                         {
                              Value = i.MaTruong,
                              Text = i.TenTruong
                          };
             return Request.CreateResponse(await DataSourceLoader.LoadAsync(lookup, loadOptions));
         }
         [HttpGet]
-        public async Task<HttpResponseMessage> dsLop(DataSourceLoadOptions loadOptions,string matruong)
+        public async Task<HttpResponseMessage> dsLop(DataSourceLoadOptions loadOptions, string matruong)
         {
-            var lookup = from i in _uow.Query<tblLop>() orderby i.MaLop
+            var lookup = from i in _uow.Query<tblLop>()
+                         orderby i.MaLop
                          where i.MaTruong.MaTruong.ToLower() == matruong
-                        select new {Value=i.TenLop, Text=i.TenLop};
+                         select new { Value = i.TenLop, Text = i.TenLop };
             return Request.CreateResponse(await DataSourceLoader.LoadAsync(lookup, loadOptions));
         }
 
@@ -179,40 +185,53 @@ namespace TracNghiemHocSinh.Controllers
         const string ROLE_TYPE = nameof(tblHocSinh.RoleType);
         const string EMAIL = nameof(tblHocSinh.Email);
 
-        private void PopulateViewModel(QTHocSinhViewModel viewModel, IDictionary values) {
-            if(values.Contains(ID)) {
+        private void PopulateViewModel(QTHocSinhViewModel viewModel, IDictionary values)
+        {
+            if (values.Contains(ID))
+            {
                 viewModel.Id = Convert.ToInt32(values[ID]);
             }
-            if(values.Contains(STTTRONG_LOP)) {
+            if (values.Contains(STTTRONG_LOP))
+            {
                 viewModel.STTTrongLop = Convert.ToInt32(values[STTTRONG_LOP]);
             }
-            if(values.Contains(HO_TEN)) {
+            if (values.Contains(HO_TEN))
+            {
                 viewModel.HoTen = Convert.ToString(values[HO_TEN]);
             }
-            if(values.Contains(LOP)) {
+            if (values.Contains(LOP))
+            {
                 viewModel.Lop = Convert.ToString(values[LOP]);
             }
-            if(values.Contains(DA_DANG_NHAP)) {
-                viewModel.DaDangNhap = Convert.ToBoolean(values[DA_DANG_NHAP]);
+            if (values.Contains(DA_DANG_NHAP))
+            {
+                viewModel.DaDangNhap = values[DA_DANG_NHAP].Equals(true);
+                //viewModel.DaDangNhap = Convert.ToBoolean(values[DA_DANG_NHAP]);
             }
-            if(values.Contains(DA_KIEM_TRA)) {
+            if (values.Contains(DA_KIEM_TRA))
+            {
                 viewModel.DaKiemTra = Convert.ToBoolean(values[DA_KIEM_TRA]);
             }
-            if(values.Contains(MA_TRUONG)) {
+            if (values.Contains(MA_TRUONG))
+            {
                 viewModel.MaTruong = Convert.ToString(values[MA_TRUONG]);
             }
-            if(values.Contains(MAT_KHAU)) {
+            if (values.Contains(MAT_KHAU))
+            {
                 viewModel.MatKhau = Convert.ToString(values[MAT_KHAU]);
             }
-            if(values.Contains(ROLE_TYPE)) {
+            if (values.Contains(ROLE_TYPE))
+            {
                 viewModel.RoleType = Convert.ToString(values[ROLE_TYPE]);
             }
-            if(values.Contains(EMAIL)) {
+            if (values.Contains(EMAIL))
+            {
                 viewModel.Email = Convert.ToString(values[EMAIL]);
             }
         }
 
-        private async Task CopyToModelAsync(QTHocSinhViewModel viewModel, tblHocSinh model) {
+        private async Task CopyToModelAsync(QTHocSinhViewModel viewModel, tblHocSinh model)
+        {
             System.Web.HttpCookie user = System.Web.HttpContext.Current.Request.Cookies["User"];
             string matruong = user.Values["MaTruong"];
             model.Id = viewModel.Id;
@@ -227,19 +246,23 @@ namespace TracNghiemHocSinh.Controllers
             model.Email = viewModel.Email;
         }
 
-        private string GetFullErrorMessage(ModelStateDictionary modelState) {
+        private string GetFullErrorMessage(ModelStateDictionary modelState)
+        {
             var messages = new List<string>();
 
-            foreach(var entry in modelState) {
-                foreach(var error in entry.Value.Errors)
+            foreach (var entry in modelState)
+            {
+                foreach (var error in entry.Value.Errors)
                     messages.Add(error.ErrorMessage);
             }
 
             return String.Join(" ", messages);
         }
 
-        protected override void Dispose(bool disposing) {
-            if (disposing) {
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing)
+            {
                 _uow.Dispose();
             }
             base.Dispose(disposing);

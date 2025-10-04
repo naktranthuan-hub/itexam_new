@@ -11,10 +11,11 @@
     <script src="~/Scripts/aspnet/dx.aspnet.data.js"></script>
     <script src="~/Scripts/aspnet/dx.aspnet.mvc.js"></script>
     <link href="~/Content/dx.light.css" rel="stylesheet" />
-    <script src="~/Content/AdminLTE/plugins/codemirror/codemirror.js"></script>
-    <link href="~/Content/AdminLTE/plugins/codemirror/codemirror.css" rel="stylesheet" />
-    <script src="~/Content/AdminLTE/plugins/codemirror/mode/pascal/pascal.js"></script>
-
+    <script src="~/Scripts/sweetalert2.all.min.js"></script>
+    <link href="~/Content/sweetalert2.min.css" rel="stylesheet" />
+    @*<script src="~/Content/AdminLTE/plugins/codemirror/codemirror.js"></script>
+        <link href="~/Content/AdminLTE/plugins/codemirror/codemirror.css" rel="stylesheet" />
+        <script src="~/Content/AdminLTE/plugins/codemirror/mode/pascal/pascal.js"></script>*@
 }
 <div style="margin-top:120px;"></div>
 <div>
@@ -58,11 +59,12 @@
             columns.AddFor(m => m.DapAnHocSinhChon).EncodeHtml(false).Width("30%").Caption("Đáp án học sinh chọn").CellTemplate(@<text>
                             @*<a href="#"> <%- data.DapAnHocSinhChon %></a>*@
                             <% if (data.DapAnHocSinhChon !="@@@@Chưa trả lời" && data.quizType == 5) { %>
-                                <a style="color:blue;text-decoration:underline;cursor:pointer"><%- data.DapAnHocSinhChon %></a>
+                                <a style="color:blue;text-decoration:underline;cursor:pointer">Xem chi tiết</a>
                             <% } else { %>
-                                <%- data.DapAnHocSinhChon %>
+                                <%= data.DapAnHocSinhChon %>
                             <% } %>
-                    </text>);;
+                    </text>);
+            columns.AddFor(m => m.fileType);
 
         })
         .LoadPanel(l => l.Text("Đang tải dữ liệu..."))
@@ -106,4 +108,14 @@
             console.log("Chưa trả lời");
         }
     }
+    function phongtohinh(e) {
+        var picPath = e.dataset.src;
+        Swal.fire({
+            imageUrl: `${picPath}`,
+            imageAlt: 'Custom image',
+            showConfirmButton: false,
+            showCloseButton: true,
+        })
+    }
+
 </script>

@@ -63,6 +63,14 @@ namespace TracNghiemHocSinh.dbTracNghiem
             get { return fMaTruong; }
             set { SetPropertyValue<tblDSTruongTHCS>(nameof(MaTruong), ref fMaTruong, value); }
         }
+        string fMaMonHoc;
+        [Size(10)]
+        [ColumnDbDefaultValue("(N'tin')")]
+        public string MaMonHoc
+        {
+            get { return fMaMonHoc; }
+            set { SetPropertyValue<string>(nameof(MaMonHoc), ref fMaMonHoc, value); }
+        }
         [Association(@"tblLopReferencestblTaiKhoanGV")]
         public XPCollection<tblLop> tblLops { get { return GetCollection<tblLop>(nameof(tblLops)); } }
     }

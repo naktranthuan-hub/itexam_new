@@ -1,0 +1,55 @@
+﻿
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>Index</title>
+    <script src="~/Scripts/jquery-3.7.1.min.js"></script>
+    <script src="~/Scripts/bootstrap.min.js"></script>
+</head>
+<body>
+    <div class="section">
+        <div class="vf-container">
+            @for (int i = 1; i <= 17; i++)
+            {
+                <div class="vf-row @("line" + i)">
+                    @for (int j = 1; j <= 22; j++)
+                    {
+                        <div class="hexagon"></div>
+                    }
+                </div>
+                <div class="vf-row @("altline" + i)">
+                    @for (int j = 1; j <= 22; j++)
+                    {
+                        <div class="hexagon"></div>
+                    }
+                </div>
+            }
+        </div>
+        <div class="signin" style="width:50%;height:50%">
+            <div class="content" style="text-align: center;">
+                <h2>HỘI LIÊN HIỆP <em>PHỤ NỮ</em> HUYỆN HÓC MÔN</h2>
+                <h5>
+                    Bạn đã thực hiện bài thi
+                </h5>
+                <h1>
+                    @Html.Raw(Model + "/30 điểm")
+                </h1>
+            </div>
+        </div>
+    </div>
+    <!-- Style -->
+    @Styles.Render("~/Content/DevExtremeBundle")
+    <link href="~/Areas/CDHocMon/Css/style.css" rel="stylesheet" />
+    <link href="~/Content/bootstrap.min.css" rel="stylesheet" />
+    <script src="~/Scripts/sweetalert2.all.min.js"></script>
+    <link href="~/Content/sweetalert2.min.css" rel="stylesheet" />
+    <link href="~/Content/LamBaiv2/styleLamBai.css" rel="stylesheet" />
+    <link href="~/Content/all-font-awesome.css" rel="stylesheet" />
+</body>
+</html>

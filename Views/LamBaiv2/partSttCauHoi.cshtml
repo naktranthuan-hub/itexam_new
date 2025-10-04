@@ -1,0 +1,44 @@
+﻿@model TracNghiemHocSinh.Models.ThongTinKyKTv2
+@{
+    int phut = 0, giay = 0;
+    phut = Model.ThoiGianLamBai / 60;
+    giay = Model.ThoiGianLamBai % 60;
+}
+<div id="thongTinHocSinh"  class="person-info">
+    Họ tên: <span id="hoTen" class="text-gardient">@AuthHelper.GetLoggedInUserInfo().HoTen</span><br />
+    Lớp: <span class="text-gardient">@AuthHelper.GetLoggedInUserInfo().Lop</span><br />
+</div>
+<div class="text-center bg-gradient-success thoigian" id="thoigian">
+    <b><span id="phut">@string.Format("{0:00}", phut)</span>:<span id="giay">@string.Format("{0:00}", giay)</span></b>
+</div>
+<div class="navCauHoi minhthuan" id="navCauHoi">
+    @{
+        for (int i = 1; i <= Model.TongSoCauHoi; i++)
+        {
+            string strID = "btnSTT" + i;
+            <button id="@strID" data-value="@i" value="@i" onclick="btn = $('#@strID');thuTuCauHoi=@i;" data-bs-target="#slideChiTietCauHoi" data-bs-slide-to="@(i - 1)" class="border btn btn-default btn-sm" style="margin-bottom:5px;">
+                @string.Format("{0:00}", i)
+            </button>
+        }
+        <div id="btnNopBai" onclick="showXacNhanNopBai()" style="max-height:unset;max-width:unset;" class="btn btn-primary btn-sm btnNopBai"><span style="margin: 0px 4px;"><i class="fat fa-share-from-square"></i></span><span>Nộp bài</span></div>
+    }
+</div>
+
+<script>
+    var indexBtn = 1;
+    $(document).ready(function () {
+        $("#btnSTT1").focus();
+        btn = $("#btnSTT1");
+    });
+    function format(input) {
+        if (input.toString().length === 1) {
+            input = "0" + input;
+        }
+        return input;
+    }
+    var btn, stt;
+    //Xử lý thời gian=========================================================
+        var mabd =@Model.MaBangDiem;
+        var thoigianconlai = @Model.ThoiGianLamBai;
+    //kết thúc xử lý thời gian=====================================================
+</script>

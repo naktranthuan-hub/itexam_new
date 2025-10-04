@@ -1,4 +1,4 @@
-﻿<link href="~/Content/baihoc.css" rel="stylesheet"/>
+﻿<link href="~/Content/baihoc.css" rel="stylesheet" />
 @model List<TracNghiemHocSinh.Controllers.BaiHoc>
 <!-- Main content -->
 <div id="top">
@@ -12,20 +12,25 @@
                     <div class="col-md-8 offset-md-2">
                         <!-- form search -->
                         @*<form action="~/BaiHoc/Index">*@
-                            <div class="input-group">
-                                <input type="search" name="searchString" class="form-control form-control-lg" placeholder="Nhập nội dung tìm kiếm ở đây">
-                                <div class="input-group-append">
-                                    <button onclick='searchContent(1)' class="btn btn-lg btn-default">
-                                        <i class="fa fa-search"></i>
-                                    </button>
-                                </div>
+                        <div class="input-group">
+                            <input type="search" name="searchString" class="form-control form-control-lg" placeholder="Nhập nội dung tìm kiếm ở đây">
+                            <div class="input-group-append">
+                                <button onclick='searchContent(1)' class="btn btn-lg btn-default">
+                                    <i class="fa fa-search"></i>
+                                </button>
                             </div>
+                        </div>
                         @*</form>*@
                         <!-- ./ form search -->
                     </div>
                 </div>
             </div>
             <!-- /.Search box -->
+            <div class="p-2">
+                <div class="text-center" style="justify-content: center;display: flex;">
+                    @Html.Action("Filter")
+                </div>
+            </div>
             <div class="card-body pb-0">
                 <div class="row content">
                     @Html.Action("Content")
@@ -42,7 +47,7 @@
             <!-- /.card-footer -->
         </div>
         <!-- /.card -->
-
+        
     </section>
     <!-- /.content -->
 </div>
@@ -55,3 +60,16 @@
 <link href="~/Content/assets/css/templatemo-space-dynamic.css" rel="stylesheet" />
 <script src="~/Scripts/baihoc.js" async></script>
 <!--/. Css/Script this page-->
+<!--Quảng cáo-->
+<div id="ad-container" class="text-center">
+    <!-- THÍCH ỨNG 1 -->
+    <ins class="adsbygoogle"
+         style="display:block"
+         data-ad-client="ca-pub-4362268220674479"
+         data-ad-slot="8555361067"
+         data-ad-format="auto"
+         data-full-width-responsive="true"></ins>
+    <script>
+        (adsbygoogle = window.adsbygoogle || []).push({});
+    </script>
+</div>

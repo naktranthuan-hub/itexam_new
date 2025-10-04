@@ -1,0 +1,91 @@
+﻿@model TracNghiemHocSinh.Controllers.FilterBaiHoc
+    <div class="row col-10">
+        <div class="col-md-2">
+            @Html.DropDownListFor(m => m.Mon, new SelectList(ViewBag.MonHoc, "Value", "Text"), "Chọn môn học", new { Name = "monHocId", id = "MonHoc", @class = "form-control", onchange = "onChanged_MonHoc(this)" })
+        </div>
+        <div class="col-md-2">
+            @Html.DropDownListFor(m => m.Cap, new SelectList(ViewBag.Cap, "Value", "Text"), "Chọn cấp", new { Name = "Cap", id = "Cap", @class = "form-control", onchange = "onChanged_Cap(this)" })
+        </div>
+
+        <div class="col-md-2">
+            @Html.DropDownListFor(m => m.Khoi, new SelectList(ViewBag.Khoi, "Value", "Text"), "Chọn khối", new {Name= "khoiId", @class = "form-control" })
+        </div>
+
+        <div class="col-md-4">
+            @Html.DropDownListFor(m => m.ChuDe, new SelectList(ViewBag.ChuDe, "Value", "Text"), "Chọn chủ đề", new { Name = "chuDeId", @class = "form-control" })
+        </div>
+        <div class="col-2">
+            <button type="button" class="btn btn-outline-primary col-5 applyFilter" onclick="filterContent(1); $('button[class*=\'clearFilter\']').slideDown();">
+                <i class="fa fa-filter"></i>
+            </button>
+            <button type="button" class="pl-2 btn btn-outline-danger col-5 clearFilter" style="display:none" onclick="clearFilter(); filterContent(1);$('button[class*=\'clearFilter\']').slideUp();">
+                <i class="fa fa-filter-circle-xmark"></i>
+            </button>
+        </div>
+    </div>
+<script>
+    $(function () {
+        clearFilter();
+    })
+    function clearFilter() {
+        $("select[name=\"monHocId\"]").val("");
+        $("select[name=\"khoiId\"]").val("");
+        $("select[name=\"chuDeId\"]").val("");
+        $("select[name=\"Cap\"]").val("");
+        var el_cap = document.getElementById("Khoi");
+        $("#Khoi").attr("disabled", el_cap.value == "");
+        $("#ChuDe").attr("disabled", el_cap.value == "");
+    }
+    function onChanged_MonHoc(e) {
+        initChuDe(e.value);
+        $("#ChuDe").attr("disabled", e.value == "");
+    }
+    function onChanged_Cap(e) {
+        var $text = $(e).find("option:selected").text();
+        console.log($text + '---' + e.value);
+        $("#Khoi").attr("disabled", e.value == "");
+        initKhoi(e.value);
+        
+    }
+    function initKhoi(_cap) {
+        $.ajax({
+            url:"@Url.Action("getKhoi")",
+            data: { cap: _cap },
+            type: "GET",
+            datatype:"json",
+            success: function (data) {
+                $('#Khoi').empty();
+                $("#Khoi").append('<option value="">Chọn khối</option>');
+                $.each(data, function (index, item) {
+                    $('#Khoi').append($('<option>', {
+                        value: item.Value,
+                        text: item.Text
+                    }, '<option/>'));
+                });
+            },
+            error: function (err) {
+                alert(err);
+            }
+        });
+    }
+    function initChuDe(_maMonHoc) {
+        $.ajax({
+            url: "@Url.Action("getChuDe")",
+            datatype: "json",
+            data: {maMonHoc:_maMonHoc},
+            success: function (data) {
+                $("#ChuDe").empty();
+                $("#ChuDe").append("<option value=''>Chọn chủ đề</option>");
+                $.each(data, function (index, item) {
+                    $("#ChuDe").append($("<option>", {
+                        value: item.Value,
+                        text: item.Text
+                    }, "</option>"));
+                });
+            },
+            error: function (err) {
+                alert(err);
+            }
+        })
+    }
+</script>

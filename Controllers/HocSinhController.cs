@@ -1,13 +1,10 @@
 ﻿using DevExpress.Xpo;
-using DevExpress.Xpo.DB;
 using DevExtreme.AspNet.Data;
 using DevExtreme.AspNet.Mvc;
 using Newtonsoft.Json;
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations;
-using System.Globalization;
 using System.Linq;
 using System.Net;
 using System.Net.Http;
@@ -20,7 +17,8 @@ using TracNghiemHocSinh.dbTracNghiem;
 namespace TracNghiemHocSinh.Controllers
 {
     // If you need to use Data Annotation attributes, attach them to this view model instead of an XPO data model.
-    public class HocSinhViewModel {
+    public class HocSinhViewModel
+    {
         public int Id { get; set; }
         public int STTTrongLop { get; set; }
         public string HoTen { get; set; }
@@ -29,6 +27,7 @@ namespace TracNghiemHocSinh.Controllers
         public string MaTruong { get; set; }
         public string MatKhau { get; set; }
         public int Khoi { get; set; }
+        public long GamePoint { get; set; }
         /// <summary>
         /// AutoPoupLogin<br/>
         ///     <b>true</b>: Popup login sẽ tự động hiển thị (dùng khi hiển thị popup đăng nhập được gọi khi hết session)<br/>
@@ -50,14 +49,17 @@ namespace TracNghiemHocSinh.Controllers
         private UnitOfWork _uow = new UnitOfWork();
 
         [HttpGet]
-        public async Task<HttpResponseMessage> Get(DataSourceLoadOptions loadOptions) {
-            var tblhocsinhs = _uow.Query<tblHocSinh>().Select(i => new HocSinhViewModel {
+        public async Task<HttpResponseMessage> Get(DataSourceLoadOptions loadOptions)
+        {
+            var tblhocsinhs = _uow.Query<tblHocSinh>().Select(i => new HocSinhViewModel
+            {
                 Id = i.Id,
                 STTTrongLop = i.STTTrongLop,
                 HoTen = i.HoTen,
                 Lop = i.Lop,
                 MaTruong = i.MaTruong.MaTruong,
-                MatKhau = i.MatKhau
+                MatKhau = i.MatKhau,
+                GamePoint = i.GamePoint,
             });
 
             // If you work with a large amount of data, consider specifying the PaginateViaPrimaryKey and PrimaryKey properties.
@@ -70,7 +72,8 @@ namespace TracNghiemHocSinh.Controllers
         }
 
         [HttpPost]
-        public async Task<HttpResponseMessage> Post(FormDataCollection form) {
+        public async Task<HttpResponseMessage> Post(FormDataCollection form)
+        {
             var model = new tblHocSinh(_uow);
             var viewModel = new HocSinhViewModel();
             var values = JsonConvert.DeserializeObject<IDictionary>(form.Get("values"));
@@ -89,13 +92,15 @@ namespace TracNghiemHocSinh.Controllers
         }
 
         [HttpPut]
-        public async Task<HttpResponseMessage> Put(FormDataCollection form) {
+        public async Task<HttpResponseMessage> Put(FormDataCollection form)
+        {
             var key = Convert.ToInt32(form.Get("key"));
             var model = _uow.GetObjectByKey<tblHocSinh>(key, true);
-            if(model == null)
+            if (model == null)
                 return Request.CreateResponse(HttpStatusCode.Conflict, "Object not found");
 
-            var viewModel = new HocSinhViewModel {
+            var viewModel = new HocSinhViewModel
+            {
                 Id = model.Id,
                 STTTrongLop = model.STTTrongLop,
                 HoTen = model.HoTen,
@@ -119,7 +124,8 @@ namespace TracNghiemHocSinh.Controllers
         }
 
         [HttpDelete]
-        public async Task Delete(FormDataCollection form) {
+        public async Task Delete(FormDataCollection form)
+        {
             var key = Convert.ToInt32(form.Get("key"));
             var model = _uow.GetObjectByKey<tblHocSinh>(key, true);
 
@@ -129,11 +135,13 @@ namespace TracNghiemHocSinh.Controllers
 
 
         [HttpGet]
-        public async Task<HttpResponseMessage> tblDSTruongTHCSLookup(DataSourceLoadOptions loadOptions) {
+        public async Task<HttpResponseMessage> tblDSTruongTHCSLookup(DataSourceLoadOptions loadOptions)
+        {
             var lookup = from i in _uow.Query<tblDSTruongTHCS>()
-                         where i.Show==true
+                         where i.Show == true
                          orderby i.TenTruong
-                         select new {
+                         select new
+                         {
                              Value = i.MaTruong,
                              Text = i.TenTruong
                          };
@@ -141,10 +149,10 @@ namespace TracNghiemHocSinh.Controllers
         }
 
         [HttpGet]
-        public async Task<HttpResponseMessage> GetLopByTruongKhoi(string Khoi, string MaTruong,DataSourceLoadOptions loadOptions)
+        public async Task<HttpResponseMessage> GetLopByTruongKhoi(string Khoi, string MaTruong, DataSourceLoadOptions loadOptions)
         {
             var result = _uow.Query<tblLop>().OrderBy(x => x.TenLop)
-                        .Where(x => x.MaTruong.MaTruong == MaTruong && x.Khoi.ToString()==Khoi)
+                        .Where(x => x.MaTruong.MaTruong == MaTruong && x.Khoi.ToString() == Khoi)
                         .Select(x => new { Value = x.TenLop, Text = x.TenLop });
             return Request.CreateResponse(await DataSourceLoader.LoadAsync(result, loadOptions));
         }
@@ -163,19 +171,19 @@ namespace TracNghiemHocSinh.Controllers
         {
             var result = _uow.Query<tblLop>().OrderBy(x => x.Khoi)
                         .Where(x => x.MaTruong.MaTruong == MaTruong)
-                        .Select(x => new { Value = x.Khoi, Text = "Khối "+x.Khoi });
+                        .Select(x => new { Value = x.Khoi, Text = "Khối " + x.Khoi });
             //loadOptions.Group = new GroupingInfo[] { new GroupingInfo() { Selector = "Value" } };
             return Request.CreateResponse(await DataSourceLoader.LoadAsync(result, loadOptions));
         }
 
         [HttpGet]
-        public async Task<HttpResponseMessage> GetHocSinhByTruongLop(string MaTruong,string Lop,DataSourceLoadOptions loadOptions)
+        public async Task<HttpResponseMessage> GetHocSinhByTruongLop(string MaTruong, string Lop, DataSourceLoadOptions loadOptions)
         {
             try
             {
                 var lookup = from i in _uow.Query<tblHocSinh>()
                              orderby i.STTTrongLop
-                             where i.MaTruong.MaTruong == MaTruong && i.Lop == Lop
+                             where i.MaTruong.MaTruong == MaTruong && i.Lop == Lop && i.DaDangNhap == true
                              select new
                              {
                                  Value = i.HoTen,
@@ -198,28 +206,36 @@ namespace TracNghiemHocSinh.Controllers
         const string MA_TRUONG = nameof(tblHocSinh.MaTruong);
         const string MAT_KHAU = nameof(tblHocSinh.MatKhau);
 
-        private void PopulateViewModel(HocSinhViewModel viewModel, IDictionary values) {
-            if(values.Contains(ID)) {
+        private void PopulateViewModel(HocSinhViewModel viewModel, IDictionary values)
+        {
+            if (values.Contains(ID))
+            {
                 viewModel.Id = Convert.ToInt32(values[ID]);
             }
-            if(values.Contains(STTTRONG_LOP)) {
+            if (values.Contains(STTTRONG_LOP))
+            {
                 viewModel.STTTrongLop = Convert.ToInt32(values[STTTRONG_LOP]);
             }
-            if(values.Contains(HO_TEN)) {
+            if (values.Contains(HO_TEN))
+            {
                 viewModel.HoTen = Convert.ToString(values[HO_TEN]);
             }
-            if(values.Contains(LOP)) {
+            if (values.Contains(LOP))
+            {
                 viewModel.Lop = Convert.ToString(values[LOP]);
             }
-            if(values.Contains(MA_TRUONG)) {
+            if (values.Contains(MA_TRUONG))
+            {
                 viewModel.MaTruong = Convert.ToString(values[MA_TRUONG]);
             }
-            if(values.Contains(MAT_KHAU)) {
+            if (values.Contains(MAT_KHAU))
+            {
                 viewModel.MatKhau = Convert.ToString(values[MAT_KHAU]);
             }
         }
 
-        private async Task CopyToModelAsync(HocSinhViewModel viewModel, tblHocSinh model) {
+        private async Task CopyToModelAsync(HocSinhViewModel viewModel, tblHocSinh model)
+        {
             model.Id = viewModel.Id;
             model.STTTrongLop = viewModel.STTTrongLop;
             model.HoTen = viewModel.HoTen;
@@ -228,19 +244,23 @@ namespace TracNghiemHocSinh.Controllers
             model.MatKhau = viewModel.MatKhau;
         }
 
-        private string GetFullErrorMessage(ModelStateDictionary modelState) {
+        private string GetFullErrorMessage(ModelStateDictionary modelState)
+        {
             var messages = new List<string>();
 
-            foreach(var entry in modelState) {
-                foreach(var error in entry.Value.Errors)
+            foreach (var entry in modelState)
+            {
+                foreach (var error in entry.Value.Errors)
                     messages.Add(error.ErrorMessage);
             }
 
             return String.Join(" ", messages);
         }
 
-        protected override void Dispose(bool disposing) {
-            if (disposing) {
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing)
+            {
                 _uow.Dispose();
             }
             base.Dispose(disposing);

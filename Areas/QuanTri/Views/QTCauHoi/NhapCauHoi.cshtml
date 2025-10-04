@@ -1,8 +1,186 @@
-﻿
-@{
-    ViewBag.Title = "NhapCauHoi";
+﻿@{
+    ViewBag.Title = "ImportHocSinh";
     Layout = "~/Areas/QuanTri/Views/Shared/_LayoutForIFrame.cshtml";
 }
+@section head_scripts{
+    @*<script src="~/Scripts/read-excel-file.min.js"></script>*@
+    <script src="~/Content/AdminLTE/plugins/toastr/toastr.min.js"></script>
+    <link href="~/Content/AdminLTE/plugins/toastr/toastr.css" rel="stylesheet" />
 
-<h2>Tính năng đang được phát triển</h2>
+    <link href="~/Content/sweetalert2.min.css" rel="stylesheet" />
+    <script src="~/Scripts/sweetalert2.all.min.js"></script>
+}
+<div>
+    @*<label for="fileUpload" class="btn btn-app">Chọn file</label>*@
+    <input class="btn btn-outline-info" type="file" id="fileUpload" @*style="visibility:hidden;"*@ accept=".xlsx, .docx" />
+    <button disabled class="btn btn-outline-primary" type="button" id="btnLoad"><i class="fa fa-spinner fa-spin" hidden></i> Load dữ liệu</button>
+    <button disabled class="btn btn-outline-success" type="button" id="btnLuu">Lưu database</button>
+    @*<button class="btn btn-outline-info" type="button" onclick="location.href='/QTHocSinh/DownloadFile'" id="btnFileMau">File mẫu</button>*@
+    <div class="btn-group">
+        <button type="button" class="btn btn-primary dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+            File mẫu
+        </button>
+        <div class="dropdown-menu">
+            @*<a class="dropdown-item" data-value="1" href="/QTCauHoi/DownloadFile?fileType=2&objectType=2">Tập tin Excel</a>*@
+            <a class="dropdown-item" data-value="2" href="/QTCauHoi/DownloadFile?fileType=1&objectType=2">Tập tin Word</a>
+        </div>
+    </div>
+</div>
+<div id="dvContainer">
+    @Html.Action("LoadFile")
+</div>
 
+<script>
+    var _quizTypeLookup = [
+        { value: 1, text: 'Một lựa chọn' },
+        { value: 2, text: 'Nhiều lựa chọn' },
+        { value: 3, text: 'Ghép nối' },
+        { value: 4, text: 'Sắp xếp' },
+        { value: 5, text: 'Tự luận' },
+        { value: 6, text: 'Điền khuyết' },
+    ];
+    function getDataGridInstance() {
+        return $("#dxGridCauHoi").dxDataGrid("instance");
+    }
+    $("#fileUpload").change(function () {
+        $("#btnLoad").removeAttr("disabled");
+        $('#btnLuu').prop('disabled', true);
+    })
+
+    $(".dropdown-item").click(function () {
+        if (this.dataset['value'] == '1') {
+            Swal.fire({
+                icon: 'info',
+                title: 'Thành công',
+                html: '<p style="color:red">Tuyệt đối không thêm, bớt cột dữ liệu! Không đổi tên Sheet</p>',
+            });
+        }
+        else {
+            Swal.fire({
+                icon: 'info',
+                title: 'Thành công',
+                html: '<p style="color:red">Lưu ý làm theo hướng dẫn trong file</p>',
+            });
+        }
+    })
+
+    $("#btnLoad").click(function () {
+    var $input = $("#fileUpload");
+    let file = $input[0].files[0];
+    var fileData = new FormData();
+        fileData.append("file", file);
+        fileData.append("matruong", "@AuthHelper.GetLoggedInUserInfo().MaTruong");
+        Swal.fire({
+            title: 'Chọn lớp và môn học',
+            html: `
+                    <label for="class">Lớp:</label>
+                    <select id="class" class="swal2-input">
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                        <option value="4">4</option>
+                        <option value="5">5</option>
+                        <option value="6" selected>6</option>
+                        <option value="7">7</option>
+                        <option value="8">8</option>
+                        <option value="9">9</option>
+                        <option value="10">10</option>
+                        <option value="11">11</option>
+                        <option value="12">12</option>
+                    </select>
+                    <br><br>
+                    <label for="subject">Môn học:</label>
+                    <select id="subject" class="swal2-input">
+                        <option value="tin">Tin học</option>
+                        <option value="TA">Tiếng Anh</option>
+                    </select>
+`,
+            showCancelButton: true,
+            confirmButtonText: 'Xác nhận',
+            cancelButtonText: 'Hủy',
+            preConfirm: () => {
+                const classValue = document.getElementById('class').value;
+                const subjectValue = document.getElementById('subject').value;
+                return { class: classValue, subject: subjectValue };
+            }
+        }).then((result) => {
+            if (result.isConfirmed) {
+                const { class: selectedClass, subject: selectedSubject } = result.value;
+                fileData.append("lop", selectedClass);
+                fileData.append("mon", selectedSubject);
+                console.log(`Lớp: ${selectedClass}, Môn học: ${selectedSubject}`);
+                $.ajax({
+                    url: '@Url.Action("LoadFile")',
+                    type: "POST",
+                    contentType: false,
+                    processData: false,
+                    data: fileData,
+                    beforeSend: function () {
+                        $('#btnLoad').prop('disabled', true);
+                        $('#btnLuu').prop('disabled', true);
+                        $('#btnLoad > .fa-spinner').removeAttr('hidden');
+                    },
+                    success: function (data) {
+                        $('#dvContainer').html(data);
+                        checkProcessingStatus();
+                    },
+                    error: function (xhr) {
+                        const pattern = /<title>(.*?)<\/title>/;
+                        const match = xhr.responseText.match(pattern);
+
+                        if (match) {
+                            let errorMessage = match[1].trim();
+                            Swal.fire(errorMessage);
+                        }
+                    }
+                }).then(() => {
+                    const interval = setInterval(() => {
+                        $(".dx-datagrid-summary-item.dx-datagrid-text-content").html(`Tổng: ${getDataGridInstance().getDataSource()._totalCount} `);
+                        clearInterval(interval);
+                    },1000);
+                });
+            } else {
+                console.log("Hủy chọn");
+            }
+        });
+    })
+    $("#btnLuu").click(function () {
+        $.ajax({
+            url: '@Url.Action("LuuDuLieu")',
+            type: "GET",
+            success: function (data) {
+                if (data == "OK") {
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'Thành công',
+                        text: 'Đã lưu câu hỏi thành công!',
+                    });
+                }
+                else {
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Lỗi nhập dữ liệu câu hỏi',
+                        text: data.Message,
+                    });
+                }
+            }
+        })
+    })
+    function checkProcessingStatus() {
+        // Lặp lại kiểm tra trạng thái mỗi 2 giây
+        const interval = setInterval(() => {
+            console.log("Kiểm tra xử lý dữ liệu");
+            $.get('/QTCauHoi/CheckProcessingStatus', function (response) {
+                if (!response.isProcessing) {
+                    // Kích hoạt Save button khi xử lý xong
+                    $('#btnLuu').prop('disabled', false);
+                    // Kích hoạt Load button khi xử lý xong
+                    $('#btnLoad').prop('disabled', false);
+                    $('#btnLoad > .fa-spinner').attr('hidden',true);
+                    console.log("Xử lý xong!");
+                    clearInterval(interval); // Dừng kiểm tra
+                }
+            });
+        }, 1000);
+    }
+</script>

@@ -1,0 +1,182 @@
+﻿@using TracNghiemHocSinh.Controllers
+@model dynamic
+@{
+    CauHoiViewModel cauHoi = Model.cauHoi;
+    dynamic thongTin = Model.thongTin;
+
+    string fileType = Model.DapAn.Decrypt();
+    fileType = fileType.Left(fileType.Length - 3);
+    string redirectUri = System.Configuration.ConfigurationManager.AppSettings["Environment"] == "Development"
+                        ? "https://localhost:44368/"
+                        : "https://itexam.online/";
+    string tokenEndpointURL = "https://login.microsoftonline.com/fd3a56c8-5a00-4817-ac69-f1cf4c8974ea/oauth2/token";
+    string folderUpload = "2024-2025\\" + thongTin.ThongTinHocSinhv3.MaTruong + "\\" + thongTin.ThongTinKyThiv3.TenKyKT + "\\" + thongTin.ThongTinHocSinhv3.Lop;
+    string fileName = thongTin.ThongTinHocSinhv3.STTTrongLop + "." + thongTin.ThongTinHocSinhv3.HoTen + "-" + thongTin.ThongTinBangDiem.chiTietBangDiemId;
+}
+
+<style>
+    #progress-container {
+        width: 100%;
+        background-color: #f0f0f0;
+        border-radius: 5px;
+        overflow: hidden;
+    }
+
+    #progress-bar {
+        width: 0;
+        height: 20px;
+        background-color: #4CAF50;
+        transition: width 0.3s ease-out;
+    }
+</style>
+@switch (fileType.ToFileType())
+{
+    case FileType.Word:
+    case FileType.Excel:
+    case FileType.PowerPoint:
+        {
+            <div class="custom-file">
+                @using (Html.BeginForm("UploadFileSharePoint", "LamBaiv2", new { chiTietBangDiemId = Model.chiTietBangDiemId }, FormMethod.Post))
+                {
+                    @Html.DevExpress().UploadControl(set =>
+               {
+                   set.ControlStyle.Font.Size = System.Web.UI.WebControls.FontUnit.Point(18);
+                   set.ControlStyle.Font.Name = "Cambria";
+                   set.Name = "uploadControl" + Model.chiTietBangDiemId;
+                   set.Attributes.Add("data-fileName", fileName);
+                   set.Attributes.Add("data-fileExt", fileType);
+                   set.Attributes.Add("data-quizId", Model.Id.ToString());
+                   set.Attributes.Add("data-chiTietBangDiemId", Model.chiTietBangDiemId.ToString());
+
+                   set.ShowUploadButton = false;
+                   set.ShowProgressPanel = false;
+                   //set.AutoStartUpload = true; // Tự động tải lên khi chọn file
+
+                   set.AdvancedModeSettings.EnableMultiSelect = true; // Cho phép chọn nhiều file
+                   set.AdvancedModeSettings.EnableDragAndDrop = true; // Kéo thả file
+                   set.AdvancedModeSettings.PacketSize = 320 * 1024 * 5; //3MB
+                   set.AdvancedModeSettings.DropZoneText = "Kéo thả bài làm vào đây!";
+
+                   set.BrowseButton.Text = "Chọn tệp";
+                   //set.Styles.BrowseButton.CssClass = "btn btn-outline-info";
+                   //set.UploadButton.Text = "Gửi bài đi";
+                   //set.UploadButton.Image.IconID = "actions_upload_16x16";
+
+                   set.ValidationSettings.ShowErrors = false;
+                   set.ValidationSettings.AllowedFileExtensions = new[] { fileType }; // Loại file cho phép
+                   set.ValidationSettings.NotAllowedFileExtensionErrorText = "Loại tệp tin không được phép sử dụng. Bạn phải dùng " + fileType;
+
+                   set.ClientSideEvents.FileUploadComplete = "onUploadComplete";
+                   set.ClientSideEvents.FilesUploadStart = "onUploadStart";
+                   set.ClientSideEvents.FilesUploadComplete = "onUploadComplete";
+                   set.ClientSideEvents.UploadingProgressChanged = "onUploadingProgressChanged";
+                   set.ClientSideEvents.TextChanged = "onTextChanged";
+
+                   // Cấu hình tài khoản OneDrive
+                   set.UploadStorage = UploadControlUploadStorage.SharePoint;
+                   set.SharePointSettings.AccountName = "OpenOfficeFileAPI";
+                   set.SharePointSettings.TokenEndpoint = tokenEndpointURL;
+                   set.SharePointSettings.RedirectUri = redirectUri;
+                   set.SharePointSettings.SiteHostName = "vietfamilyhcm.sharepoint.com";
+                   set.SharePointSettings.SiteName = "ExamDataOnline";
+                   set.SharePointSettings.UploadFolder = folderUpload;
+                   set.SharePointSettings.GenerateUniqueFileNamePrefix = false;
+               }).GetHtml();
+                <button id="btnUpload_@Model.chiTietBangDiemId" data-chiTietBangDiemId="@Model.chiTietBangDiemId" disabled="disabled"
+                        type="button" class="customUploadBtn btn btn-sm btn-outline-success" onclick="onbtnUploadClick(this)">
+                    <i class="fa-thin fa-cloud-arrow-up"></i> Tải tệp lên
+                </button>
+                @Html.Hidden(name:"originFileName",value:null,htmlAttributes:new {data_chiTietBangDiemId=Model.chiTietBangDiemId,@id="originFileName"+Model.chiTietBangDiemId})
+                }
+            </div>
+            <div class="ghichu">
+                <span><span class="shimmer-text">Lưu ý: </span> <span class="shimmer-underline"> Hệ thống sẽ tự động xóa tệp tin cũ khi chọn tệp tin mới!</span> </span>
+            </div>
+            <div class="upload-container">
+                @Html.DevExpress().RoundPanel(
+                set =>
+                {
+                    set.Name = "FilesRoundPanel" + Model.chiTietBangDiemId;
+                    set.HeaderText = "Thông tin tệp đã tải lên";
+                    set.Height = System.Web.UI.WebControls.Unit.Percentage(100);
+                    set.Width = System.Web.UI.WebControls.Unit.Percentage(90);
+                    set.SetContent(() =>
+                    {
+                        var id = Model.chiTietBangDiemId;
+                        // Định nghĩa mảng tiêu đề và tên label
+                        var columns = new[]
+                        {
+                            new { Title = "File name", LabelName = "lblFileName" },
+                            new { Title = "Size", LabelName = "lblFileSize" },
+                            new { Title = "Time upload", LabelName = "lblTimeUpload" },
+                            new { Title = "Origin Name", LabelName = "lblOriginFileName" },
+                            new { Title = "Preview", LabelName = "lblPreview" },
+                        };
+
+                        // Bắt đầu table
+                        ViewContext.Writer.Write("<table class=\"tblInfo\" style=\"width:100%; border-collapse:collapse;\">");
+
+                        // Body: mỗi thuộc tính là 1 hàng
+                        ViewContext.Writer.Write("<tbody>");
+                        foreach (var col in columns)
+                        {
+                            ViewContext.Writer.Write("<tr>");
+                            // Cột tiêu đề
+                            ViewContext.Writer.Write("<td style=\"font-weight:bold; width:30%\">");
+                            Html.DevExpress().Label(l =>
+                            {
+                                l.Name = "lblTitle" + col.LabelName + id;
+                                l.EncodeHtml = false;
+                                l.Text = col.Title;
+                                l.ControlStyle.Wrap = DefaultBoolean.False;
+                            }).Render();
+                            ViewContext.Writer.Write("</td>");
+
+                            // Cột giá trị
+                            ViewContext.Writer.Write("<td style=\"width:70%\">");
+                            Html.DevExpress().Label(l =>
+                            {
+                                l.Name = col.LabelName + id;
+                                l.Text = "";
+                                l.ControlStyle.Wrap = DefaultBoolean.False;
+                            }).Render();
+                            ViewContext.Writer.Write("</td>");
+
+                            ViewContext.Writer.Write("</tr>");
+                        }
+                        ViewContext.Writer.Write("</tbody>");
+
+                        // Kết thúc table
+                        ViewContext.Writer.Write("</table>");
+                    });
+                }).GetHtml()
+            </div>
+            break;
+        }
+    case FileType.ShortAnswer:
+        {
+            <div class="form-group row">
+                <label for="tuluan-shortAnswer-input-@Model.Id">Câu trả lời</label>
+                <div>
+                    <textarea type="text" multiple="multiple" rows="5" class="form-control" onchange="shortAnswerChange(this)" data-fileType="@fileType" data-chiTietBangDiemId="@Model.chiTietBangDiemId"
+                              data-quizId="@Model.Id" id="tuluan-shortAnswer-input-@Model.Id" placeholder="Nhập câu trả lời vào đây!"></textarea>
+                    <small class="form-text text-danger yellow">Câu trả lời không phân biệt chữ HOA hay thường</small>
+                </div>
+
+            </div>
+            break;
+        }
+    case FileType.Video:
+        {
+            <div class="form-group row">
+                <label for="tuluan-link-input-@Model.Id">Link video trên Youtube</label>
+                <div>
+                    <input type="text" class="form-control" onchange="linkOnChange(this)" data-fileType="@fileType" data-chiTietBangDiemId="@Model.chiTietBangDiemId"
+                           data-quizId="@Model.Id" id="tuluan-link-input-@Model.Id" placeholder="Dán liên kết Youtube vào đây!">
+                    <small class="form-text text-danger yellow">Vui lòng nhập thông tin chính xác.</small>
+                </div>
+
+            </div>
+            break;
+        }
+}

@@ -153,6 +153,43 @@ namespace TracNghiemHocSinh.dbTracNghiem
             get { return fTraLoi4PicPath; }
             set { SetPropertyValue<string>(nameof(TraLoi4PicPath), ref fTraLoi4PicPath, value); }
         }
+        int fBaiSo;
+        [ColumnDbDefaultValue("((-1))")]
+        public int BaiSo
+        {
+            get { return fBaiSo; }
+            set { SetPropertyValue<int>(nameof(BaiSo), ref fBaiSo, value); }
+        }
+        string fChuDe;
+        [Size(50)]
+        [ColumnDbDefaultValue("(N'Chủ đề')")]
+        public string ChuDe
+        {
+            get { return fChuDe; }
+            set { SetPropertyValue<string>(nameof(ChuDe), ref fChuDe, value); }
+        }
+        string fMonHoc;
+        [Size(50)]
+        [ColumnDbDefaultValue("(N'Tin học')")]
+        public string MonHoc
+        {
+            get { return fMonHoc; }
+            set { SetPropertyValue<string>(nameof(MonHoc), ref fMonHoc, value); }
+        }
+        bool fShow;
+        [ColumnDbDefaultValue("((1))")]
+        public bool Show
+        {
+            get { return fShow; }
+            set { SetPropertyValue<bool>(nameof(Show), ref fShow, value); }
+        }
+        short fDiem;
+        [ColumnDbDefaultValue("((1))")]
+        public short Diem
+        {
+            get { return fDiem; }
+            set { SetPropertyValue<short>(nameof(Diem), ref fDiem, value); }
+        }
         [Association(@"tblBoCauHoiReferencestblCauHoi")]
         public XPCollection<tblBoCauHoi> tblBoCauHois { get { return GetCollection<tblBoCauHoi>(nameof(tblBoCauHois)); } }
         [Association(@"tblChiTietBangDiemReferencestblCauHoi")]

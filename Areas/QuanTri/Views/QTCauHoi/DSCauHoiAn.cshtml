@@ -1,0 +1,47 @@
+﻿
+@{
+    ViewBag.Title = "DSCauHoiAn";
+    Layout = "~/Areas/QuanTri/Views/Shared/_LayoutForIFrame.cshtml";
+}
+@section head_scripts{
+
+    <script src="~/Scripts/dx-quill.min.js"></script>
+    <script src="~/Scripts/sweetalert2.all.min.js"></script>
+    <link href="~/Content/sweetalert2.min.css" rel="stylesheet" />
+}
+@section head_css{
+    <link href="~/Areas/QuanTri/Css/CustomForIFrame.css" rel="stylesheet" />
+}
+@(Html.DevExtreme().DataGrid<TracNghiemHocSinh.Controllers.APIQTCauHoiViewModelForChiTiet>().Height(630)
+    .DataSource(ds => ds.WebApi()
+        .RouteName("APIQTCauHoiApi")
+        .LoadAction("GetHideQuestion")
+        .UpdateAction("Put")
+        .Key("Id").LoadParams(new { matruong = AuthHelper.GetLoggedInUserInfo().MaTruong })
+    )
+    .RemoteOperations(true)
+    .Columns(columns => {
+    columns.AddFor(m => m.Id);
+    columns.AddFor(m => m.Lop).GroupIndex(1).AutoExpandGroup(false).Width(30).Caption("Khối")
+        .Lookup(l => l.DataSource(d => d.WebApi()
+                    .RouteName("APIQTLopApi")
+                    .LoadAction("GetKhoiForAddLop")
+                    .LoadParams(new { matruong = AuthHelper.GetLoggedInUserInfo().MaTruong })
+                    .Key("Value"))
+                    .DisplayExpr("Text")
+                    .ValueExpr("Value")
+    );
+    columns.AddFor(m => m.Lop).Name("Khoi").AllowEditing(false).Width(80).Caption("Khối");
+    columns.AddFor(m => m.NoiDung);
+    columns.AddFor(m => m.Show).Caption("Hiển thị").EditCellTemplate(
+            @<text>
+                @Html.DevExtreme().Switch().Width(79).SwitchedOffText("Ẩn").SwitchedOnText("Hiển thị").Value(new JS("value")).OnValueChanged("function(e) { setValue(e.value); }")
+            </text>
+            );
+    })
+
+    .Editing(e => e
+        .AllowUpdating(true)
+        .Mode(GridEditMode.Batch)
+    )
+)

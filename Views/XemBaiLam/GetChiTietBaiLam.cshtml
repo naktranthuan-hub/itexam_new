@@ -6,45 +6,78 @@
         <div class="modal-content rainbow">
             <div class="modal-header">
                 <h5 class="modal-title" id="staticBackdropLabel">Chi tiết bài làm - @Model.HoTen - @Model.Lop</h5>
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                    <span aria-hidden="true">&times;</span>
-                </button>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
-                <div>
-                    Nội dung câu hỏi: <span class="form-control border border-primary">@Html.Raw(Model.NoiDung)</span>
-                </div>
-                <form id="frm_RunCode">
-                    <textarea class="d-none" id="code">@Model.DapAnHocSinhChon</textarea>
-                    <div class="row">
-                        <div class="col-md-12 form-group">
-                            <label for="editor">Nội dung code</label>
-                            <div id="editor" style="width: 95%; padding: 10px; margin: 20px; border: 1px solid grey"></div>
-                        </div>
+                <div class="row">
+                    <div class="@(Model.NoiDungPicPath=="NoImage.png"?Html.Raw("col-md-12"):Html.Raw("col-md-9")) form-group">Câu hỏi: @Html.Raw(Model.NoiDung)</div>
+                    <div class="@(Model.NoiDungPicPath=="NoImage.png"?Html.Raw("d-none"):Html.Raw("col-md-3")) form-group">
+                        <a style="color:var(--bs-link-color); cursor:pointer" onclick="phongtohinh(this)"
+                           data-src="../Images_Store/@Model.NoiDungPicPath" alt="Hình ảnh nội dung">Click để xem hình của đề</a>
                     </div>
-                </form>
+                </div>
+
+                <div class="row">
+                    @if (Model.QuizType==(short)QuizType.TuLuan)
+                    {
+                        <div class="col-md-12 form-group">Trả lời:
+                            @{
+                                ResultFile result = Newtonsoft.Json.JsonConvert.DeserializeObject<ResultFile>(Model.DapAnHocSinhChon);
+                                var columns = new[]
+                                {
+                                    new { Title = "File name",Value = result.fileName },
+                                    new { Title = "Size", Value=result.fileSize },
+                                    new { Title = "Time upload",Value=result.timeUpload },
+                                    new { Title = "Origin Name",Value=result.originalFileName },
+                                    new { Title = "Preview",Value=result.previewLink}
+                                };
+                            }
+                            @if ((Model.fileType.ToFileType() == FileType.Word ||
+                                    Model.fileType.ToFileType() == FileType.Excel ||
+                                    Model.fileType.ToFileType() == FileType.PowerPoint||
+                                    Model.fileType.ToFileType() == FileType.Video))
+                            {
+                                <table class="tblInfo m-auto" style="width:90%; border-collapse:collapse;">
+                                <tbody>
+                                    @foreach (var col in columns)
+                                    {
+                                        <tr>
+                                            <td style="font-weight:bold; width:30%">@col.Title</td>
+                                            @if (col.Title == "Preview" && Model.fileType.ToFileType() != FileType.Video)
+                                            {
+                                                <td style="width:70%"><a href="@col.Value" target="_blank">Xem</a></td>
+                                            }
+                                            else if (col.Title == "Preview" && Model.fileType.ToFileType() == FileType.Video)
+                                            {
+                                                <td style="width:70%"><a href="@result.fileId" target="_blank">Xem nội dung</a></td>
+                                            }
+                                            else
+                                            {
+                                                <td style="width:70%">@col.Value</td>
+                                            }
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                            }
+                            else if(Model.fileType ==FileType.ShortAnswer.ToString())
+                            {
+
+                            }
+                        </div>
+                    }
+                </div>
+
                 <div class="col-md-12 form-group">
-                    <label for="output">Nhận xét của giáo viên:</label>
-                    <textarea rows="3" style="resize:none; width: 95%; padding: 10px; margin: 20px; border: 1px solid grey" id="output" readonly>@Model.NhanXetCuaGV</textarea>
+                    <div>Nhận xét: @Model.NhanXetCuaGV</div>
                 </div>
             </div>
             <div class="modal-footer form-inline">
                 <div class="form-group">
-                    <button type="button" class="form-control btn btn-danger" data-dismiss="modal">Đóng</button>
+                    <button type="button" class="form-control btn btn-danger" data-bs-dismiss="modal">Đóng</button>
                 </div>
 
             </div>
         </div>
     </div>
 </div>
-<script>
-    var myCodeMirror = CodeMirror(document.getElementById("editor"), {
-        mode: "pascal",
-        readOnly: true,
-        lineNumbers: true,
-    });
-    $("#popup_ChiTietBaiLam").on('shown.bs.modal', function () {
-        console.log('Sự kiện hiển thị popup');
-        myCodeMirror.setValue($("#code").val());
-    })
-</script>

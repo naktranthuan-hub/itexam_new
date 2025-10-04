@@ -1,15 +1,12 @@
 ﻿using DevExpress.Xpo;
-using System;
 using System.Collections.Generic;
-using System.IO;
 using System.Linq;
-using System.Web;
 using System.Web.Mvc;
 using TracNghiemHocSinh.dbTracNghiem;
 
 namespace TracNghiemHocSinh.Areas.QuanTri.Controllers
 {
-    [CustomAuth("gv","totruong")]
+    [CustomAuth("gv", "totruong")]
     public class QTKyKTController : Controller
     {
         // GET: QuanTri/QTKyKT
@@ -23,17 +20,19 @@ namespace TracNghiemHocSinh.Areas.QuanTri.Controllers
             {
                 tblKyKT kyKT = new XPQuery<tblKyKT>(unit).SingleOrDefault(x => x.MaKyKT == maKyKT.ToInt16());
                 string[] phanLoaiCauHoi = new string[1];
-                if (kyKT != null) {
+                if (kyKT != null)
+                {
                     phanLoaiCauHoi = kyKT.LuaChonPhanLoaiCauHoi.ToStringArray();
-                }   
-                if (phanLoaiCauHoi.Length == 1 ) { 
-                    phanLoaiCauHoi = new string[] {"1:0","2:0","3:0","4:0","5:0","6:0" };
+                }
+                if (phanLoaiCauHoi.Length == 1)
+                {
+                    phanLoaiCauHoi = new string[] { "1:0", "2:0", "3:0", "4:0", "5:0", "6:0", "7:0", "8:0", "9:0", "10:0" };
                 }
                 List<PhanLoaiCauHoi> result = phanLoaiCauHoi.Select(i => new PhanLoaiCauHoi
                 {
                     quizType = i.Split(':')[0].ToInt16(),
                     soLuong = i.Split(':')[1].ToInt16(),
-                }).ToList();
+                }).Take(7).ToList();
                 return PartialView(result);
             }
         }

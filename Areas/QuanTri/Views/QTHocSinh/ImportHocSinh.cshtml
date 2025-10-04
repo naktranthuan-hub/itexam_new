@@ -15,10 +15,11 @@
     <input class="btn btn-outline-info" type="file" id="fileUpload" @*style="visibility:hidden;"*@ accept=".xlsx" />
     <button disabled class="btn btn-outline-primary" type="button" id="btnLoad">Load dữ liệu</button>
     <button disabled class="btn btn-outline-success" type="button" id="btnLuu">Lưu database</button>
+    
     <button class="btn btn-outline-info" type="button" onclick="location.href='/QTHocSinh/DownloadFile'" id="btnFileMau">File mẫu</button>
 </div>
 <div id="dvContainer">
-    @Html.Action("LoadFileExcel")
+    @Html.Action("LoadFileExcel","QTHocSinh")
 </div>
 
 <script>

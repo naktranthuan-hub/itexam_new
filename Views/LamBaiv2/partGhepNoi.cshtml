@@ -1,0 +1,54 @@
+﻿@using TracNghiemHocSinh.Controllers
+@model CauHoiViewModel
+@{
+    CauHoiViewModel cauHoi;
+    if (ViewBag.TronTL ==true || ViewBag.TronTL==null) {
+        cauHoi = (CauHoiViewModel)Model.TronTraLoi();
+    }
+    else
+    {
+        cauHoi = (CauHoiViewModel)Model;
+    }
+    List<string> cotA = new List<string> {"TraLoi1", "TraLoi2", "TraLoi3", "TraLoi4" };
+    List<string> cotB = new List<string> { "TraLoi5", "TraLoi6", "TraLoi7", "TraLoi8" };
+    string[] ABCD = new string[] { "A", "B", "C", "D" };
+    string[] EFGH = new string[] { "E", "F", "G", "H" };
+
+    string _option = "<option value=\"0\" selected >Chọn...</option>";
+    foreach (System.Reflection.PropertyInfo property in cauHoi.GetType().GetProperties().Where(x => x.Name.Contains("TraLoi") == true && x.Name.Contains("Pic") != true))
+    {
+        if (!cotA.Contains(property.Name))
+        {
+            _option += string.Format("<option value=\"{0}\">{0}</option>", Html.Raw(property.GetValue(cauHoi)));
+        }
+    }
+    string _select = string.Format("<select onchange=\"ghepNoiOnChange(this)\" quizId=\"{0}\" name=\"select-ghepnoi-{0}\">_blank</select>", cauHoi.Id);
+    _select = _select.Replace("_blank", _option);
+}
+<div class="ghepnoi desktop">
+    @for (int i = 0; i < cotA.Count(); i++)
+    {
+        string vluA = cauHoi.GetType().GetProperty(cotA[i]).GetValue(cauHoi).ToString();
+        string vluB = cauHoi.GetType().GetProperty(cotB[i]).GetValue(cauHoi).ToString();
+
+        <div id="ghepNoi_@cauHoi.Id" class="dong dong_@(i + 1)">
+            <div id="dapAn-cot-a_@(cauHoi.Id)_dong_@(i + 1)" class="cot cot-a dapan-@ABCD[i] sign-right" onclick="onClick_CotA(this)" value="@vluA" data-vitri-dong="dong_@(i + 1)" data-quizId="@cauHoi.Id" ondrop="ghepNoiOnDrop(event)" ondragover="ghepNoiOnDragOver(event)" ondragleave="ghepNoiOnDragLeave(this)">
+                <div class="textDapAn">
+                    @Html.Raw(vluA)
+                </div>
+            </div>
+            <div class="cot-b-container">
+                <div id="dapAn-cot-b_@(cauHoi.Id)_dong_@(i + 1)" class="cot cot-b dapan-@EFGH[i] chevron-right" onclick="onClick_CotB(this)" name="luachon-@cauHoi.Id" data-vitri-dong="dong_@(i + 1)" data-quizId="@cauHoi.Id" data-connect-with="" value="@vluB" draggable="true" ondragstart="ghepNoiOnDragStart(event)" ondragover="ghepNoiOnDragOver(event)">
+                    <div class="textDapAn">
+                        @Html.Raw(vluB)
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+<div class="d-none question question_@cauHoi.Id ghepnoi mobile">
+    <span>
+        @Html.Raw(_select)
+    </span>
+</div>

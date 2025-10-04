@@ -12,10 +12,10 @@
 }
 <script>
     $(function () {
-        var chat = $.connection.myHub;
+        var chat = $.connection.chatHub;
         // Start the connection.
         $.connection.hub.start().done(function () {
-            console.log("Kết nối đến myHub thành công");
+            console.log("Kết nối đến chatHub thành công");
             $("#btnGuiThongBao").click(async function () {
                 const { value: message } = await Swal.fire({
                     //icon: "error",

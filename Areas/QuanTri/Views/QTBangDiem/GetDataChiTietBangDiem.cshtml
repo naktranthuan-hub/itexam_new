@@ -1,47 +1,75 @@
-﻿@model List<ChiTietBangDiemModel>
+﻿@model List<ChiTietBangDiemModelEx>
+<style>
+    tr[style*="color: red"] .imgChiTietBangDiem {
+        color: inherit !important;
+    }
+    .imgChiTietBangDiem{
+        text-decoration:none !important;
+        color:blue !important;
+    }
+    tr[style*="color: red"] .imgChiTietBangDiem:hover, .imgChiTietBangDiem:hover {
+        color: deeppink !important;
+    }
 
-<div id="popup_ChiTietBaiLam" class="modal show fade" data-backdrop="static" data-keyboard="false">
-
-    <div class="modal-dialog modal-xl">
+</style>
+@if (Model != null && Model.Count > 0)
+{
+    <div class="modal-dialog modal-fullscreen">
         <div class="modal-content rainbow">
             <div class="modal-header">
                 <h5 class="modal-title" id="staticBackdropLabel">@Model[0].HoTen - @Model[0].ThoiGianNopBai - @Model[0].MaBangDiem</h5>
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                    <span aria-hidden="true">&times;</span>
-                </button>
+                <div class="btn-group">
+                    <button type="button" class="btn btn-outline-success btnRefresh" onclick="onClick_Refresh()" aria-label="Refresh">
+                        <span aria-hidden="true">Refresh</span>
+                    </button>
+                    <button type="button" class="btn btn-outline-danger close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+
             </div>
             <div class="modal-body">
                 <div>
-                    <table border="1">
+                    <table border="1" style="width: 100%;">
                         <thead>
                             <tr>
                                 <th>
                                     Số thứ tự
                                 </th>
-                                <th>
+                                <th style="max-width:40%;width:40%">
                                     Nội dung
                                 </th>
-                                <th>
+                                <th style="max-width:30%;width:30%">
                                     Đáp án học sinh chọn
                                 </th>
-                                <th>
+                                <th style="max-width:30%;width:30%">
                                     Đáp án đúng
                                 </th>
                             </tr>
                         </thead>
                         <tbody>
                             @{int i = 0; }
-                            @foreach (ChiTietBangDiemModel chiTiet in Model)
+                            @foreach (ChiTietBangDiemModelEx chiTiet in Model)
                             {
-                                <tr style="color:@(chiTiet.Dung_Sai==true?"blue":"red")">
+                                <tr style="user-select:none;max-width: 5%; width: 5%; color: @(chiTiet.Dung_Sai == true ? "blue" : "red"); border-bottom: 1px dashed #7f7f7f;">
                                     <td>@(++i)</td>
-                                    <td>
-                                        @Html.Raw(chiTiet.NoiDung)
+                                    <td style="max-width:35%;width:35%">
+                                        @Html.Raw(chiTiet.Image == "NoImage.png" || chiTiet.Image == null ? chiTiet.NoiDung : string.Format("<a class=\"imgChiTietBangDiem\" style=\"cursor:pointer;\" onclick=\"phongtohinh('{0}')\">{1}</a>", "/Images_Store/" + chiTiet.Image, "🖼️"+ chiTiet.NoiDung))
                                     </td>
-                                    <td>
-                                        @Html.Raw(chiTiet.DapAnHocSinhChon)
+                                    <td style="max-width:35%;width:35%">
+                                        @try
+                                        {
+                                            ResultFile resultFile = Newtonsoft.Json.JsonConvert.DeserializeObject<ResultFile>(chiTiet.DapAnHocSinhChon);
+                                            <span>FileId: @resultFile.fileId</span><br />
+                                            <span>File name: @resultFile.fileName</span><br />
+                                            <span>Time upload: @resultFile.timeUpload</span>
+                                        }
+                                        catch
+                                        {
+                                            @Html.Raw(chiTiet.DapAnHocSinhChon)
+                                        }
                                     </td>
-                                    <td>
+                                    <td style="max-width:35%;width:35%">
                                         @Html.Raw(chiTiet.DapAn)
                                     </td>
                                 </tr>
@@ -51,9 +79,30 @@
                 </div>
             </div>
             <div class="modal-footer">
+                <button type="button" class="btn btn-success btnRefresh" onclick="onClick_Refresh()">
+                    <span class="spinner-border spinner-border-sm" role="status" hidden="hidden"></span>
+                    Refresh
+                </button>
                 <button type="button" class="btn btn-danger" data-dismiss="modal">Đóng</button>
             </div>
         </div>
     </div>
-</div>
-
+}
+else
+{
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content rainbow">
+            <div class="modal-header">
+                <h5 class="modal-title" id="staticBackdropLabel">Thông báo lỗi</h5>
+            </div>
+            <div class="modal-body">
+                <div>
+                    Bài làm của học sinh hiện không còn tồn tại! Xin hãy làm mới dữ liệu!
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-danger" data-dismiss="modal">Đóng</button>
+            </div>
+        </div>
+    </div>
+}

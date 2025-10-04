@@ -1,13 +1,10 @@
 using DevExpress.Xpo;
-using DevExpress.Xpo.DB;
 using DevExtreme.AspNet.Data;
 using DevExtreme.AspNet.Mvc;
 using Newtonsoft.Json;
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations;
-using System.Globalization;
 using System.Linq;
 using System.Net;
 using System.Net.Http;
@@ -20,7 +17,8 @@ using TracNghiemHocSinh.dbTracNghiem;
 namespace TracNghiemHocSinh.Controllers
 {
     // If you need to use Data Annotation attributes, attach them to this view model instead of an XPO data model.
-    public class APIQTBaiHocViewModel {
+    public class APIQTBaiHocViewModel
+    {
         public int BaiHocId { get; set; }
         public string TieuDe { get; set; }
         public string NoiDung { get; set; }
@@ -32,6 +30,8 @@ namespace TracNghiemHocSinh.Controllers
         public string Owner { get; set; }
         public string TieuDeImage { get; set; }
         public int Views { get; set; }
+        public int Khoi { get; set; }
+
     }
 
     [Route("api/APIQTBaiHoc/{action}", Name = "APIQTBaiHocApi")]
@@ -42,8 +42,10 @@ namespace TracNghiemHocSinh.Controllers
         private UnitOfWork _uow = new UnitOfWork();
 
         [HttpGet]
-        public async Task<HttpResponseMessage> Get(DataSourceLoadOptions loadOptions) {
-            var tblbaihocs = _uow.Query<tblBaiHoc>().Select(i => new APIQTBaiHocViewModel {
+        public async Task<HttpResponseMessage> Get(string matruong, DataSourceLoadOptions loadOptions)
+        {
+            var tblbaihocs = _uow.Query<tblBaiHoc>().Where(x => x.Owner.Contains(matruong)).Select(i => new APIQTBaiHocViewModel
+            {
                 BaiHocId = i.BaiHocId,
                 TieuDe = i.TieuDe,
                 NoiDung = i.NoiDung,
@@ -51,23 +53,25 @@ namespace TracNghiemHocSinh.Controllers
                 ModifyTime = i.ModifyTime,
                 Show = i.Show,
                 Tags = i.Tags,
-                ChuDe = i.ChuDeId.NoiDung,
+                ChuDe = i.ChuDeId.TenChuDe,
                 Owner = i.Owner,
                 TieuDeImage = i.TieuDeImage,
-                Views = i.Views
+                Views = i.Views,
+                Khoi = i.KhoiId.Khoi,
             });
 
             // If underlying data is a large SQL table, specify PrimaryKey and PaginateViaPrimaryKey.
             // This can make SQL execution plans more efficient.
             // For more detailed information, please refer to this discussion: https://github.com/DevExpress/DevExtreme.AspNet.Data/issues/336.
-            // loadOptions.PrimaryKey = new[] { "BaiHocId" };
-            // loadOptions.PaginateViaPrimaryKey = true;
+            loadOptions.PrimaryKey = new[] { "BaiHocId" };
+            loadOptions.PaginateViaPrimaryKey = true;
 
             return Request.CreateResponse(await DataSourceLoader.LoadAsync(tblbaihocs, loadOptions));
         }
 
         [HttpPost]
-        public async Task<HttpResponseMessage> Post(FormDataCollection form) {
+        public async Task<HttpResponseMessage> Post(FormDataCollection form)
+        {
             var model = new tblBaiHoc(_uow);
             var viewModel = new APIQTBaiHocViewModel();
             var values = JsonConvert.DeserializeObject<IDictionary>(form.Get("values"));
@@ -86,13 +90,15 @@ namespace TracNghiemHocSinh.Controllers
         }
 
         [HttpPut]
-        public async Task<HttpResponseMessage> Put(FormDataCollection form) {
+        public async Task<HttpResponseMessage> Put(FormDataCollection form)
+        {
             var key = Convert.ToInt32(form.Get("key"));
             var model = _uow.GetObjectByKey<tblBaiHoc>(key, true);
-            if(model == null)
+            if (model == null)
                 return Request.CreateResponse(HttpStatusCode.Conflict, "Object not found");
 
-            var viewModel = new APIQTBaiHocViewModel {
+            var viewModel = new APIQTBaiHocViewModel
+            {
                 BaiHocId = model.BaiHocId,
                 TieuDe = model.TieuDe,
                 NoiDung = model.NoiDung,
@@ -121,7 +127,8 @@ namespace TracNghiemHocSinh.Controllers
         }
 
         [HttpDelete]
-        public async Task Delete(FormDataCollection form) {
+        public async Task Delete(FormDataCollection form)
+        {
             var key = Convert.ToInt32(form.Get("key"));
             var model = _uow.GetObjectByKey<tblBaiHoc>(key, true);
 
@@ -142,43 +149,56 @@ namespace TracNghiemHocSinh.Controllers
         const string TIEU_DE_IMAGE = nameof(tblBaiHoc.TieuDeImage);
         const string VIEWS = nameof(tblBaiHoc.Views);
 
-        private void PopulateViewModel(APIQTBaiHocViewModel viewModel, IDictionary values) {
-            if(values.Contains(BAI_HOC_ID)) {
+        private void PopulateViewModel(APIQTBaiHocViewModel viewModel, IDictionary values)
+        {
+            if (values.Contains(BAI_HOC_ID))
+            {
                 viewModel.BaiHocId = Convert.ToInt32(values[BAI_HOC_ID]);
             }
-            if(values.Contains(TIEU_DE)) {
+            if (values.Contains(TIEU_DE))
+            {
                 viewModel.TieuDe = Convert.ToString(values[TIEU_DE]);
             }
-            if(values.Contains(NOI_DUNG)) {
+            if (values.Contains(NOI_DUNG))
+            {
                 viewModel.NoiDung = Convert.ToString(values[NOI_DUNG]);
             }
-            if(values.Contains(CREATE_TIME)) {
+            if (values.Contains(CREATE_TIME))
+            {
                 viewModel.CreateTime = Convert.ToDateTime(values[CREATE_TIME]);
             }
-            if(values.Contains(MODIFY_TIME)) {
+            if (values.Contains(MODIFY_TIME))
+            {
                 viewModel.ModifyTime = Convert.ToDateTime(values[MODIFY_TIME]);
             }
-            if(values.Contains(SHOW)) {
+            if (values.Contains(SHOW))
+            {
                 viewModel.Show = Convert.ToBoolean(values[SHOW]);
             }
-            if(values.Contains(TAGS)) {
+            if (values.Contains(TAGS))
+            {
                 viewModel.Tags = Convert.ToString(values[TAGS]);
             }
-            if(values.Contains(CHU_DE)) {
+            if (values.Contains(CHU_DE))
+            {
                 viewModel.ChuDe = Convert.ToString(values[CHU_DE]);
             }
-            if(values.Contains(OWNER)) {
+            if (values.Contains(OWNER))
+            {
                 viewModel.Owner = Convert.ToString(values[OWNER]);
             }
-            if(values.Contains(TIEU_DE_IMAGE)) {
+            if (values.Contains(TIEU_DE_IMAGE))
+            {
                 viewModel.TieuDeImage = Convert.ToString(values[TIEU_DE_IMAGE]);
             }
-            if(values.Contains(VIEWS)) {
+            if (values.Contains(VIEWS))
+            {
                 viewModel.Views = Convert.ToInt32(values[VIEWS]);
             }
         }
 
-        private void CopyToModel(APIQTBaiHocViewModel viewModel, tblBaiHoc model) {
+        private void CopyToModel(APIQTBaiHocViewModel viewModel, tblBaiHoc model)
+        {
             model.BaiHocId = viewModel.BaiHocId;
             model.TieuDe = viewModel.TieuDe;
             model.NoiDung = viewModel.NoiDung;
@@ -192,19 +212,23 @@ namespace TracNghiemHocSinh.Controllers
             model.Views = viewModel.Views;
         }
 
-        private string GetFullErrorMessage(ModelStateDictionary modelState) {
+        private string GetFullErrorMessage(ModelStateDictionary modelState)
+        {
             var messages = new List<string>();
 
-            foreach(var entry in modelState) {
-                foreach(var error in entry.Value.Errors)
+            foreach (var entry in modelState)
+            {
+                foreach (var error in entry.Value.Errors)
                     messages.Add(error.ErrorMessage);
             }
 
             return String.Join(" ", messages);
         }
 
-        protected override void Dispose(bool disposing) {
-            if (disposing) {
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing)
+            {
                 _uow.Dispose();
             }
             base.Dispose(disposing);

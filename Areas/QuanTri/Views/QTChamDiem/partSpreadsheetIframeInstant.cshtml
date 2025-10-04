@@ -1,0 +1,37 @@
+﻿@Html.DevExpress().GetStyleSheets(
+        new StyleSheet { ExtensionSuite = ExtensionSuite.Spreadsheet }
+)
+@Html.DevExpress().GetScripts(
+        new Script { ExtensionSuite = ExtensionSuite.Spreadsheet }
+)
+
+@model string
+
+<script type="text/javascript">
+    var fileId = null;
+    //function OnSelectedFileChanged(s, e) {
+    //    if (e.file) {
+    //        filePath = s.GetCurrentFolderPath() + "\\" + e.file.name;
+    //        if (!spreadsheet.InCallback())
+    //            spreadsheet.PerformCallback({ "filePath": filePath });
+    //    }
+    //}
+    function OnSpreadsheetBeginCallback(s, e) {
+        e.customArgs["fileId"] = fileId;
+        fileId = null;
+    }
+    function OnSpreadsheetEndCallback(s, e) {
+        if (fileId != null && !spreadSheet.InCallback())
+            spreadSheet.PerformCallback();
+        s.readOnly = true;
+    }
+    function OnInited(s, e) {
+        console.log('Đã hoàn thành khởi tạo, có thể chuẩn bị load file - ' + '@Model');
+        spreadSheet.PerformCallback({ "fileId": "@Model"});
+    }
+</script>
+
+@using (Html.BeginForm())
+{
+    @Html.Action("SpreadsheetPartial", "QTChamDiem")
+}

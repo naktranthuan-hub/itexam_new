@@ -1,0 +1,34 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<root>
+	<namhoc>2025-2026</namhoc>
+	<clientSecret_OfficeAPI>
+	K5+as8MYwfvkYwzfsz9KTmfW1xWw6m+sZGWlUT4kToYH5yQ7nffEUQnZ59NqOlLy
+	</clientSecret_OfficeAPI>
+	<clientSecret_SharePoint_TaiNguyenOnline>
+	d4c2oecKariwkXWklKmMYurV6J9SzvqSox/gNW7pCym5ppjR9sShtuSS36pBEtbD
+	</clientSecret_SharePoint_TaiNguyenOnline>
+	<OpenAIConfig>
+	<Model>gpt-4o-mini</Model>
+	<Temperature>0.3</Temperature>
+	<MaxTokens>500</MaxTokens>
+	<UseSystemMessage>true</UseSystemMessage>
+	<assistant_String></assistant_String>
+	</OpenAIConfig>
+    <PerlexityConfig>
+	    <Model>sonar</Model>
+	    <Temperature>0.3</Temperature>
+	    <MaxTokens>500</MaxTokens>
+	    <UseSystemMessage>true</UseSystemMessage>
+	    <assistant_String>Trả lời bằng tiếng Việt. Luôn trả lời cực kỳ ngắn gọn. Tuyệt đối không giải thích, không đưa lý do, không liệt kê ví dụ. Nếu câu hỏi là phép tính hoặc câu hỏi trắc nghiệm, chỉ trả lời duy nhất kết quả! Những câu hỏi của tôi chỉ đến từ tiếng Việt hoặc tiếng Anh, không cần tìm hiểu thêm những ngôn ngữ khác</assistant_String>
+    </PerlexityConfig>
+	<Gemini>
+		<Model>gemini-3-flash-preview</Model>
+		<Temperature>0.3</Temperature>
+		<MaxTokens>500</MaxTokens>
+		<UseSystemMessage>false</UseSystemMessage>
+		<assistant_String>Trả lời bằng tiếng Việt. Luôn trả lời cực kỳ ngắn gọn. Tuyệt đối không giải thích, không đưa lý do, không liệt kê ví dụ. Nếu câu hỏi là phép tính hoặc câu hỏi trắc nghiệm, chỉ trả lời duy nhất kết quả! Những câu hỏi của tôi chỉ đến từ tiếng Việt hoặc tiếng Anh, không cần tìm hiểu thêm những ngôn ngữ khác</assistant_String>
+	</Gemini>
+	<NCKH>
+		<link>https://youtu.be/0TtMnnFcYwg</link>
+	</NCKH>
+</root>

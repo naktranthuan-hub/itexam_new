@@ -1,16 +1,33 @@
 ﻿<!--Popup thông báo điểm-->
-<div class="modal fade" id="thongbaoDiem" data-backdrop="static" data-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel">
-    <div class="modal-xl-dialog">
+<div id="thongbaoDiem" class="modal show fade" data-backdrop="static" data-keyboard="false">
+
+    <div class="modal-dialog">
         <div class="modal-content rainbow">
-            @*<div class="modal-header">
+            <div class="modal-header">
                 <h5 class="modal-title" id="staticBackdropLabel">Điểm bài làm</h5>
-            </div>*@
+            </div>
             <div class="modal-body">
                 <label id="tenhocsinh">Tên học sinh:</label><br>
                 <label id="diem">Điểm: </label>
             </div>
-            <div id="btnClose" class="modal-footer" hidden>
-                <button type="button" class="btn btn-danger" data-dismiss="modal">Đóng</button>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Đóng</button>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- The Modal xem hinh anh -->
+<div id="imgZoom" class="modal show fade" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <!-- Modal Header -->
+            <div class="modal-header">
+                <button type="button" class="btn-close" onclick="$('#imgZoom').hide();"></button>
+            </div>
+            <!-- Modal body -->
+            <div class="modal-body" style="text-align:center">
+                <!-- Modal Content (The Image) -->
+                <img id="img01" style="width:50%">
             </div>
         </div>
     </div>
@@ -26,7 +43,7 @@
                 <label>Bạn có chắc chắn nộp bài?</label>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-danger" data-dismiss="modal">Đóng</button>
+                <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Đóng</button>
                 <button type="button" class="btn btn-success" onclick="onClick_nopbai()">Xác nhận</button>
             </div>
         </div>
@@ -44,7 +61,7 @@
                 <p id="noidungthongbao">Xin hãy chờ...</p>
             </div>
             <div class="modal-footer">
-                <button id="btnCloseLoading" hidden class="btn btn-danger" onclick="batDauTinhGio()" data-dismiss="modal" >Đóng</button>
+                <button id="btnCloseLoading" hidden class="btn btn-danger" onclick="batDauTinhGio()" data-dismiss="modal">Đóng</button>
             </div>
         </div>
     </div>

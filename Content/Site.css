@@ -4,8 +4,9 @@
     --traloituluan: yellow;
     --fa-primary-color: rgb(254, 63, 64);
     --fa-secondary-color: rgb(3, 164, 237);
-    --red:var(--fa-primary-color);
-    --blue:var(--fa-secondary-color);
+    --red: var(--fa-primary-color);
+    --blue: var(--fa-secondary-color);
+    --fontname: "Font Awesome 6 Pro";
 }
 /*===============================================Câu hỏi tự luận ========================================================*/
 .CodeMirror{
@@ -231,7 +232,7 @@ label.form-check-label {
     /*Custom checkboxes style*/
     .custom-checkbox input[type="checkbox"] + .form-check-label:before {
         content: "\f0c8";
-        font-family: "Font Awesome 5 Pro";
+        font-family: var(--fa-style-family-classic);
         speak: none;
         font-style: normal;
         font-weight: normal;
@@ -263,7 +264,7 @@ label.form-check-label {
     /*Custom checkboxes style*/
     .custom-radio input[type="radio"] + .form-check-label:before {
         content: "\f111";
-        font-family: "Font Awesome 5 Pro";
+        font-family: var(--fa-style-family-classic);
         speak: none;
         font-style: normal;
         font-weight: normal;
@@ -284,8 +285,8 @@ label.form-check-label {
     }
     .custom-radio input[type="radio"]:checked + .traloisai:after,
     .custom-checkbox input[type="checkbox"]:checked + .traloisai:after {
-        content: "Sai \f057";
-        font-family: "Font Awesome 5 Pro";
+        content: "\f057";
+        font-family: var(--fa-style-family-classic);
         font-weight: bold;
         right: 2px;
         display: inline-flex;
@@ -298,30 +299,33 @@ label.form-check-label {
     .custom-checkbox input[type="checkbox"]:checked + .traloidung:after,
     .custom-checkbox input[type="checkbox"]:not(:checked) + .traloidung:after,
     .item-content +.traloidung:after{
-        content: "Đúng \f058";
-        font-family: "Font Awesome 5 Pro";
+        content: "\f058";
+        font-family: var(--fa-style-family-classic);
+        font-weight:bold;
         right: 2px;
         display: inline-flex;
         position: absolute;
         color: rgb(12, 191, 17);
         animation: effect 250ms ease-in;
     }
-    span.traloidung:after {
-        color: #00ff00;
-        animation: effect 250ms ease-in;
-        right: 59px;
-        position: absolute;
-        content: "Đúng \f058";
-        font-family: "Font Awesome 5 Pro";
-    }
-    span.traloisai:after {
-        color: red;
-        animation: effect 250ms ease-in;
-        right: 59px;
-        position: absolute;
-        content: "Sai \f057";
-        font-family: "Font Awesome 5 Pro";
-    }
+span.traloidung:after {
+    color: #00ff00;
+    animation: effect 250ms ease-in;
+    right: 59px;
+    position: absolute;
+    content: "\f058";
+    font-family: var(--fa-style-family-classic);
+    font-weight: bold;
+}
+span.traloisai:after {
+    color: red;
+    animation: effect 250ms ease-in;
+    right: 59px;
+    position: absolute;
+    content: "\f057";
+    font-family: var(--fa-style-family-classic);
+    font-weight: bold;
+}
 .traloidung-bg {
     background: var(--traloidung)!important;
 }
@@ -637,7 +641,7 @@ label > p {
     background-color: mediumspringgreen;
 }
 .chuatraloi{
-    background-color:hotpink;
+    background-color:hotpink !important;
 }
 
 .popup_DangNhap{

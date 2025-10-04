@@ -1,0 +1,50 @@
+﻿
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+@*Nội dung popup đăng nhập*@
+@section body{
+    <!--JS và CSS cho trang chủ-->
+    <link href="~/Content/php-email-form/php-email-form.css" rel="stylesheet" />
+    <!--Link tới file js của DevExtreme-->
+    @*@Scripts.Render(new NameOfBundles().jsDevCustomAll)*@
+    @*@Scripts.Render(new NameOfBundles().jsDev)*@
+    <script src="~/Scripts/dx.all.js"></script>
+    <script src="~/Scripts/aspnet/dx.aspnet.data.js"></script>
+    <script src="~/Scripts/aspnet/dx.aspnet.mvc.js"></script>
+    @Styles.Render(new NameOfBundles().cssDev)
+    @*<link href="~/Content/dx.light.css" rel="stylesheet" />*@
+}
+@{
+    Html.RenderAction("Content_DangNhap","Home");
+}
+
+@*==================================================Nội dung view Tài liệu online*@
+<div class="container" style=" min-height: 698px; height: 100%; padding-top: 110px;">
+    <div class="row button-container">
+        <button type="button" class="btn btn-success" onclick="window.location.href='@Url.Action("HocSinh")'">
+            <i class="fa fa-address-book" aria-hidden="true"></i>
+            Học sinh
+        </button>
+        <button type="button" class="btn btn-primary" onclick="window.location.href='@Url.Action("GiaoVien")'">
+            <i class="fa fa-user-circle" aria-hidden="true"></i>
+            Giáo viên
+        </button>
+    </div>
+</div>
+
+<style>
+    .button-container {
+        display: flex;
+        gap: 20px;
+        justify-content: center;
+        align-items: center;
+        height: 600px;
+    }
+
+        .button-container .btn {
+            height: 200px;
+            width: 200px;
+        }
+</style>

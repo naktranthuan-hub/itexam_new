@@ -1,0 +1,153 @@
+﻿
+<script src="~/Scripts/sweetalert2.all.min.js"></script>
+<link href="~/Content/sweetalert2.min.css" rel="stylesheet" />
+<!--Popup quên mật khẩu-->
+<div class="modal fade" id="pop_quenMatKhau" data-backdrop="static" data-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title align-items-center" style="color:green" id="staticBackdropLabel">QUÊN MẬT KHẨU</h5>
+            </div>
+            <div class="modal-body">
+                <div>
+                    <div class="form-row align-items-center">
+                        <div class="col-12">
+                            <input class="form-control form-text" id="tenTaiKhoan" required onblur="checkTenTaiKhoan()" placeholder="Nhập tên tài khoản" />
+                        </div>
+                    </div>
+                    <div class="form-row align-items-center">
+                        <small hidden id="req_tenTaiKhoan" class="text-danger">Bắt buộc nhập tên tài khoản</small>
+                    </div>
+                    <div class="form-row align-items-center">
+                        <div class="input-group" style="align-items:baseline">
+                            <input class="form-control form-text" id="email" type="email" placeholder="Nhập địa chỉ email" />
+                            <span class="input-group-btn">
+                                <button class="btn btn-outline-success" id="linkGuiEmail" onclick="sendConfirmEmail()">Gửi mật mã</button>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="form-row align-items-center">
+                        <small hidden id="req_email" class="text-danger">Bắt buộc nhập địa chỉ email</small>
+                    </div>
+                    <div class="form-row align-items-center">
+                        <div class="input-group" style="align-items:baseline">
+                            <input hidden class="form-control form-text" id="confirmCode" type="text" placeholder="Nhập mã xác nhận" />
+                            <span class="input-group-btn">
+                                <button hidden class="btn btn-outline-primary" id="btnxacNhanPasscode" onclick="xacNhanPasscode()">Xác nhận</button>
+                            </span>
+                        </div>
+                        <div class="form-row align-items-center">
+                            <small hidden id="tbConfirmCode" class="form-text text-danger">Mã xác nhận không đúng</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Đóng</button>
+                <button id="btnResetPassword" type="button" disabled class="btn btn-primary" onclick="capNhatMatKhau()">Reset mật khẩu</button>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    var i, idPasscode;
+    function checkTenTaiKhoan() {
+        if ($(tenTaiKhoan).val() != "") {
+            req_tenTaiKhoan.hidden = true;
+        }
+        else {
+            req_tenTaiKhoan.hidden = false;
+        }
+    }
+    function sendConfirmEmail() {
+        if ($(email).val() != "") {
+            //Gọi hàm gửi email mã
+            $.ajax({
+                url: "@Url.Action("SendPasscode")",
+                type: "GET",
+                data: { email: $(email).val(), tenTaiKhoan: $(tenTaiKhoan).val() },
+                beforceSend: linkGuiEmail.disabled = true,
+                success: function (data) {
+                    idPasscode = data;
+                    i = 60;
+                    timer = setInterval(changeText, 1000);
+                    //Hiện input nhập passcode
+                    confirmCode.hidden = false;
+                    btnxacNhanPasscode.hidden = false;
+                },
+                error: function (err) {
+                    Swal.fire({
+                        icon: "error",
+                        text: err.responseJSON,
+                        timer:2000,
+                    });
+                    $(linkGuiEmail).html("Gửi mật mã");
+                    linkGuiEmail.disabled = false;
+                }
+            })
+            req_email.hidden = true;
+        }
+        else {
+            req_email.hidden = false;
+        }
+    }
+    function changeText() {
+        $(linkGuiEmail).html("Gửi lại " + i--);
+
+        if (i < 0) {
+            $.ajax({
+                url: "@Url.Action("SetUnavalible")",
+                type: "POST",
+                data: { idPasscode: idPasscode }
+            });
+            clearInterval(timer);
+            $(linkGuiEmail).html("Gửi mật mã");
+            linkGuiEmail.disabled = false;
+        }
+    }
+    function xacNhanPasscode() {
+        $.ajax({
+            url: "@Url.Action("CheckPasscode")",
+            type: "GET",
+            data: { id: idPasscode,code: $(confirmCode).val() },
+            success: function (data) {
+                if (data === "OK") {
+                    btnResetPassword.disabled = false;
+                }
+            },
+            error: function (err) {
+                Swal.fire({
+                    icon: "error",
+                    html: err.responseJSON,
+                    timer: 2000,
+                });
+            }
+        });
+    }
+    function capNhatMatKhau() {
+        $.ajax({
+            url: "@Url.Action("ResetPassword")",
+            type: "POST",
+            data: { tenTaiKhoan: $(tenTaiKhoan).val() },
+            success: function () {
+                Swal.fire({
+                    icon: "success",
+                    html: "<h1>Mật khẩu đã được đổi lại thành <b style=\"color:red\">1</b></h1>",
+                });
+            },
+            error: function (err) {
+                Swal.fire({
+                    icon: "error",
+                    html: err.responseJSON,
+                    timer: 2000,
+                });
+            }
+        });
+    }
+    $("#pop_quenMatKhau").on("hidden.bs.modal", function () {
+        clearInterval(timer);
+    });
+    $("#pop_quenMatKhau").on("shown.bs.modal", function () {
+        $("#tenTaiKhoan").focus();
+    });
+</script>

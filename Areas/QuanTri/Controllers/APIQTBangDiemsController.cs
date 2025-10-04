@@ -20,7 +20,8 @@ using TracNghiemHocSinh.dbTracNghiem;
 namespace TracNghiemHocSinh.Controllers
 {
     // If you need to use Data Annotation attributes, attach them to this view model instead of an XPO data model.
-    public class APIQTBangDiemsViewModel {
+    public class APIQTBangDiemsViewModel
+    {
         public int MaBangDiem { get; set; }
         public double Diem { get; set; }
         public int ThoiGianConLai { get; set; }
@@ -37,8 +38,8 @@ namespace TracNghiemHocSinh.Controllers
         /// <summary>
         /// Mã học sinh
         /// </summary>
-        [Display(Name ="Mã học sinh")]
-        public int Id { get;set; }
+        [Display(Name = "Mã học sinh")]
+        public int Id { get; set; }
         [Display(Name = "Mã bảng điểm")]
         public int? MaBangDiem { get; set; }
         [Display(Name = "Lớp")]
@@ -61,8 +62,10 @@ namespace TracNghiemHocSinh.Controllers
         private UnitOfWork _uow = new UnitOfWork();
 
         [HttpGet]
-        public async Task<HttpResponseMessage> Get(DataSourceLoadOptions loadOptions) {
-            var tblbangdiems = _uow.Query<tblBangDiem>().Select(i => new APIQTBangDiemsViewModel {
+        public async Task<HttpResponseMessage> Get(DataSourceLoadOptions loadOptions)
+        {
+            var tblbangdiems = _uow.Query<tblBangDiem>().Select(i => new APIQTBangDiemsViewModel
+            {
                 MaBangDiem = i.MaBangDiem,
                 Diem = i.Diem,
                 ThoiGianConLai = i.ThoiGianConLai,
@@ -93,9 +96,9 @@ namespace TracNghiemHocSinh.Controllers
                                    MaBangDiem = t1.MaBangDiem,
                                    HocSinh = t1.HocSinh.Id,
                                    HoTenHS = t1.HocSinh.HoTen,
-                                   SoLanLamBai=t1.SoLanLamBai,
+                                   SoLanLamBai = t1.SoLanLamBai,
                                    Diem = t1.Diem,
-                                   MaKyKT=t1.MaKyKT.MaKyKT
+                                   MaKyKT = t1.MaKyKT.MaKyKT
                                };
 
             // If underlying data is a large SQL table, specify PrimaryKey and PaginateViaPrimaryKey.
@@ -114,12 +117,13 @@ namespace TracNghiemHocSinh.Controllers
         {
             List<BangDiemWithFilterViewModel> bangDiems = new List<BangDiemWithFilterViewModel>();
             ApplicationUser user = AuthHelper.GetLoggedInUserInfo();
-            SelectedData data= SprocHelper.ExecGetBangDiemByGV_MaKyKT_pro(_uow, user.TenTaiKhoan,maKyKT);
+            SelectedData data = SprocHelper.ExecGetBangDiemByGV_MaKyKT_pro(_uow, user.TenTaiKhoan, maKyKT);
             bangDiems = data.CastTo<BangDiemWithFilterViewModel>();
             return Request.CreateResponse(DataSourceLoader.Load(bangDiems, loadOptions));
         }
         [HttpPost]
-        public async Task<HttpResponseMessage> Post(FormDataCollection form) {
+        public async Task<HttpResponseMessage> Post(FormDataCollection form)
+        {
             var model = new tblBangDiem(_uow);
             var viewModel = new APIQTBangDiemsViewModel();
             var values = JsonConvert.DeserializeObject<IDictionary>(form.Get("values"));
@@ -138,13 +142,15 @@ namespace TracNghiemHocSinh.Controllers
         }
 
         [HttpPut]
-        public async Task<HttpResponseMessage> Put(FormDataCollection form) {
+        public async Task<HttpResponseMessage> Put(FormDataCollection form)
+        {
             var key = Convert.ToInt32(form.Get("key"));
             var model = _uow.GetObjectByKey<tblBangDiem>(key, true);
-            if(model == null)
+            if (model == null)
                 return Request.CreateResponse(HttpStatusCode.Conflict, "Object not found");
 
-            var viewModel = new APIQTBangDiemsViewModel {
+            var viewModel = new APIQTBangDiemsViewModel
+            {
                 MaBangDiem = model.MaBangDiem,
                 Diem = model.Diem,
                 ThoiGianConLai = model.ThoiGianConLai,
@@ -170,7 +176,8 @@ namespace TracNghiemHocSinh.Controllers
         }
 
         [HttpDelete]
-        public async Task Delete(FormDataCollection form) {
+        public async Task Delete(FormDataCollection form)
+        {
             var key = Convert.ToInt32(form.Get("key"));
             var model = _uow.GetObjectByKey<tblBangDiem>(key, true);
             string sqlDelete = $"delete tblchitietbangdiem where mabangdiem={model.MaBangDiem}";
@@ -179,7 +186,8 @@ namespace TracNghiemHocSinh.Controllers
                 _uow.ExecuteNonQuery(sqlDelete);
                 _uow.Delete(model);
                 await _uow.CommitChangesAsync();
-            }catch (Exception ex)
+            }
+            catch (Exception ex)
             {
                 Console.WriteLine(ex.Message.ToString());
             }
@@ -187,10 +195,12 @@ namespace TracNghiemHocSinh.Controllers
 
 
         [HttpGet]
-        public async Task<HttpResponseMessage> tblHocSinhsLookup(DataSourceLoadOptions loadOptions) {
+        public async Task<HttpResponseMessage> tblHocSinhsLookup(DataSourceLoadOptions loadOptions)
+        {
             var lookup = from i in _uow.Query<tblHocSinh>()
                          orderby i.HoTen
-                         select new {
+                         select new
+                         {
                              Value = i.Id,
                              Text = i.HoTen
                          };
@@ -198,10 +208,12 @@ namespace TracNghiemHocSinh.Controllers
         }
 
         [HttpGet]
-        public async Task<HttpResponseMessage> tblKyKTsLookup(DataSourceLoadOptions loadOptions) {
+        public async Task<HttpResponseMessage> tblKyKTsLookup(DataSourceLoadOptions loadOptions)
+        {
             var lookup = from i in _uow.Query<tblKyKT>()
                          orderby i.TenKyKT
-                         select new {
+                         select new
+                         {
                              Value = i.MaKyKT,
                              Text = i.TenKyKT
                          };
@@ -217,34 +229,44 @@ namespace TracNghiemHocSinh.Controllers
         const string HOC_SINH = nameof(tblBangDiem.HocSinh);
         const string MA_KY_KT = nameof(tblBangDiem.MaKyKT);
 
-        private void PopulateViewModel(APIQTBangDiemsViewModel viewModel, IDictionary values) {
-            if(values.Contains(MA_BANG_DIEM)) {
+        private void PopulateViewModel(APIQTBangDiemsViewModel viewModel, IDictionary values)
+        {
+            if (values.Contains(MA_BANG_DIEM))
+            {
                 viewModel.MaBangDiem = Convert.ToInt32(values[MA_BANG_DIEM]);
             }
-            if(values.Contains(DIEM)) {
+            if (values.Contains(DIEM))
+            {
                 viewModel.Diem = Convert.ToDouble(values[DIEM], CultureInfo.InvariantCulture);
             }
-            if(values.Contains(THOI_GIAN_CON_LAI)) {
+            if (values.Contains(THOI_GIAN_CON_LAI))
+            {
                 viewModel.ThoiGianConLai = Convert.ToInt32(values[THOI_GIAN_CON_LAI]);
             }
-            if(values.Contains(TEN_MAY_TINH)) {
+            if (values.Contains(TEN_MAY_TINH))
+            {
                 viewModel.TenMayTinh = Convert.ToString(values[TEN_MAY_TINH]);
             }
-            if(values.Contains(SO_LAN_LAM_BAI)) {
+            if (values.Contains(SO_LAN_LAM_BAI))
+            {
                 viewModel.SoLanLamBai = Convert.ToInt32(values[SO_LAN_LAM_BAI]);
             }
-            if(values.Contains(DA_HOAN_THANH)) {
+            if (values.Contains(DA_HOAN_THANH))
+            {
                 viewModel.DaHoanThanh = Convert.ToBoolean(values[DA_HOAN_THANH]);
             }
-            if(values.Contains(HOC_SINH)) {
+            if (values.Contains(HOC_SINH))
+            {
                 viewModel.HocSinh = values[HOC_SINH] != null ? Convert.ToInt32(values[HOC_SINH]) : (int?)null;
             }
-            if(values.Contains(MA_KY_KT)) {
+            if (values.Contains(MA_KY_KT))
+            {
                 viewModel.MaKyKT = values[MA_KY_KT] != null ? Convert.ToInt32(values[MA_KY_KT]) : (int?)null;
             }
         }
 
-        private async Task CopyToModelAsync(APIQTBangDiemsViewModel viewModel, tblBangDiem model) {
+        private async Task CopyToModelAsync(APIQTBangDiemsViewModel viewModel, tblBangDiem model)
+        {
             model.MaBangDiem = viewModel.MaBangDiem;
             model.Diem = viewModel.Diem;
             model.ThoiGianConLai = viewModel.ThoiGianConLai;
@@ -255,19 +277,23 @@ namespace TracNghiemHocSinh.Controllers
             model.MaKyKT = await _uow.GetObjectByKeyAsync<tblKyKT>(viewModel.MaKyKT);
         }
 
-        private string GetFullErrorMessage(ModelStateDictionary modelState) {
+        private string GetFullErrorMessage(ModelStateDictionary modelState)
+        {
             var messages = new List<string>();
 
-            foreach(var entry in modelState) {
-                foreach(var error in entry.Value.Errors)
+            foreach (var entry in modelState)
+            {
+                foreach (var error in entry.Value.Errors)
                     messages.Add(error.ErrorMessage);
             }
 
             return String.Join(" ", messages);
         }
 
-        protected override void Dispose(bool disposing) {
-            if (disposing) {
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing)
+            {
                 _uow.Dispose();
             }
             base.Dispose(disposing);

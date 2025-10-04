@@ -595,7 +595,7 @@
                                     .DisplayExpr("Text")
                                     .DropDownOptions(op => op.ShowTitle(false).HideOnOutsideClick(true))
                                     .TabIndex(1)
-                                    //.Value("nak")
+                                    .Value("nak")
                                     );//Trường
 
                         groupItem.AddSimpleFor(m => m.TenTaiKhoan)
@@ -603,20 +603,22 @@
                         .CssClass("inputBox")
                         .ValidationRules(r => r.AddRequired().Message("Giáo viên không được bỏ trống"))
                         .Editor(e => e.SelectBox().OnFocusIn("reloadData").ShowDropDownButton(false).Placeholder("Chọn giáo viên")
+                        .Value("tranthuan")
                         .ValueExpr("Value").DisplayExpr("Text")
                         .DataSource(ds => ds.WebApi().RouteName("APIQTGiaoVienApi").LoadAction("getDsGiaoVien").Key("Value").LoadParams(new { matruong= new JS("function(){return getMaTruong();}") }))
                         //.DataSource(ds=>ds.Array().Data(new JS("Array({value:'nguyendiem',text:'Nguyễn Thanh Thúy Diễm'},{value:'diepthao',text:'Diệp Thị Thanh Thảo'},{value:'tranthuan',text:'Trần Minh Thuận'},{value:'leviet',text:'Lê Mai Việt'})"))).Placeholder("Tài khoản").Value("tranthuan")
                         .TabIndex(2)
-                        //.Buttons(tb => tb.Add().Location(TextEditorButtonLocation.After).Name("iconTaiKhoan").Widget(wbr => wbr.Button().Icon("fa fa-user").StylingMode(ButtonStylingMode.Text)))
+                        .Buttons(tb => tb.Add().Location(TextEditorButtonLocation.After).Name("iconTaiKhoan").Widget(wbr => wbr.Button().Icon("fa fa-user").StylingMode(ButtonStylingMode.Text)))
                         );//Tài khoản
                         groupItem.AddSimpleFor(m => m.MatKhau)
                         .Label(l => l.Visible(false))
                         .CssClass("inputBox")
                         .ValidationRules(r => r.AddRequired().Message("Mật khẩu không được bỏ trống"))
-                        .Editor(e => e.TextBox().Placeholder("Nhâp mật khẩu")/*.Value("1")*/
+                        .Editor(e => e.TextBox().Placeholder("Nhâp mật khẩu")
+                        .Value("1@")
                         .Mode(TextBoxMode.Password)
                         .TabIndex(3)
-                        //.Buttons(tb => tb.Add().Location(TextEditorButtonLocation.After).Name("iconMatKhau").Widget(wbr => wbr.Button().Icon("fa fa-lock").StylingMode(ButtonStylingMode.Text)))
+                        .Buttons(tb => tb.Add().Location(TextEditorButtonLocation.After).Name("iconMatKhau").Widget(wbr => wbr.Button().Icon("fa fa-lock").StylingMode(ButtonStylingMode.Text)))
                         );//Mật khẩu
                         groupItem.AddButton().ButtonOptions(b => b.UseSubmitBehavior(true)
                         .Text("Đăng nhập")

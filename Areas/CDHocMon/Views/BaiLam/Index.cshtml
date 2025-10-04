@@ -1,0 +1,266 @@
+﻿@model TracNghiemHocSinh.Areas.CDHocMon.Controllers.BaiLamController.ThongTinBaiLam
+@{
+    Layout = null;
+    int phut = 0, giay = 0;
+    phut = Model.ThoiGianLamBai / 60;
+    giay = Model.ThoiGianLamBai % 60;
+}
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>Index</title>
+    <script src="~/Scripts/jquery-3.7.1.min.js"></script>
+    <script src="~/Scripts/bootstrap.min.js"></script>
+    <script>
+        var _chuaTraLoi = "@@@@Chưa trả lời";
+        var thuTuCauHoi = 0;
+        var duDoan = 0;
+        var batdautinhgio = true, allowLamBai = true;
+    </script>
+    <style>
+        .tieude {
+            position:absolute;
+            top:5px;
+            left:5px;
+            display: inline-flex;
+            width: 100%;
+        }
+        .signin .tieude .text-gardient {
+            font-size:1.5em;
+            width:100%;
+            text-align:center;
+        }
+        @@media(max-width:425px) {
+            .signin .tieude {
+                padding-right: 10px;
+            }
+            .signin .tieude .text-gardient {
+                font-size: 0.6em !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="section">
+        <div class="vf-container">
+            @for (int i = 1; i <= 17; i++)
+            {
+                <div class="vf-row @("line" + i)">
+                    @for (int j = 1; j <= 22; j++)
+                    {
+                        <div class="hexagon"></div>
+                    }
+                </div>
+                <div class="vf-row @("altline" + i)">
+                    @for (int j = 1; j <= 22; j++)
+                    {
+                        <div class="hexagon"></div>
+                    }
+                </div>
+            }
+        </div>
+        <div class="signin" style="width:95%;height:95%">
+            <div class="tieude">
+                <div style="min-width:100px;">
+                    <a style="text-decoration:none" href="@Url.Action("DangNhap", "CD_TaiKhoan")"> ⇦ Quay lại</a>
+                </div>
+                <div class="text-gardient">
+                    HỘI THI "CÁN BỘ CHI HỘI NĂNG ĐỘNG SÁNG TẠO" NĂM 2024
+                </div>
+            </div>
+            
+            <div class="container-fluid bailam" style="margin-top:60px;">
+                <div id="noiDungCauHoi">
+                    <div id="tenKyKT" class="text-uppercase text-center text-gardient"></div>
+                    <!--Lấy nội dung câu hỏi-->
+                    <div id="slideChiTietCauHoi" style="padding:5px;" class="carousel slide" data-bs-ride="carousel" data-bs-interval="360000">
+                        <div class="carousel-inner">
+                            @foreach (TracNghiemHocSinh.Controllers.CD_tblCauHoiViewModel quiz in Model.lstCauHoi)
+                            {
+                                <div class="carousel-item item @(quiz.STT == 1 ? "active" : "")" data-Id="@quiz.IdCauHoi">
+                                    <div class="form-group d-none">
+                                        <input type="hidden" name="Id" value="@quiz.IdCauHoi" />
+                                        <input type="hidden" id="TraLoiCuaHocSinh_@quiz.IdCauHoi" name="DapAnHocSinhChon" value="" />
+                                        <input type="hidden" id="chiTietBangDiemId_@quiz.IdCauHoi" name="IdChiTiet" value="@Model.lstChiTiet[(int)quiz.STT - 1].IdChiTiet" />
+                                    </div>
+                                    <div class="noidung1CauHoi-container noImage" style="grid-template-rows: 170px 1fr;">
+                                        <div class="noidung">
+                                            <div style="min-height:60px;" class="col">
+                                                <span style="font-size:26px;" id="NoiDung-@quiz.IdCauHoi">
+                                                    <span style="font-weight:bolder">Câu @quiz.STT:</span> @Html.Raw(quiz.NoiDung)
+                                                </span>
+                                            </div>
+                                        </div>
+                                        <div class="dapan">
+                                            @{
+                                                List<string> dapans = new List<string> { quiz.TraLoi1, quiz.TraLoi2, quiz.TraLoi3, quiz.TraLoi4 };
+                                                List<string> abcd = new List<string> { "TraLoiA", "TraLoiB", "TraLoiC", "TraLoiD" };
+                                                int abc = 0;
+                                                foreach (string strDapAn in dapans)
+                                                {
+                                                    <div class="custom-radio" style="height:unset">
+                                                        @if (strDapAn != "@@" && strDapAn != DBNull.Value.ToString() && strDapAn != "")
+                                                        {
+                                                            <div class="form-check rounded">
+                                                                <input class="form-check-input" type="radio" quizId="@quiz.IdCauHoi" name="luachon-@quiz.IdCauHoi" id="@abcd[abc]_@quiz.IdCauHoi" value="@strDapAn" onclick="radioChange(this)" />
+                                                                <label class="form-check-label col-12" for="@abcd[abc++]_@quiz.IdCauHoi">
+                                                                    @{ List<string> sts = strDapAn.Replace("/n", "\n").Split('\n').ToList();}
+                                                                    @if (sts.Count() > 1)
+                                                                    {
+                                                                        foreach (string s in sts)
+                                                                        {
+                                                                            <span>
+                                                                                @s
+                                                                            </span><br />
+                                                                        }
+                                                                    }
+                                                                    else
+                                                                    {
+                                                                        @strDapAn
+                                                                    }
+                                                                </label>
+                                                            </div>
+                                                        }
+
+                                                    </div>
+                                                }
+                                            }
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                    <!--Kết thúc phần nội dung câu hỏi-->
+                </div>
+                <div id="sttCauHoi" class="border-gardient">
+                    <div class="content">
+                        <div id="thongTinHocSinh" class="person-info" style="text-align:left">
+                            Họ tên:
+                            <span id="hoTen" class="text-gardient">@Model.HoTen</span>
+                            <br />
+                            Đơn vị:
+                            <span class="text-gardient">@Model.DonVi</span>
+                            <br />
+                        </div>
+                        <div class="text-center bg-gradient-success thoigian" id="thoigian">
+                            <b><span id="phut">@string.Format("{0:00}", phut)</span>:<span id="giay">@string.Format("{0:00}", giay)</span></b>
+                        </div>
+                        <div class="navCauHoi" id="navCauHoi">
+                            @{
+                                for (int i = 1; i <= Model.TongSoCauHoi; i++)
+                                {
+                                    string strID = "btnSTT" + i;
+                                    <button id="@strID" data-value="@i" value="@i" onclick="btn = $('#@strID');thuTuCauHoi=@i-1;" data-bs-target="#slideChiTietCauHoi" data-bs-slide-to="@(i - 1)" class="border btn btn-default btn-sm" style="margin-bottom:5px;">
+                                        @string.Format("{0:00}", i)
+                                    </button>
+                                }
+                            }
+                        </div>
+                        <div id="btnNopBai" onclick="showXacNhanNopBai_without_dudoan()" style="max-height:unset;max-width:unset;" class="btn btn-primary btn-block btnNopBai">
+                            <span style="margin: 0px 4px;"><i class="fat fa-share-from-square"></i></span>
+                            <span>Nộp bài</span>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Style -->
+    @Styles.Render("~/Content/DevExtremeBundle")
+    <link href="~/Areas/CDHocMon/Css/style.css" rel="stylesheet" />
+    <link href="~/Content/bootstrap.min.css" rel="stylesheet" />
+    <script src="~/Scripts/sweetalert2.all.min.js"></script>
+    <link href="~/Content/sweetalert2.min.css" rel="stylesheet" />
+    <link href="~/Content/LamBaiv2/styleLamBai.css" rel="stylesheet" />
+    <link href="~/Content/all-font-awesome.css" rel="stylesheet" />
+    <!--Script-->
+    <script src="~/Areas/CDHocMon/JS/timer.js"></script>
+    <script src="~/Areas/CDHocMon/JS/func.js"></script>
+    <!-- /.style -->
+    <script>
+        var indexBtn = 1;
+        var privateKey =@Model.IdDiem;
+    $(document).ready(function () {
+        $("#btnSTT1").focus();
+        btn = $("#btnSTT1");
+        var cauHoi, chiTiets;
+
+        cauHois = JSON.parse('@Html.Raw(Json.Encode(Model.lstCauHoi))');
+        chiTiets = JSON.parse('@Html.Raw(Json.Encode(Model.lstChiTiet))');
+        //Xử lý tạo store
+        localStorage.setItem(privateKey + 'cauHoi', JSON.stringify(cauHois));
+        localStorage.setItem(privateKey + 'chiTiet', JSON.stringify( chiTiets));
+        storedDataChiTiet = chiTiets;
+        storedDataCauHoi = cauHois;
+    });
+    function format(input) {
+        if (input.toString().length === 1) {
+            input = "0" + input;
+        }
+        return input;
+    }
+        var btn, stt;
+        var _chuaTraLoi = '@@';
+    //Xử lý thời gian=========================================================
+        var thoigianconlai = @Model.ThoiGianLamBai;
+    //kết thúc xử lý thời gian=====================================================
+        function radioChange(e) {
+            var el = $(e);
+            var name = '';
+            name = el.attr("name");
+            quizId = el.attr("quizId");
+            var elementTraLoi = $(`#TraLoiCuaHocSinh_${quizId}`);
+            var khoaDoiTraLoi = (thoigianconlai <= 0 || allowLamBai==false);
+            var dapAnDaChon = elementTraLoi.val();
+
+            var allOptions = $(`input[type='radio'][name='${name}']`);
+            if (khoaDoiTraLoi == true) {
+                //Khi trả lời đã khóa sẽ có trường hợp học sinh không trả lời
+                //đồng nghĩa với $("#TraLoiCuaHocSinh_@Model.lstCauHoi").val()) là null
+                //thì không cho gán câu trả lời
+                removeAllChecked(allOptions);
+                setPreChecked_MotLuaChon(el, allOptions, dapAnDaChon);
+                khoaTraLoi();//Gọi thông báo khóa trả lời
+                return false;
+            }
+            else {
+                removeAllChecked(allOptions);
+                //Thêm màu sắc cho div form-check
+                //phần bao lấy cái el (lựa chọn)
+
+                el.parent().addClass("checked");
+                elementTraLoi.val(el.val());
+                if (elementTraLoi.val() != _chuaTraLoi)
+                    btn.addClass("traloi");
+                //Thay đổi nội dung trong localStorage
+                changeNoiDungTraLoi(thuTuCauHoi, $(`#chiTietBangDiemId_${quizId}`).val(), elementTraLoi.val());
+            }
+        }
+        function removeAllChecked(allopts) {
+            Array.from(allopts).forEach(function (e) {
+                e.parentElement.classList.remove("checked");
+            })
+        }
+        //Gán lại lựa chọn đã chọn trước đó
+        function setPreChecked_MotLuaChon(currentEle, allopts, lastChecked_val) {
+            if (lastChecked_val == "" && currentEle != null) {
+                currentEle.prop("checked", false);//Không cho chọn câu trả lời
+            }
+
+            Array.from(allopts).forEach(function (e) {
+                //lặp qua từng input element và kiểm tra
+                //nếu như element hiện tại có giá trị bằng với giá trị đã chọn trước đó
+                //thì gắn lại Class checked và gán property cũng là check luôn
+                if (e.value == lastChecked_val) {
+                    $(e.parentElement).addClass("checked")
+                    $(e).prop("checked", true)
+                }
+            });
+        }
+    </script>
+</body>
+</html>

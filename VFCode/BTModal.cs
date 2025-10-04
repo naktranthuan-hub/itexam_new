@@ -7,9 +7,9 @@ namespace VFCode
 {
     public static class BTModalHepler
     {
-        private static string backdrop="false";
+        private static string backdrop = "false";
         public static string Backdrop { get { return backdrop; } set { backdrop = value; } }
-        public static bool lg { get;set; }
+        public static bool lg { get; set; }
         public static bool sm { get; set; }
         public static bool ok_Buton { get; set; }
         public static string ok_Caption { get; set; }
@@ -19,8 +19,8 @@ namespace VFCode
             StringBuilder stringBuilder = new StringBuilder();
 
             TagBuilder modalDialog = new TagBuilder("div");
-            modalDialog.Attributes.Add("class", "modal-dialog"+(lg==true?" modal-lg":sm==true?" modal-sm":""));
-            modalDialog.Attributes.Add("role","document");
+            modalDialog.Attributes.Add("class", "modal-dialog" + (lg == true ? " modal-lg" : sm == true ? " modal-sm" : ""));
+            modalDialog.Attributes.Add("role", "document");
 
 
             TagBuilder modalContent = new TagBuilder("div");
@@ -28,7 +28,7 @@ namespace VFCode
 
             TagBuilder modalHeader = new TagBuilder("div");
             modalHeader.Attributes.Add("class", "modal-header");
-            modalHeader.InnerHtml = new TagBuilder("h5") { InnerHtml = title,Attributes = {new KeyValuePair<string, string>("class", "modal-title") } }.ToString();
+            modalHeader.InnerHtml = new TagBuilder("h5") { InnerHtml = title, Attributes = { new KeyValuePair<string, string>("class", "modal-title") } }.ToString();
 
             TagBuilder modalBody = new TagBuilder("div");
             modalBody.Attributes.Add("class", "modal-body");
@@ -51,7 +51,7 @@ namespace VFCode
                 okButton.Attributes.Add("class", "btn btn-primary");
             else
                 okButton.Attributes.Add("class", "btn btn-outline-primary");
-            okButton.SetInnerText(string.IsNullOrEmpty(ok_Caption)?"OK":ok_Caption);
+            okButton.SetInnerText(string.IsNullOrEmpty(ok_Caption) ? "OK" : ok_Caption);
 
             TagBuilder h5 = new TagBuilder("h5");
             h5.Attributes.Add("class", "modal-title");
@@ -63,15 +63,15 @@ namespace VFCode
                     new KeyValuePair<string, string>("class", "modal show fade"),
                     new KeyValuePair<string, string>("id", id),
                 },
-                
+
             };
             if (!string.IsNullOrEmpty(backdrop)) if (backdrop == "static") mvcHtmlString.Attributes.Add("data-backdrop", backdrop);
 
             if (ok_Buton && !string.IsNullOrEmpty(onClickOkButton))
             {
                 okButton.Attributes.Add("onClick", onClickOkButton);
-            }    
-            modalFooter.InnerHtml = cancelButton.ToString() + (ok_Buton==true?okButton.ToString():"");
+            }
+            modalFooter.InnerHtml = cancelButton.ToString() + (ok_Buton == true ? okButton.ToString() : "");
 
 
             modalContent.InnerHtml = modalHeader.ToString() + modalBody.ToString() + modalFooter.ToString();
@@ -157,15 +157,15 @@ namespace VFCode
         }
         public static IHtmlString BTModal(this HtmlHelper htmlHelper, string id, MvcHtmlString content, bool class_Outline)
         {
-            return htmlHelper.BTModal(id,  "ItExam.online",content.ToHtmlString(), class_Outline);
+            return htmlHelper.BTModal(id, "ItExam.online", content.ToHtmlString(), class_Outline);
         }
         public static IHtmlString BTModal(this HtmlHelper htmlHelper, string id, string title, MvcHtmlString content)
         {
-            return htmlHelper.BTModal(id,  title,content.ToHtmlString(), false);
+            return htmlHelper.BTModal(id, title, content.ToHtmlString(), false);
         }
         public static IHtmlString BTModal(this HtmlHelper htmlHelper, string id, MvcHtmlString content)
         {
-            return htmlHelper.BTModal(id,  "ItExam.online",content.ToHtmlString(), false);
+            return htmlHelper.BTModal(id, "ItExam.online", content.ToHtmlString(), false);
         }
     }
 }

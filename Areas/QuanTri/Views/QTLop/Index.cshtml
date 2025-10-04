@@ -12,36 +12,49 @@
             .LoadParams(new { matruong = AuthHelper.GetLoggedInUserInfo().MaTruong })
             .Key("MaLop")
         )
+        .Width("100%")
+        .Height("100%")
+        .Scrolling(c=>c.RowRenderingMode(GridRowRenderingMode.Virtual).Mode(GridScrollingMode.Standard).ShowScrollbar(ShowScrollbarMode.OnHover))
+        .Paging(c=>c.Enabled(true).PageSize(10))
+        .Pager(pager =>
+        {
+            pager.Visible(true);
+            pager.DisplayMode(GridPagerDisplayMode.Full);
+            pager.ShowPageSizeSelector(true);
+            pager.AllowedPageSizes(new JS("[10, 15, 'all']"));
+            pager.ShowInfo(true);
+            pager.ShowNavigationButtons(true);
+        })
         .ShowRowLines(true)
         .RemoteOperations(true)
         .RowAlternationEnabled(true)
         .Columns(columns => {
 
-        columns.AddFor(m => m.MaLop).AllowEditing(false);
+            columns.AddFor(m => m.MaLop).AllowEditing(false);
 
-        columns.AddFor(m => m.TenLop).SortOrder(SortOrder.Asc).SortIndex(2);
+            columns.AddFor(m => m.TenLop).SortOrder(SortOrder.Asc).SortIndex(2);
 
-        columns.AddFor(m => m.Khoi).SortOrder(SortOrder.Asc)
-                .Lookup(l=>l.DataSource(d=>d.WebApi()
-                    .RouteName("APIQTLopApi")
-                    .LoadAction("GetKhoiForAddLop")
-                    .LoadParams(new { matruong = AuthHelper.GetLoggedInUserInfo().MaTruong })
-                    .Key("Value"))
-                    .DisplayExpr("Text")
-                    .ValueExpr("Value")
-                );
+            columns.AddFor(m => m.Khoi).SortOrder(SortOrder.Asc)
+                    .Lookup(l=>l.DataSource(d=>d.WebApi()
+                        .RouteName("APIQTLopApi")
+                        .LoadAction("GetKhoiForAddLop")
+                        .LoadParams(new { matruong = AuthHelper.GetLoggedInUserInfo().MaTruong })
+                        .Key("Value"))
+                        .DisplayExpr("Text")
+                        .ValueExpr("Value")
+                    );
 
-        columns.AddFor(m => m.TenTaiKhoan)
-                .Lookup(l => l.DataSource(d => d.WebApi()
-                    .RouteName("APIQTLopApi")   
-                    .LoadAction("GetGV")
-                    .LoadParams(new { matruong = AuthHelper.GetLoggedInUserInfo().MaTruong })
-                    .Key("TenTaiKhoan"))
-                .ValueExpr("TenTaiKhoan")
-                .DisplayExpr("TenHienThi")
-                );
+            columns.AddFor(m => m.TenTaiKhoan)
+                    .Lookup(l => l.DataSource(d => d.WebApi()
+                        .RouteName("APIQTLopApi")
+                        .LoadAction("GetGV")
+                        .LoadParams(new { matruong = AuthHelper.GetLoggedInUserInfo().MaTruong })
+                        .Key("TenTaiKhoan"))
+                    .ValueExpr("TenTaiKhoan")
+                    .DisplayExpr("TenHienThi")
+                    );
 
-    })
+        })
     .Editing(e => e
         .AllowAdding(true)
         .AllowUpdating(true)

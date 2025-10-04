@@ -5,13 +5,25 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Quản trị - Trắc nghiệm trực tuyến</title>
-
-   
     
     @{// Check if the CSS file is linked
         ViewBag.isCssLinked = false;
-        ViewBag.isJsLinked = false; 
+        ViewBag.isJsLinked = false;
+        string isDisabled = (AuthHelper.GetLoggedInUserInfo()!=null?(AuthHelper.GetLoggedInUserInfo().RoleType == "bgh" ? "disabled" : ""):"");
     }
+    <style>
+        .disabled {
+            pointer-events: none;
+            color: gray; /* Optional: Change appearance */
+            cursor: not-allowed; /* Optional: Change cursor */
+        }
+
+        .nav-sidebar .nav-item.disabled > .nav-link > p:after {
+            content: "\f30d";
+            color: red;
+            font-family: 'Font Awesome 6 Pro';
+        }
+    </style>
 </head>
 <body class="hold-transition sidebar-mini layout-navbar-fixed layout-footer-fixed">
     <div class="wrapper">
@@ -74,17 +86,17 @@
                 <nav class="mt-2">
                     <ul class="nav nav-pills nav-sidebar flex-column nav-child-indent" data-widget="treeview" role="menu" data-accordion="false">
                         <!-- Add icons to the links using the .nav-icon class
-                    with font-awesome or any other icon font library -->
-                        <li class="nav-item">
+    with font-awesome or any other icon font library -->
+                        <li class="nav-item @isDisabled">
                             <a href="#" class="nav-link">
-                                <i class="nav-icon far fa-book-open"></i>
+                                <i class="nav-icon fa-duotone fa-solid fa-folder-bookmark"></i>
                                 <p>
                                     Bài học
                                     <i class="right far fa-angle-left"></i>
                                 </p>
                             </a>
                             <ul class="nav nav-treeview">
-                                <li class="nav-item">
+                                <li class="nav-item ">
                                     <a href="@Url.Action("Index","QTBaiHoc")" onclick='refreshIframe("@Url.Action("Index","QTBaiHoc")")' class="nav-link">
                                         <i class="far fa-circle nav-icon"></i>
                                         <p>Danh sách bài học</p>
@@ -98,9 +110,9 @@
                                 </li>
                             </ul>
                         </li>
-                        <li class="nav-item">
+                        <li class="nav-item @isDisabled">
                             <a href="#" class="nav-link">
-                                <i class="nav-icon far fa-user-graduate"></i>
+                                <i class="nav-icon fa-duotone fa-solid fa-screen-users"></i>
                                 <p>
                                     Học sinh
                                     <i class="right far fa-angle-left"></i>
@@ -127,9 +139,9 @@
                                 </li>
                             </ul>
                         </li>
-                        <li class="nav-item">
+                        <li class="nav-item @isDisabled">
                             <a href="#" class="nav-link">
-                                <i class="nav-icon fa fa-question"></i>
+                                <i class="nav-icon fa-duotone fa-solid fa-comments-question-check"></i>
                                 <p>
                                     Câu hỏi
                                     <i class="right far fa-angle-left"></i>
@@ -148,6 +160,12 @@
                                         <p>Nhập câu hỏi từ file</p>
                                     </a>
                                 </li>
+                                <li class="nav-item">
+                                    <a href="@Url.Action("DSCauHoiAn","QTCauHoi")" class="nav-link">
+                                        <i class="far fa-circle nav-icon"></i>
+                                        <p>Danh sách câu hỏi ẩn</p>
+                                    </a>
+                                </li>
                                 <li class="d-none nav-item">
                                     <a href="@Url.Action("XuatDeThi","QTCauHoi")" class="nav-link">
                                         <i class="far fa-circle nav-icon"></i>
@@ -156,9 +174,9 @@
                                 </li>
                             </ul>
                         </li>
-                        <li class="nav-item">
+                        <li class="nav-item @isDisabled">
                             <a href="@Url.Action("Index","QTKyKT")" onclick='refreshIframe("@Url.Action("Index","QTKyKT")")' class="nav-link">
-                                <i class="nav-icon fa fa-credit-card"></i>
+                                <i class="nav-icon fa-duotone fa-solid fa-medal"></i>
                                 <p>
                                     Kỳ kiểm tra
                                 </p>
@@ -166,29 +184,37 @@
                         </li>
                         <li class="nav-item">
                             <a href="@Url.Action("Index","QTBangDiem")" onclick='refreshIframe("@Url.Action("Index","QTBangDiem")")' class="nav-link">
-                                <i class="nav-icon far fa-th"></i>
+                                <i class="nav-icon fa-duotone fa-solid fa-hundred-points"></i>
                                 <p>
                                     Bảng điểm
                                 </p>
                             </a>
                         </li>
-                        <li class="nav-item">
+                        <li class="nav-item @isDisabled">
                             <a href="@Url.Action("Index","QTChamDiem")" onclick='refreshIframe("@Url.Action("Index","QTChamDiem")")' class="nav-link">
-                                <i class="nav-icon far fa-hashtag"></i>
+                                <i class="nav-icon fa-duotone fa-solid fa-pencil-mechanical"></i>
                                 <p>
-                                    Chấm điểm
+                                    Chấm điểm tự luận
                                 </p>
                             </a>
                         </li>
-                        <li class="nav-item">
+                        <li class="nav-item @isDisabled">
                             <a href="@Url.Action("Index","QTLop")" onclick='refreshIframe("@Url.Action("Index","QTLop")")' class="nav-link">
-                                <i class="nav-icon fa fa-hospital" aria-hidden="true"> </i>
+                                <i class="nav-icon fa-duotone fa-solid fa-buildings" aria-hidden="true"> </i>
                                 <p>
                                     Lớp
                                 </p>
                             </a>
                         </li>
-                        <li class="nav-item">
+                        <li class="nav-item @isDisabled">
+                            <a href="@Url.Action("Index","QTChuDe")" onclick='refreshIframe("@Url.Action("Index","QTChuDe")")' class="nav-link">
+                                <i class="nav-icon fa-duotone fa-solid fa-bookmark" aria-hidden="true"></i>
+                                <p>
+                                    Chủ đề
+                                </p>
+                            </a>
+                        </li>
+                        <li class="nav-item @isDisabled">
                             <a href="#" class="nav-link">
                                 <i class="nav-icon far fa-users"></i>
                                 <p>
@@ -215,11 +241,36 @@
                                 </li>
                             </ul>
                         </li><!--hết Giáo viên-->
-                        <li class="nav-item">
-                            <a id="btnGuiThongBao" href="#" class="nav-link" onclick="openPopup_GuiThongBao()">
-                                <i class="nav-icon far fa-envelope"></i>
+
+                        <li class="nav-item @isDisabled">
+                            <a id="btnHSChuaKT" href="#" class="nav-link" onclick="$('#popup_NoiDung').modal('show');">
+                                <i class="nav-icon fa-solid fa-code-pull-request"></i>
+                                <p>
+                                    Chưa kiểm tra
+                                </p>
+                            </a>
+                        </li>
+                        <li class="nav-item @isDisabled">
+                            <a id="btnGuiThongBao" href="#" class="nav-link">
+                                <i class="nav-icon fa-duotone fa-solid fa-envelope-circle-check"></i>
                                 <p>
                                     Gửi thông báo
+                                </p>
+                            </a>
+                        </li>
+                        <li class="nav-item @isDisabled">
+                            <a id="btnQR" href="#" onclick="window.location.href='@Url.Action("Index", "QR",new {area=""})'" class="nav-link">
+                                <i class="nav-icon fa-duotone fa-solid fa-qrcode"></i>
+                                <p>
+                                    QR
+                                </p>
+                            </a>
+                        </li>
+                        <li class="nav-item @isDisabled">
+                            <a id="btnTaiLieu" href="#" onclick="window.location.href='@Url.Action("Dashboard","TaiLieuOnline",new {area=""})'" class="nav-link">
+                                <i class="nav-icon fa-duotone fa-solid fa-link"></i>
+                                <p>
+                                    Tài liệu online
                                 </p>
                             </a>
                         </li>
@@ -271,7 +322,6 @@
             $.ajax({
                 url: "@Url.Action("ChangePass")",
                 type:"GET",
-                //data: {tenTaiKhoan: @AuthHelper.GetLoggedInUserInfo().TenTaiKhoan},
                 success: function (data) {
                     $("#changePass").html(data);
                     $("#pop_changePass").modal("show");

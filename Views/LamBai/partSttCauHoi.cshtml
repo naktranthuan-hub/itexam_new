@@ -17,7 +17,7 @@
         for (int i = 1; i <= Model.TongSoCauHoi; i++)
         {
             string strID = "btnSTT" + i;
-            <button id="@strID" data-value="@i" value="@i" onclick="btn=$('#@strID')" data-slide-to="@(i - 1)" href="#slideChiTietCauHoi" class="btn btn-default btn-sm" style="margin-bottom:5px;">
+            <button id="@strID" data-value="@i" value="@i" onclick="btn=$('#@strID')" data-bs-target="#slideChiTietCauHoi" data-bs-slide-to="@(i - 1)" class="btn btn-default btn-sm" style="margin-bottom:5px;">
                 @string.Format("{0:00}", i)
             </button>
         }
@@ -156,7 +156,7 @@
                 noidungChamDiem = rs.noidung;
                 hienThiDiem = rs.HienThiDiem;
                 
-                //$(".modal-body").html('<label>Tên học sinh: <span class="font-weight-bolder text-gardient">@AuthHelper.GetLoggedInUserInfo().HoTen </span></label><br><label>Điểm: <span class="font-weight-bolder text-gardient">' + diem + '</span></label>');
+                $(".modal-body").html('<label>Tên học sinh: <span class="font-weight-bolder text-gardient">@AuthHelper.GetLoggedInUserInfo().HoTen </span></label><br><label>Điểm: <span class="font-weight-bolder text-gardient">' + diem + '</span></label>');
                 $(".modal-footer").removeAttr('hidden');
         });
     }

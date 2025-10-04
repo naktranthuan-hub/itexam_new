@@ -2,17 +2,17 @@
 
 namespace TracNghiemHocSinh.Areas.QuanTri
 {
-    public class QuanTriAreaRegistration : AreaRegistration 
+    public class QuanTriAreaRegistration : AreaRegistration
     {
-        public override string AreaName 
+        public override string AreaName
         {
-            get 
+            get
             {
                 return "QuanTri";
             }
         }
 
-        public override void RegisterArea(AreaRegistrationContext context) 
+        public override void RegisterArea(AreaRegistrationContext context)
         {
             context.MapRoute(
                 "QTHome",

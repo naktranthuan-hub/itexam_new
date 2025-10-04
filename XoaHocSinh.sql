@@ -1,0 +1,8 @@
+--select * from tblhocsinh where matruong='hht' and lop not like '1%' and lop not like '2%'
+--select * from tblChiTietBangDiem where MaBangDiem in (select bd.MaBangDiem from tblBangDiem bd, tblHocSinh hs where hs.Id=bd.HocSinh and matruong='hht' and lop not like '1%' and lop not like '2%')
+--select hs.* from tblBangDiem bd, tblHocSinh hs where hs.Id=bd.HocSinh and matruong='hht' and lop not like '1%' and lop not like '2%'
+--begin transaction
+--delete tblChiTietBangDiem where MaBangDiem in (select bd.MaBangDiem from tblBangDiem bd, tblHocSinh hs where hs.Id=bd.HocSinh and matruong='hht' and lop not like '1%' and lop not like '2%')
+--delete tblBangDiem where MaBangDiem in (select bd.MaBangDiem from tblBangDiem bd, tblHocSinh hs where hs.Id=bd.HocSinh and matruong='hht' and lop not like '1%' and lop not like '2%')
+--delete tblhocsinh where matruong='hht' and lop not like '1%' and lop not like '2%'
+--commit transaction

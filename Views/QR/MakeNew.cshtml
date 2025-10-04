@@ -1,0 +1,306 @@
+﻿@{
+    ViewBag.Title = "QR Code Generator";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@{
+    ViewBag.Title = "QR Code Generator";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@functions {
+    public string GetReturnUrl()
+    {
+        string returnUrl = Request.QueryString["returnUrl"];
+        if (!string.IsNullOrEmpty(returnUrl))
+        {
+            // Decode URL và đảm bảo bắt đầu với /
+            string decodedUrl = HttpUtility.UrlDecode(returnUrl);
+            if (!decodedUrl.StartsWith("/"))
+                decodedUrl = "/" + decodedUrl;
+            return decodedUrl;
+        }
+        return Url.Action("Index", "QR"); // Default fallback
+    }
+}
+
+<link href="~/Content/QR/style.css" rel="stylesheet" />
+<div class="hero-section">
+    <div class="container-xl" style="max-width: 1200px;">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="card shadow-lg border-0">
+                    <div class="card-header bg-gradient-primary text-white text-center py-4 position-relative">
+                        <!-- Nút Quay về -->
+                        <a href="@GetReturnUrl()" class="btn btn-outline-light btn-sm position-absolute"
+                           style="left: 20px; top: 40%; transform: translateY(-50%);" title="Quay về trang chủ">
+                            <i class="fas fa-arrow-left"></i> Quay về
+                        </a>
+
+                        <!-- Title -->
+                        <h2 class="mb-0"><i class="fas fa-qrcode"></i>QR Code Generator</h2>
+                        <p class="mb-0 mt-1">Tạo QR Code từ link rút gọn một cách dễ dàng</p>
+                    </div>
+                    <div class="card-body p-4">
+                        <form>
+                            <!-- Description Field -->
+                            <div class="mb-4">
+                                <label for="desc" class="form-label fw-bold">
+                                    <i class="fas fa-edit text-primary"></i> Mô tả
+                                </label>
+                                <input class="form-control form-control-lg" id="desc" type="text"
+                                       placeholder="Nhập mô tả cho QR code..." />
+                            </div>
+
+                            <!-- Link Field -->
+                            <div class="mb-4">
+                                <label for="link" class="form-label fw-bold">
+                                    <i class="fas fa-link text-primary"></i> Link gốc
+                                </label>
+                                <input class="form-control form-control-lg" id="link" type="url"
+                                       placeholder="https://example.com/your-long-url" />
+                            </div>
+
+                            <!-- Short Link Field -->
+                            <div class="mb-4">
+                                <label for="shortLink" class="form-label fw-bold">
+                                    <i class="fas fa-compress text-success"></i> Link rút gọn
+                                </label>
+                                <div class="input-group">
+                                    <input class="form-control form-control-lg" type="text" disabled id="shortLink"
+                                           placeholder="Link rút gọn sẽ xuất hiện ở đây..." />
+                                    <button type="button" id="copyLink" class="btn btn-outline-secondary"
+                                            title="Copy link" style="display:none;">
+                                        <i class="fas fa-copy"></i>
+                                    </button>
+                                </div>
+                                <small class="form-text text-muted mt-1">
+                                    <i class="fas fa-info-circle"></i>
+                                    Link rút gọn sẽ được tạo tự động khi bạn nhấn "Tạo Link Rút Gọn"
+                                </small>
+                            </div>
+
+                            <!-- Buttons -->
+                            <div class="d-grid gap-2 d-md-flex justify-content-md-center mb-4">
+                                <button type="button" id="generateShortLink" class="btn btn-primary btn-lg px-4">
+                                    <i class="fas fa-magic"></i>Tạo Link Rút Gọn
+                                </button>
+                                <button type="button" id="generateQRCode" class="btn btn-success btn-lg px-4" disabled>
+                                    <i class="fas fa-qrcode"></i>Tạo QR Code
+                                </button>
+                            </div>
+
+                            <!-- QR Code Display Area -->
+                            <div class="text-center">
+                                <div id="qrContainer" class="d-none">
+                                    <div class="card bg-light border-2 border-dashed border-primary mx-auto"
+                                         style="max-width: 300px;">
+                                        <div class="card-body p-3">
+                                            <canvas id="qrCanvas" width="250" height="250" style="display:none;"></canvas>
+                                            <img id="qrCode" class="img-fluid rounded" style="max-width: 250px;" />
+                                            <div class="mt-3">
+                                                <button type="button" id="downloadQR" class="btn btn-outline-primary btn-sm me-2">
+                                                    <i class="fas fa-download text-danger"></i>Tải xuống
+                                                </button>
+                                                @*<button type="button" id="shareQR" class="btn btn-outline-info btn-sm">
+                                                        <i class="fas fa-share me-1"></i>Chia sẻ
+                                                    </button>*@
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div id="loadingSpinner" class="d-none">
+                                    <div class="spinner-border text-primary" role="status">
+                                        <span class="visually-hidden">Đang tạo...</span>
+                                    </div>
+                                    <p class="mt-2 text-muted">Đang tạo QR Code...</p>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Toast notification -->
+<div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div id="successToast" class="toast" role="alert" aria-live="assertive" aria-atomic="true">
+        <div class="toast-header bg-success text-white">
+            <i class="fas fa-check-circle me-2"></i>
+            <strong class="me-auto">Thành công</strong>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="toast"></button>
+        </div>
+        <div class="toast-body">
+            QR Code đã được tạo thành công!
+        </div>
+    </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js"></script>
+<script>
+    document.getElementById("generateQRCode").addEventListener("click", function () {
+        var shortLink = document.getElementById("shortLink").value;
+        var link = document.getElementById("link").value;
+        var description = document.getElementById("desc").value;
+
+        if (shortLink.trim() === "") {
+            showAlert("Vui lòng tạo link rút gọn trước!", "warning");
+            return;
+        }
+
+        showLoading(true);
+
+        var qr = new QRious({
+            value: shortLink,
+            size: 250,
+            level:'H',
+        });
+
+        // Tạo QR code với icon
+        createQRWithIcon(qr, shortLink, link, description);
+    });
+
+    document.getElementById("generateShortLink").addEventListener("click", function () {
+        var link = document.getElementById("link").value;
+        var shortLinkInput = document.getElementById("shortLink");
+        var description = document.getElementById("desc").value;
+
+        if (!link.trim()) {
+            showAlert("Vui lòng nhập link cần rút gọn!", "warning");
+            return;
+        }
+
+        $.ajax({
+            url: "@Url.Action("makeShortLink", "QR")",
+            data: { link: link, description: description },
+            method: "GET",
+            success: function(result) {
+                shortLinkInput.value = result.shortLink;
+                document.getElementById("generateQRCode").removeAttribute("disabled");
+                document.getElementById("copyLink").style.display = "block";
+                showAlert("Link rút gọn đã được tạo thành công!", "success");
+            },
+            error: function(xhr, status, error) {
+                showAlert("Có lỗi xảy ra khi tạo link rút gọn: " + error, "danger");
+            }
+        });
+    });
+
+    // Copy to clipboard functionality
+    document.getElementById("copyLink").addEventListener("click", function () {
+        var shortLink = document.getElementById("shortLink").value; // lấy giá trị text
+        navigator.clipboard.writeText(shortLink).then(function () {
+            showAlert("Đã copy link vào clipboard!", "info");
+        }).catch(function (err) {
+            showAlert("Không thể copy: " + err, "error");
+        });
+    });
+
+    // Download QR Code
+    document.getElementById("downloadQR").addEventListener("click", function() {
+        var canvas = document.getElementById("qrCanvas");
+        var link = document.createElement('a');
+        link.download = 'qrcode.png';
+        link.href = canvas.toDataURL();
+        link.click();
+    });
+
+    function createQRWithIcon(qr, shortLink, link, description) {
+        var canvas = document.getElementById("qrCanvas");
+        var ctx = canvas.getContext("2d");
+        var qrImg = new Image();
+
+        qrImg.onload = function () {
+            ctx.clearRect(0, 0, 250, 250);
+            ctx.drawImage(qrImg, 0, 0, 250, 250);
+
+            var iconImg = new Image();
+            iconImg.onload = function () {
+                var iconSize = 30;
+                var iconX = (250 - iconSize) / 2;
+                var iconY = (250 - iconSize) / 2;
+
+                // Background for icon
+                ctx.fillStyle = "white";
+                ctx.fillRect(iconX - 5, iconY - 5, iconSize + 10, iconSize + 10);
+                ctx.strokeStyle = "#ddd";
+                ctx.lineWidth = 1;
+                ctx.strokeRect(iconX - 5, iconY - 5, iconSize + 10, iconSize + 10);
+
+                ctx.drawImage(iconImg, iconX, iconY, iconSize, iconSize);
+                updateQRDisplay(canvas.toDataURL(), shortLink, link, description);
+            };
+
+            iconImg.onerror = function () {
+                updateQRDisplay(qr.toDataURL(), shortLink, link, description);
+            };
+
+            iconImg.src = "/favicon.ico";
+        };
+
+        qrImg.src = qr.toDataURL();
+    }
+
+    function updateQRDisplay(dataUrl, shortLink, link, description) {
+        var qrImg = document.getElementById("qrCode");
+        qrImg.src = dataUrl;
+
+        document.getElementById("qrContainer").classList.remove("d-none");
+        showLoading(false);
+
+        // Save to database
+        $.ajax({
+            url: "@Url.Action("SaveQRCode", "QR")",
+            data: {
+                shortLink: shortLink,
+                qrCodeDataUrl: dataUrl,
+                originalLink: link,
+                description: description
+            },
+            method: "POST",
+            success: function (saveResult) {
+                showToast("QR Code đã được lưu thành công!");
+            },
+            error: function (xhr, status, error) {
+                console.log("Error saving QR Code:", xhr.responseText);
+            }
+        });
+    }
+
+    function showLoading(show) {
+        if (show) {
+            document.getElementById("loadingSpinner").classList.remove("d-none");
+            document.getElementById("qrContainer").classList.add("d-none");
+        } else {
+            document.getElementById("loadingSpinner").classList.add("d-none");
+        }
+    }
+
+    function showAlert(message, type) {
+        // Simple alert for now, can be replaced with toast
+        var alertClass = type === 'success' ? 'alert-success' :
+                        type === 'danger' ? 'alert-danger' :
+                        type === 'warning' ? 'alert-warning' : 'alert-info';
+
+        var alertHtml = `<div class="alert ${alertClass} alert-dismissible fade show" role="alert">
+                           ${message}
+                           <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                         </div>`;
+
+        // Insert at top of card body
+        document.querySelector('.card-body').insertAdjacentHTML('afterbegin', alertHtml);
+
+        // Auto remove after 3 seconds
+        setTimeout(() => {
+            var alert = document.querySelector('.alert');
+            if (alert) alert.remove();
+        }, 3000);
+    }
+
+    function showToast(message) {
+        var toast = new bootstrap.Toast(document.getElementById('successToast'));
+        document.querySelector('#successToast .toast-body').textContent = message;
+        toast.show();
+    }
+</script>

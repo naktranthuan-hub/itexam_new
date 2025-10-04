@@ -11,6 +11,7 @@
     @RenderSection("header", false)
     <link href="~/Content/bootstrap.min.css" rel="stylesheet" />
     <link href="~/Content/assets/css/templatemo-space-dynamic.css" rel="stylesheet" />
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4362268220674479" crossorigin="anonymous"></script>
 </head>
 
 <body>
@@ -101,6 +102,7 @@
     @*<i id="show-floating-div" class="color-change fa fa-tasks">Tài khoản</i>*@
     <button id="show-floating-div" class="colorful-text" @(AuthHelper.GetLoggedInUserInfo() == null ? "hidden" : "")></button>
     <script>
+        
         // Get all div elements with data-href attribute
         var divs = document.querySelectorAll('div[data-href]');
 
@@ -166,8 +168,8 @@
                         <!-- ***** Logo End ***** -->
                         <!-- ***** Menu Start ***** -->
                         <ul class="nav">
-                            <li class="scroll-to-section"><a href="~/#top" class="active d-none">Trang chủ</a></li>
-                            <li class="scroll-to-section"><a href="~/baihoc">Bài học</a></li>
+                            <li class="scroll-to-section"><a href="~/#top" class="active d-none">Trang chủ nè</a></li>
+                            <li class="scroll-to-section"><a href="~/TaiLieu">Tài liệu</a></li>
                             <li class="scroll-to-section"><a href="~/#services">Hiệu quả</a></li>
                             <li class="scroll-to-section"><a href="~/#portfolio">Quiz Type</a></li>
                             <li class="scroll-to-section"><a href="~/#blog">Blog</a></li>
@@ -197,9 +199,37 @@
     <!--Jquery và bootstrap đặt trước để không bị lỗi không có JQuery-->
     <script src="~/Scripts/jquery-3.7.1.min.js"></script>
     <script src="~/Scripts/bootstrap.min.js"></script>
+    <script>
+        //Global AJAX Error Handler
+        $(document).ajaxError(function (event, xhr, options, exc) {
+            if (options && options.globalError===false) {
+                return;
+            }
+            var errorTitle = "(404): Không tìm thấy trang tại ";
+            if (xhr.status === 404) {
 
-    @RenderSection("body", false)
-    <!-- ***** Header Area End ***** -->
+                try {
+                    if (xhr.responseJSON.MessageDetail) {
+                        errorTitle += options.url;
+                    }
+                } catch (e) {
+                    console.error("Không có dữ liệu từ response:", e);
+                }
+            }
+            else if (xhr.status === 500) {
+                errorTitle = "Lỗi hệ thống (500). Vui lòng thử lại sau!";
+            }
+            DevExpress.ui.notify({
+                message: "Lỗi " + (errorTitle || "Vui lòng kiểm tra lại thông tin!"),
+                type: "error",
+                displayTime: 5000,
+                position: { my: "bottom center", at: "bottom center" }
+            });
+        });
+    </script>
+    @RenderSection("bodyscript", false)
+    @RenderSection("body",false)
+    <!-- ***** Header Area End ***** Minh Thuận-->
     <!--Khu vực hiển thị chính từ View khác=====================================================Thuận-->
     @RenderBody()
     <!--Kết thúc khu vực hiển thị chính từ View khác============================================Thuận-->
@@ -286,6 +316,6 @@
         });
     </script>
     <!--Kết thúc popup đổi mật khẩu-->
-
+    @RenderSection("footer",false)
 </body>
 </html>

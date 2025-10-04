@@ -9,17 +9,43 @@
 <script>
     $(function () {
         // Reference the auto-generated proxy for the hub.
-        var chat = $.connection.myHub;
+        var chat = $.connection.chatHub;
         // Create a function that the hub can call back to display messages.
         chat.client.sendAsync = function (message) {
             Swal.fire({
                 title: message,
-                icon:'info',
-                confirmButtonText: 'Đóng',
+                icon: 'info',
+                showDenyButton: true,
                 showConfirmButton: true,
-                allowOutsideClick:false
+                confirmButtonText: 'Đóng',
+                denyButtonText: 'Sao chép',
+                denyButtonColor: '#6c757d',
+                allowOutsideClick: false
+            }).then((result) => {
+                if (result.isDenied) {
+                    copyToClipboard(message);
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'Đã sao chép!',
+                        timer: 1000,
+                        showConfirmButton: false
+                    });
+                }
             });
         };
         $.connection.hub.start();
     });
+
+    function showToast(message) {
+        document.querySelector('#successToast .toast-body').textContent = message;
+        new bootstrap.Toast(document.getElementById('successToast')).show();
+    }
+    function copyToClipboard(text) {
+        navigator.clipboard.writeText(text).then(function () {
+            showToast("Đã copy vào clipboard!");
+        }).catch(function (err) {
+            console.error('Copy failed:', err);
+            showToast("Không thể copy!");
+        });
+    }
 </script>

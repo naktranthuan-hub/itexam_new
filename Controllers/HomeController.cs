@@ -1,7 +1,4 @@
 ﻿using DevExpress.Xpo;
-using DevExpress.XtraSpreadsheet.Model.History;
-using Microsoft.Ajax.Utilities;
-using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using System.Web.Mvc;
 using TracNghiemHocSinh.dbTracNghiem;
@@ -9,7 +6,8 @@ using TracNghiemHocSinh.dbTracNghiem;
 namespace TracNghiemHocSinh.Controllers
 {
 
-    public class HomeController : Controller {
+    public class HomeController : Controller
+    {
         UnitOfWork unit = new UnitOfWork();
         protected override void Dispose(bool disposing)
         {
@@ -19,14 +17,15 @@ namespace TracNghiemHocSinh.Controllers
             }
             base.Dispose(disposing);
         }
-        public ActionResult Index() {
+        public ActionResult Index()
+        {
             return View();
         }
         public PartialViewResult Content_TrangChu()
         {
             return PartialView();
         }
-        public PartialViewResult Content_DangNhap(bool autologin=false)
+        public PartialViewResult Content_DangNhap(bool autologin = false)
         {
             return PartialView(autologin);
         }
@@ -46,7 +45,7 @@ namespace TracNghiemHocSinh.Controllers
         [CustomAuth("hs")]
         public ActionResult ThongTinHocSinh()
         {
-            ApplicationUser hocsinh =AuthHelper.GetLoggedInUserInfo();
+            ApplicationUser hocsinh = AuthHelper.GetLoggedInUserInfo();
             return View(hocsinh);
         }
         //[Route("lienhe")]
@@ -63,6 +62,7 @@ namespace TracNghiemHocSinh.Controllers
             string ipAddress = Request.UserHostAddress;
             if (model.ps.Encrypt() == model.eps)
             {
+                if (EmailChecker.CheckEmailExists(model.email) != EmailChecker.ResultOfEmail.EmailExists) { return Json("Không thể gửi liên hệ được"); }
                 if (ModelState.IsValid)
                 {
                     model.sendOK = false;
@@ -70,21 +70,21 @@ namespace TracNghiemHocSinh.Controllers
                     {
                         if (pr.GetValue(model, null) == null) return Json("Thông tin không đầy đủ");
                     }
-                    if (model.message.Length <= 50 || model.email.EndsWith(".ru") || model.name.Contains("BAM")) return Json("Thông tin không đầy đủ");
-                    
+                    if (model.message.Length <= 10 || model.email.EndsWith(".ru") || model.name.Contains("BAM")) return Json("Thông tin không đầy đủ");
+
                     EmailProcess.SendEmailThongBaoLienHe(model.email, model.name + ipAddress + domain, message: model.message);
                     EmailProcess.PhanHoiEmailLienHe(model.email, model.name);
-                    model.sendOK=true;
+                    model.sendOK = true;
                     return Json("OK");
                 }
             }
             return Json(false);
             //Tiến hành phản hồi liên hệ bằng cách gửi 1 email với nội dung sẽ phản hồi lại
             //đồng thời gửi đến NAK Team 1 email thông báo nội dung cần phản hồi
-            
+
             //if (kqKiemTraEmail == EmailChecker.ResultOfEmail.EmailExists)
             //{
-                
+
             //}
             //else if (kqKiemTraEmail == EmailChecker.ResultOfEmail.EmailDoNotExists)
             //{
@@ -133,7 +133,7 @@ namespace TracNghiemHocSinh.Controllers
             return Json(1);
         }
 
-        static string passcode = "",email="";
+        static string passcode = "", email = "";
         [HttpPost]
         public JsonResult GuiEmailXacNhan(string emailaddress)
         {
@@ -146,18 +146,18 @@ namespace TracNghiemHocSinh.Controllers
                 Passcode = passcode
             };
             tblPasscode.Save(); unit.CommitChanges();
-            string path ="~/App_Data/Email.html";
-            var fileContent =System.IO.File.ReadAllText(Server.MapPath(path));
-            noidung = string.Format(fileContent,emailaddress, passcode);
-            bool result = EmailProcess.SendEmail(emailaddress, AuthHelper.GetLoggedInUserInfo().HoTen,"Mã xác nhận",noidung);
-            if(result)
+            string path = "~/App_Data/Email.html";
+            var fileContent = System.IO.File.ReadAllText(Server.MapPath(path));
+            noidung = string.Format(fileContent, emailaddress, passcode);
+            bool result = EmailProcess.SendEmail(emailaddress, AuthHelper.GetLoggedInUserInfo().HoTen, "Mã xác nhận", noidung);
+            if (result)
             {
                 return Json(tblPasscode.Id);
             }
             return Json(0);
         }
         [HttpPost]
-        public JsonResult CapNhatEmail(string maxacnhan,int id, int mahocsinh,string email)
+        public JsonResult CapNhatEmail(string maxacnhan, int id, int mahocsinh, string email)
         {
             using (UnitOfWork un = new UnitOfWork())
             {

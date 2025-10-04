@@ -1,0 +1,42 @@
+﻿@model string
+<h1 class="" style="text-align:center">Tổ bộ môn @Model</h1>
+@(
+    Html.DevExtreme().DataGrid<TracNghiemHocSinh.Controllers.API_tblTaiLieuOnlinesViewModel>()
+        .ID("dsTaiLieuHocSinh")
+        .DataSource(d => d.WebApi()
+        .RouteName("API_tblTaiLieuOnlinesApi")
+        .LoadAction("Get")
+        .LoadParams(new { loai = Model })
+        .Key("Id"))
+        .RowAlternationEnabled(true)
+        .Sorting(s=>s.Mode(GridSortingMode.Single))
+        //.FilterRow(fr => fr.Visible(true).ApplyFilter(GridApplyFilterMode.Auto))
+        .Columns(c =>
+        {
+        c.AddFor(m => m.Id).Visible(false);
+        c.AddFor(m => m.show).Width(0).FilterValue(true);
+        c.AddFor(m => m.TenGV).Caption("Giáo viên").Width(300).SortOrder(SortOrder.Asc).FilterType(FilterType.Exclude);
+            c.AddFor(m => m.Url).Caption("Bài giảng cá nhân (chỉ xem)").Width(300).CellTemplate(
+            @<text>
+                <a href="<%- data.Url %>" target="_blank" onclick="updateCount('<%- data.Id %>')">Liên kết chỉ xem</a>
+            </text>);
+            c.AddFor(m => m.UrlEdit).FilterType(FilterType.Exclude).Caption("Bài giảng cá nhân (thêm xóa)").Width(300).CellTemplate(
+            @<text>
+                <a href="<%- data.UrlEdit %>" target="_blank">Thêm xóa bài giảng cá nhân</a>
+            </text>);
+            c.AddFor(m => m.urlToTruong_T_V).FilterType(FilterType.Exclude).Caption("Bài giảng tổ").Width(300).CellTemplate(
+            @<text>
+                @(Html.DevExtreme().List().DataSource(new JS("data.urlToTruong_T_V"))
+                    .ItemTemplate(new TemplateName("tempToTruong")).NoDataText("Không phân công")
+                )
+            </text>);
+
+        }).ElementAttr("style", "padding:0 50px")
+)
+@using (Html.DevExtreme().NamedTemplate("tempToTruong"))
+{
+    <text>
+        @*<button  onclick="openLink('<%- url %>')" ><%- displayText %></button>*@
+        <a style="--bs-btn-padding-y: .15rem; --bs-btn-padding-x: .2rem; --bs-btn-font-size: .75rem;" class="btn btn-sm btn-outline-success" target="_blank" href="<%- Value %>"><%- Text %></a>
+    </text>
+}

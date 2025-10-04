@@ -1,0 +1,50 @@
+﻿@using TracNghiemHocSinh.Controllers
+@model CauHoi_KyThi
+@{
+    CauHoiViewModel cauHoi = (CauHoiViewModel)Model.cauHoi;
+    ThongTinKyThiv3 thongTin = Model.kyThiv3;
+
+    string dapAn = cauHoi.DapAn.Decrypt();
+    int soluongDapAn = dapAn.Split('╥')[0].Split('ß').Length;
+    List<TextValueViewModel> dsCauTraLoi = cauHoi.GetType().GetProperties().Where(p => p.Name.StartsWith("TraLoi") && !p.Name.Contains("Pic")).Take(soluongDapAn)
+        .Select(p => new TextValueViewModel() { Value = p.GetValue(cauHoi) == null ? "" : p.GetValue(cauHoi).ToString(), Text = p.Name }).ToList();
+    Dictionary<string, string> hocSinhChon = new Dictionary<string, string>();
+    if (thongTin.TronTL == true)
+    {
+        dsCauTraLoi = dsCauTraLoi.TronTraLoi();
+    }
+    if (cauHoi.DapAnHocSinhChon != "@@Chưa trả lời")
+    {
+        //"TraLoi1ßTraLoi2ßTraLoi3╥0ß-1ß-1"
+        string[] dapAnHSChon = cauHoi.DapAnHocSinhChon.Split('╥');
+        hocSinhChon = dapAnHSChon[0].Split('ß').Zip(dapAnHSChon[1].Split('ß'), (text, value) =>
+                    new TextValueViewModel { Text = text, Value = value }).OrderBy(o => o.Text).ToDictionary(x=>x.Text,x=>x.Value);
+    }
+}
+<div id="truefalse-@cauHoi.Id">
+    @foreach (TextValueViewModel traloi in dsCauTraLoi)
+    {
+        if (traloi.Value != "")
+        {
+            string selValue = null;
+            hocSinhChon.TryGetValue(traloi.Text, out selValue);
+            <div class="mb-3 col-12 flex-row d-flex gap-1">
+                <div class="form-control">
+                    @traloi.Value
+                </div>
+
+                <div class="col-2 ml-1">
+                    <select class="form-select traloi-@traloi.Text" aria-label="select" data-quizId="@cauHoi.Id" data-indexTraLoi="@traloi.Text.Right(1)" data-traLoi="@traloi.Text" data-chiTietId="@cauHoi.chiTietBangDiemId">
+                        <option value="-1" @(selValue=="-1"?"selected":"")>Chưa chọn</option>
+                        <option value="1"  @(selValue=="1"?"selected":"") >Đúng</option>
+                        <option value="0"  @(selValue=="0"?"selected":"") >Sai</option>
+                    </select>
+                </div>
+
+            </div>
+        }
+    }
+</div>
+<script>
+    const truefalse_@cauHoi.Id = new TrueFlase(@cauHoi.Id,@soluongDapAn);
+</script>

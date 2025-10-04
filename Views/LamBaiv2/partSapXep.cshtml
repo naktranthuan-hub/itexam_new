@@ -1,0 +1,26 @@
+﻿@using TracNghiemHocSinh.Controllers
+@model CauHoiViewModel
+@{
+    CauHoiViewModel cauHoi = (CauHoiViewModel)Model.TronTraLoi();
+}
+<div class="col-12" style="margin-top:5px">
+    <div id="sortable" class="container">
+        <ul id="draggablePanelList_@cauHoi.Id.ToString()" data-quizId="@cauHoi.Id" class="list-unstyled draggable">
+            @foreach (var m in cauHoi.GetType().GetProperties().Where(x => x.Name.Contains("TraLoi")))
+            {
+                if (cauHoi.GetType().GetProperty(m.Name).GetValue(cauHoi) != null)
+                {
+                    <li class="panel panel-info">
+                        <div name="luachon-@cauHoi.Id" class="form-group panel-heading" >
+                            <div class="form-control dragword-dapan col-10" data-quizId="@cauHoi.Id" onclick="onClick_sapXep(this)" id="@(m.Name + cauHoi.Id.ToString())">
+                                <span>
+                                    @cauHoi.GetType().GetProperty(m.Name).GetValue(cauHoi)
+                                </span>
+                            </div>
+                        </div>
+                    </li>
+                }
+            }
+        </ul>
+    </div>
+</div>

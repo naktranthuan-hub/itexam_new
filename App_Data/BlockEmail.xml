@@ -1,0 +1,6 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Root>
+  <User Block="true" Email="nemapasyuk@gazeta.pl" />
+  <User Block="true" Email="testing@example.com" />
+  <User Block="true" Email="ericjonesmyemail@gmail.com" />
+</Root>

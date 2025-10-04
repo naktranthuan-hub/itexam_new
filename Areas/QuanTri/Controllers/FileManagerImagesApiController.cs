@@ -1,7 +1,5 @@
 ﻿using DevExtreme.AspNet.Mvc.FileManagement;
-using Newtonsoft.Json;
 using System;
-using System.Collections.Generic;
 using System.IO;
 using System.Net.Http;
 using System.Net.Http.Headers;
@@ -45,7 +43,7 @@ namespace TracNghiemHocSinh.Areas.QuanTri.Controllers
                 AllowRename = true,
                 AllowUpload = true,
                 AllowDownload = true,
-                AllowedFileExtensions= new[] {".jpg",".jpeg",".png"},
+                AllowedFileExtensions = new[] { ".jpg", ".jpeg", ".png" },
                 TempDirectory = HttpContext.Current.Server.MapPath("~/App_Data/UploadTemp")
             };
             var processor = new FileSystemCommandProcessor(config);

@@ -1,13 +1,13 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
 using System.Web.Optimization;
 
-namespace TracNghiemHocSinh {
+namespace TracNghiemHocSinh
+{
 
-    public class DevExtremeBundleConfig {
+    public class DevExtremeBundleConfig
+    {
 
-        public static void RegisterBundles(BundleCollection bundles) {
+        public static void RegisterBundles(BundleCollection bundles)
+        {
 
             var styleBundle = new StyleBundle("~/Content/DevExtremeBundle");
             var scriptBundle = new ScriptBundle("~/Scripts/DevExtremeBundle");
@@ -19,8 +19,12 @@ namespace TracNghiemHocSinh {
             scriptBundle.Include("~/Scripts/aspnet/dx.aspnet.mvc.js");
             scriptBundle.Include("~/Scripts/aspnet/dx.aspnet.data.js");
 
+            jsBundleDevAll.Include("~/Scripts/dx.web.js");
+            jsBundleDevAll.Include("~/Scripts/aspnet/dx.aspnet.mvc.js");
+            jsBundleDevAll.Include("~/Scripts/aspnet/dx.aspnet.data.js");
+
             jsBundleDevCustom.Include("~/Scripts/dx.custom_index.js");
-            jsBundleDevAll.Include("~/Scripts/dx.custom_all.js");
+
 
             bundles.Add(styleBundle);
             bundles.Add(scriptBundle);

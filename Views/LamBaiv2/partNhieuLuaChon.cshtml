@@ -1,0 +1,67 @@
+﻿@using TracNghiemHocSinh.Controllers
+@model CauHoiViewModel
+@{
+    CauHoiViewModel cauHoi = (CauHoiViewModel)Model.TronTraLoi();
+}
+<div class="custom-checkbox">
+    <div class="form-check rounded">
+        <input class="form-check-input" type="checkbox" quizId="@cauHoi.Id" name="luachon-@cauHoi.Id" id="TraLoiA_@cauHoi.Id" value="@cauHoi.TraLoi1" onclick="nhieuLuaChonChange(this)" />
+        <label class="form-check-label col-12" for="TraLoiA_@cauHoi.Id">                                                          
+            @cauHoi.TraLoi1                                                                                                       
+        </label>                                                                                                                  
+    </div>                                                                                                                        
+    <div class="form-check rounded">                                                                                              
+        <input class="form-check-input" type="checkbox" quizId="@cauHoi.Id" name="luachon-@cauHoi.Id" id="TraLoiB_@cauHoi.Id" value="@cauHoi.TraLoi2" onclick="nhieuLuaChonChange(this)" />
+        <label class="form-check-label col-12" for="TraLoiB_@cauHoi.Id">                                                          
+            @cauHoi.TraLoi2                                                                                                       
+        </label>                                                                                                                  
+    </div>                                                                                                                        
+    <div class="form-check rounded">                                                                                              
+        <input class="form-check-input" type="checkbox" quizId="@cauHoi.Id" name="luachon-@cauHoi.Id" id="TraLoiC_@cauHoi.Id" value="@cauHoi.TraLoi3" onclick="nhieuLuaChonChange(this)" />
+        <label class="form-check-label col-12" for="TraLoiC_@cauHoi.Id">                                                          
+            @cauHoi.TraLoi3                                                                                                       
+        </label>                                                                                                                  
+    </div>                                                                                                                        
+    <div class="form-check rounded">                                                                                              
+        <input class="form-check-input" type="checkbox" quizId="@cauHoi.Id" name="luachon-@cauHoi.Id" id="TraLoiD_@cauHoi.Id" value="@cauHoi.TraLoi4" onclick="nhieuLuaChonChange(this)" />
+        <label class="form-check-label col-12" for="TraLoiD_@cauHoi.Id">
+            @cauHoi.TraLoi4
+        </label>
+    </div>
+    @if (cauHoi.TraLoi5 != null)
+    {
+        <div class="form-check rounded">
+            <input class="form-check-input" type="checkbox" quizId="@cauHoi.Id" name="luachon-@cauHoi.Id" id="TraLoiE_@cauHoi.Id" value="@cauHoi.TraLoi5" onclick="nhieuLuaChonChange(this)"/>
+            <label class="form-check-label col-12" for="TraLoiE_@cauHoi.Id">
+                @cauHoi.TraLoi5
+            </label>
+        </div>
+    }
+    @if (cauHoi.TraLoi6 != null)
+    {
+        <div class="form-check rounded">
+            <input class="form-check-input" type="checkbox" quizId="@cauHoi.Id" name="luachon-@cauHoi.Id" id="TraLoiF_@cauHoi.Id" value="@cauHoi.TraLoi6" onclick="nhieuLuaChonChange(this)"/>
+            <label class="form-check-label col-12" for="TraLoiF_@cauHoi.Id">
+                @cauHoi.TraLoi6
+            </label>
+        </div>
+    }
+    @if (cauHoi.TraLoi7 != null)
+    {
+        <div class="form-check rounded">
+            <input class="form-check-input" type="checkbox" quizId="@cauHoi.Id" name="luachon-@cauHoi.Id" id="TraLoiG_@cauHoi.Id" value="@cauHoi.TraLoi7" onclick="nhieuLuaChonChange(this)"/>
+            <label class="form-check-label col-12" for="TraLoiG_@cauHoi.Id">
+                @cauHoi.TraLoi7
+            </label>
+        </div>
+    }
+    @if (cauHoi.TraLoi8 != null)
+    {
+        <div class="form-check rounded">
+            <input class="form-check-input" type="checkbox" quizId="@cauHoi.Id" name="luachon-@cauHoi.Id" id="TraLoiH_@cauHoi.Id" value="@cauHoi.TraLoi8" onclick="nhieuLuaChonChange(this)"/>
+            <label class="form-check-label col-12" for="TraLoiH_@cauHoi.Id">
+                @cauHoi.TraLoi8
+            </label>
+        </div>
+    }
+</div>

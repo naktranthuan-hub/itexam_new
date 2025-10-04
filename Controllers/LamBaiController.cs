@@ -1,14 +1,11 @@
-﻿ using DevExpress.Data.Filtering;
+﻿using DevExpress.Data.Filtering;
 using DevExpress.Xpo;
 using Newtonsoft.Json;
 using System;
-using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using System.Net.Http;
-using System.Net.Http.Formatting;
 using System.Threading.Tasks;
-using System.Web;
 using System.Web.Mvc;
 using TracNghiemHocSinh.dbTracNghiem;
 
@@ -17,7 +14,7 @@ namespace TracNghiemHocSinh.Controllers
     [CustomAuth("hs")]
     public class LamBaiController : Controller
     {
-        private UnitOfWork _uow=new UnitOfWork();
+        private UnitOfWork _uow = new UnitOfWork();
         [AllowAnonymous]
         protected override void Dispose(bool disposing)
         {
@@ -60,7 +57,7 @@ namespace TracNghiemHocSinh.Controllers
         ///Nơi đây là nơi xử lý lấy câu hỏi từ database
         ///</summary>
         // GET: LamBai
-        public ActionResult Index(string makykt,string idhs,string lop)
+        public ActionResult Index(string makykt, string idhs, string lop)
         {
             System.Diagnostics.Stopwatch stopwatch = new System.Diagnostics.Stopwatch();
             stopwatch.Start();
@@ -68,7 +65,7 @@ namespace TracNghiemHocSinh.Controllers
             SetLockLamBai(false);
             ketqua = new Dictionary<string, string>();
             if (makykt == null) return RedirectToAction("DsKyThi", "Home");
-            _makykt =AuthHelper.GetLoggedInUserInfo().makykt =makykt.Decrypt().ToInt16();
+            _makykt = AuthHelper.GetLoggedInUserInfo().makykt = makykt.Decrypt().ToInt16();
             tblKyKT kyKT = _uow.GetObjectByKey<tblKyKT>(_makykt);
             //Có các trường hợp như sau:
             //1: Đây là lần đầu tiên học sinh bấm vào làm bài (nghĩa là chưa có thông tin về bảng điểm)
@@ -81,12 +78,12 @@ namespace TracNghiemHocSinh.Controllers
             int mahocsinh = idhs.Decrypt().ToInt16();
             //Lấy bảng điểm trước để biết được mã bảng điểm nhầm xử lý cho chính xác
             //Sau đó tiến hành kiểm tra kỳ thi có phải là ôn tập hay không
-            
+
             tblBangDiem bangdiem = _uow.FindObject<tblBangDiem>(CriteriaOperator.Parse("MaKyKT=? AND HocSinh=?", _makykt, mahocsinh));
-            int solanlambai=0; ///lưu trữ số lần làm bài của học sinh
-            
+            int solanlambai = 0; ///lưu trữ số lần làm bài của học sinh
+
             //Nếu là ôn tập thị hệ số là 0
-            if (kyKT.HeSo == 0 && bangdiem!=null)//Khi hệ số bằng không thì reset tất cả bảng điểm và chi tiết bài làm
+            if (kyKT.HeSo == 0 && bangdiem != null)//Khi hệ số bằng không thì reset tất cả bảng điểm và chi tiết bài làm
             {
                 //string strSQL = $"Update tblChiTietBangDiem set DapAnHocSinhChon=N'@@Chưa trả lời', HoanThanh='false' WHERE MaBangDiem={bangdiem.MaBangDiem}";
                 string strSQL = $"Delete tblChiTietBangDiem where MaBangDiem={bangdiem.MaBangDiem}";
@@ -95,11 +92,11 @@ namespace TracNghiemHocSinh.Controllers
                 strSQL = $"Delete tblBangDiem where MaBangDiem={bangdiem.MaBangDiem}";
                 solanlambai = bangdiem.SoLanLamBai;
                 _uow.ExecuteNonQuery(strSQL);
-                bangdiem = null ;
+                bangdiem = null;
             }
 
             DSCauHoi dsCauHoi = new DSCauHoi();
-            dsCauHoi = GetCauHoi(_makykt,lop);//Lấy danh sách câu hỏi từ hệ thống
+            dsCauHoi = GetCauHoi(_makykt, lop);//Lấy danh sách câu hỏi từ hệ thống
             //Xử lý kiểm tra tổng số câu hỏi
             if (dsCauHoi.data.Count >= kyKT.TongSoCauHoi)
             {
@@ -126,25 +123,25 @@ namespace TracNghiemHocSinh.Controllers
                         MaKyKT = kyKT,
                         ThoiGianConLai = kyKT.ThoiGianLamBai,
                         TenMayTinh = pcName,
-                        SoLanLamBai =solanlambai
+                        SoLanLamBai = solanlambai
                     };
                     bangdiem.Save();//Có trường hợp 2 bạn save cùng lúc nội dung câu hỏi được gắp đôi lên trong bảng Chi tiết câu hỏi
                     _uow.CommitChanges();
                     //_uow.CommitTransaction();
                     //dsCauHoi=GetCauHoi(_makykt);//Lấy nội dung câu hỏi
-                                       //Trước khi lưu tiến hành xử lý lấy lại số câu hỏi đúng để tránh lỗi trên
-                    dsCauHoi.data =dsCauHoi.data.Take(kyKT.TongSoCauHoi).ToList();//Bổ sung ngày 24/11
-                    //Tiến hành lưu nội dung câu hỏi vào trong bảng chi tiết bảng điểm
-                    
+                    //Trước khi lưu tiến hành xử lý lấy lại số câu hỏi đúng để tránh lỗi trên
+                    dsCauHoi.data = dsCauHoi.data.Take(kyKT.TongSoCauHoi).ToList();//Bổ sung ngày 24/11
+                                                                                   //Tiến hành lưu nội dung câu hỏi vào trong bảng chi tiết bảng điểm
+
                     //Lưu câu hỏi vào bảng chi tiết câu hỏi để xử lý sau cho nhanh
-                    SaveCauHoiToChiTietBangDiemV2(dsCauHoi.data,bangdiem);
+                    SaveCauHoiToChiTietBangDiemV2(dsCauHoi.data, bangdiem);
                     //Đã tạo xong chi tiết bảng điểm cho học sinh
                 }
                 else //Nếu bảng điểm đã có tiến hành lấy thông tin của chi tiết câu hỏi để hiển thị
                 {
                     //Danh sách câu hỏi trong bảng chi tiết bảng điểm
                     //Dùng để hiển thị lại thông tin của bài làm dang dở của học sinh
-                    dsCauHoi.data=TaoDSCauHoi(bangdiem);
+                    dsCauHoi.data = TaoDSCauHoi(bangdiem);
                 }
                 if (bangdiem.DaHoanThanh == true) return RedirectToAction("Index", "XemBaiLam", new { makykt = makykt });
                 if (GetLockLamBai() == true) return RedirectToAction("Index", "XemBaiLam", new { makykt = makykt });
@@ -153,8 +150,8 @@ namespace TracNghiemHocSinh.Controllers
                 AuthHelper.GetLoggedInUserInfo().tenKyKT = kyKT.TenKyKT;
                 //Nếu không chuyển thì sẽ bị tình trạng lỗi bài làm người này mang chấm cho người khác
                 //Xử lý thêm chiTietBangDiemId vào biến dsCauHoi.data
-                var chiTietBangDiem=_uow.Query<tblChiTietBangDiem>().Where(x => x.MaBangDiem == bangdiem).Select(x=>x.Id).ToList();
-                for(int i=0;i< dsCauHoi.data.Count();i++)
+                var chiTietBangDiem = _uow.Query<tblChiTietBangDiem>().Where(x => x.MaBangDiem == bangdiem).Select(x => x.Id).ToList();
+                for (int i = 0; i < dsCauHoi.data.Count(); i++)
                 {
                     dsCauHoi.data[i].chiTietBangDiemId = chiTietBangDiem[i];
                 }
@@ -248,7 +245,7 @@ namespace TracNghiemHocSinh.Controllers
                 }
                 #endregion
                 stopwatch.Stop();
-                ViewBag.thoigianchay=(stopwatch.ElapsedMilliseconds);
+                ViewBag.thoigianchay = (stopwatch.ElapsedMilliseconds);
                 return View(dsCauHoi.data);
             }
             else
@@ -256,18 +253,18 @@ namespace TracNghiemHocSinh.Controllers
                 string thongbao = "";
                 //Phân tách số lượng từng loại câu hỏi từ kỳ kiểm tra
                 string[] soLuongCauHoi = kyKT.LuaChonPhanLoaiCauHoi.Split(',');
-                
+
                 //Biến lưu trữ số lượng câu hỏi từng loại từ bộ câu hỏi vừa được lấy
-                Dictionary<string,int> dic = new Dictionary<string,int>();
-                for(int i = 1;i<=6;i++)
+                Dictionary<string, int> dic = new Dictionary<string, int>();
+                for (int i = 1; i <= 6; i++)
                 {
-                    dic.Add(i.ToString(),dsCauHoi.data.Where(x=>x.quizType==i).Count());
-                }    
+                    dic.Add(i.ToString(), dsCauHoi.data.Where(x => x.quizType == i).Count());
+                }
                 //Bắt đầu kiểm tra số lượng từ cấu hình của kỳ kiểm tra so với số lượng từ bộ câu hỏi vừa được lấy
-                foreach(string s in soLuongCauHoi)
+                foreach (string s in soLuongCauHoi)
                 {
                     string qType = s.Split(':')[0];
-                    short qSoLuong =(short)s.Split(':')[1].ToInt16();
+                    short qSoLuong = (short)s.Split(':')[1].ToInt16();
                     if (qSoLuong > dic[qType])
                     {
                         string _qtype = qType == "1" ? "một lựa chọn" : qType == "2" ? "nhiều lựa chọn" : qType == "3" ? "ghép nối" : qType == "4" ? "sắp xếp" : qType == "5" ? "tự luận" : qType == "6" ? "kéo thả" : "khác";
@@ -277,7 +274,7 @@ namespace TracNghiemHocSinh.Controllers
 
                 //kdslch không đủ số lượng câu hỏi thì trả về view danh sách kỳ thi với thông báo là không đủ số lượng câu hỏi
                 BagError error = new BagError { _error = true, _message = thongbao };
-                return RedirectToAction("DsKyThi", "Home",error);
+                return RedirectToAction("DsKyThi", "Home", error);
             }
         }
         /// <summary>
@@ -289,9 +286,9 @@ namespace TracNghiemHocSinh.Controllers
         {
             int makykt = AuthHelper.GetLoggedInUserInfo().makykt;
             int mabangdiem = AuthHelper.GetLoggedInUserInfo().mabangdiem;
-            object r = GetChiTietBangDiem(mabangdiem,makykt);
+            object r = GetChiTietBangDiem(mabangdiem, makykt);
             //object r = GetChiTietBangDiem(AuthHelper.GetLoggedInUserInfo().mabangdiem, false);
-            return Json(r,JsonRequestBehavior.AllowGet);
+            return Json(r, JsonRequestBehavior.AllowGet);
         }
         /// <summary>
         /// Xử lý view nội dung câu hỏi
@@ -319,12 +316,12 @@ namespace TracNghiemHocSinh.Controllers
             {
                 return PartialView("Không tìm thấy kỳ kiểm tra trên");
             }
-            var kykt = _uow.Query<tblKyKT>().Where(x => x.MaKyKT == _makykt ).SingleOrDefault();
+            var kykt = _uow.Query<tblKyKT>().Where(x => x.MaKyKT == _makykt).SingleOrDefault();
             if (kykt == null) return PartialView("Không tìm thấy kỳ kiểm tra trên");
-            
+
             //Sau này khi làm xong phải thay đổi thành MAX
             int tongSoCauHoiCanLay = kykt.TongSoCauHoi;
-            int thoigian =Math.Min(kykt.ThoiGianLamBai, _uow.Query<tblBangDiem>().Single(x => x.MaBangDiem == AuthHelper.GetLoggedInUserInfo().mabangdiem).ThoiGianConLai);
+            int thoigian = Math.Min(kykt.ThoiGianLamBai, _uow.Query<tblBangDiem>().Single(x => x.MaBangDiem == AuthHelper.GetLoggedInUserInfo().mabangdiem).ThoiGianConLai);
             ThongTinKyKT thongTin = new ThongTinKyKT()
             {
                 ThoiGianLamBai = thoigian,
@@ -339,7 +336,7 @@ namespace TracNghiemHocSinh.Controllers
         /// </summary>
         /// <param name="makykt"></param>
         /// <returns></returns>
-        private DSCauHoi GetCauHoi(int makykt,string lop)
+        private DSCauHoi GetCauHoi(int makykt, string lop)
         {
             //string urL = Request.Url.OriginalString;
             //urL = urL.Substring(0, urL.Length - Request.Url.PathAndQuery.Length);
@@ -350,7 +347,7 @@ namespace TracNghiemHocSinh.Controllers
                 Request = new HttpRequestMessage()
             };
             cauController.Request.Properties[System.Web.Http.Hosting.HttpPropertyKeys.HttpConfigurationKey] = new System.Web.Http.HttpConfiguration();
-            var responseMessage = cauController.Get(makykt,lop, new DevExtreme.AspNet.Mvc.DataSourceLoadOptions());
+            var responseMessage = cauController.Get(makykt, lop, new DevExtreme.AspNet.Mvc.DataSourceLoadOptions());
             var cauhoifromResponse = responseMessage.Content.ReadAsStringAsync().Result;
             DSCauHoi cauhois = JsonConvert.DeserializeObject<DSCauHoi>(cauhoifromResponse);
             return cauhois;
@@ -395,17 +392,17 @@ namespace TracNghiemHocSinh.Controllers
                 {
                     //Đáp án lưu vào DB là TRALOI1 nhưng khi chuyển qua View thì phải lấy nội dung của TRALOI1 là gì
                     //vì khi đó ở View chỉ có thể biết được nội dung là gì thôi
-                    DapAnHocSinhChon= x.DapAnHocSinhChon,
+                    DapAnHocSinhChon = x.DapAnHocSinhChon,
                     HoanThanh = false,
                     MaBangDiem = mabangdiem,
                     MaCauHoi = x.MaCauHoi.Id,
                     MaKyKT = makykt,
-                    QuizType=(QuizType)x.quizType,
+                    QuizType = (QuizType)x.quizType,
                 }).ToList();
             return rs;
 
         }
-        
+
         /// <summary>
         /// Lưu câu hỏi vào chi tiết bảng điểm
         /// Khởi tạo nội dung chi tiết bảng điểm
@@ -416,19 +413,19 @@ namespace TracNghiemHocSinh.Controllers
         {
             if (cauHois != null)
             {
-                List<tblCauHoi> lst_cauHoi= new List<tblCauHoi>();
-                List<int> idCauHois= cauHois.Select(x => x.Id).ToList();
-                lst_cauHoi =_uow.Query<tblCauHoi>().Where(x=>idCauHois.Contains(x.Id)).ToList();
+                List<tblCauHoi> lst_cauHoi = new List<tblCauHoi>();
+                List<int> idCauHois = cauHois.Select(x => x.Id).ToList();
+                lst_cauHoi = _uow.Query<tblCauHoi>().Where(x => idCauHois.Contains(x.Id)).ToList();
 
                 foreach (CauHoiViewModel row in cauHois)
                 {//Chạy theo từng dòng dữ liệu
                     //tblCauHoi cauHoi = _uow.GetObjectByKey<tblCauHoi>(row.Id);
-                    tblCauHoi cauHoi = lst_cauHoi.Where(x=>x.Id==row.Id).FirstOrDefault();
+                    tblCauHoi cauHoi = lst_cauHoi.Where(x => x.Id == row.Id).FirstOrDefault();
                     tblChiTietBangDiem ct = new tblChiTietBangDiem(_uow)
                     {
                         MaBangDiem = bangDiem,
-                        MaCauHoi = cauHoi ,
-                        quizType=cauHoi.quizType,
+                        MaCauHoi = cauHoi,
+                        quizType = cauHoi.quizType,
                         DapAnTrongCauHoi_bak = cauHoi.DapAn,
                         DapAnHocSinhChon = "@@Chưa trả lời",
                         HoanThanh = false,
@@ -450,8 +447,8 @@ namespace TracNghiemHocSinh.Controllers
             if (cauHois != null)
             {
                 string strSQL = "INSERT INTO tblChiTietBangDiem(MaBangDiem, MaCauHoi, quizType, DapAnTrongCauHoi_bak, DapAnHocSinhChon, HoanThanh, MaKyKT) ";
-                strSQL+="VALUES ";
-                
+                strSQL += "VALUES ";
+
                 foreach (CauHoiViewModel row in cauHois)
                 {
                     //Chạy theo từng dòng dữ liệu
@@ -493,9 +490,9 @@ namespace TracNghiemHocSinh.Controllers
                                 v = string.Concat("data:image/png;base64,", Newtonsoft.Json.JsonConvert.SerializeObject(s.GetMemberValue(proName))
                                                 .Remove(0, 1).Remove(Newtonsoft.Json.JsonConvert.SerializeObject(s.GetMemberValue(proName)).Length - 2, 1));
                             }
-                            else if(proName.Contains("PicPath"))
+                            else if (proName.Contains("PicPath"))
                             {
-                                v=Setting.GetImagePath+s.GetMemberValue(proName);
+                                v = Setting.GetImagePath + s.GetMemberValue(proName);
                             }
                             else if (proName.ToLower() == "noidung")
                             {
@@ -535,22 +532,22 @@ namespace TracNghiemHocSinh.Controllers
         public bool GetLockLamBai()
         {
             bool? rs = HttpContext.Session["lockbailam"] as bool?;
-            return (rs.HasValue?rs.Value:false);
+            return (rs.HasValue ? rs.Value : false);
         }
         [HttpPost]
         [ValidateInput(false)]
         [AllowAnonymous]
-        public async Task<bool> CapNhatThoiGianLamBai(int tgconlai,int mabangdiem)
+        public async Task<bool> CapNhatThoiGianLamBai(int tgconlai, int mabangdiem)
         {
             //Học sinh đã nộp bài làm nên không cần chạy cập nhật thời gian nữa
             if (GetLockLamBai()) return false;
             //Khi học sinh chưa nộp bài thì chạy lệnh này để xử lý thay đổi thời gian làm bài còn lại
             //phục vụ cho việc khởi tạo lại bài làm của học sinh
             tblBangDiem bangDiem = _uow.GetObjectByKey<tblBangDiem>(mabangdiem);
-            if(bangDiem == null)return false;
-            bangDiem.ThoiGianConLai=tgconlai;
+            if (bangDiem == null) return false;
+            bangDiem.ThoiGianConLai = tgconlai;
             bangDiem.Save();
-            await _uow.CommitChangesAsync();
+            await _uow.CommitChangesAsync().ConfigureAwait(true);
             return true;
         }
         /// <summary>
@@ -568,13 +565,13 @@ namespace TracNghiemHocSinh.Controllers
         {
             if (GetLockLamBai()) return false;//Nếu GetLockLamBai là true, nghĩa là học sinh đã nộp bài rồi mà dùng cách
             //nào đó mà nó có thể bấm nộp bài 1 lần nữa
-            if(model.DapAnHocSinhChon==null) return false;
+            if (model.DapAnHocSinhChon == null) return false;
 
-            string strSQL = $"Update tblChiTietBangDiem set DapAnHocSinhChon=N'{model.DapAnHocSinhChon.Replace("'","''")}' where id={model.chiTietBangDiemId};";
-            await _uow.ExecuteNonQueryAsync(strSQL);
+            string strSQL = $"Update tblChiTietBangDiem set DapAnHocSinhChon=N'{model.DapAnHocSinhChon.Replace("'", "''")}' where id={model.chiTietBangDiemId};";
+            await _uow.ExecuteNonQueryAsync(strSQL).ConfigureAwait(true);
             return true;
         }
-        
+
         /// <summary>
         /// Lưu bài làm dùng khi học sinh click nộp bài, xử lý lưu trữ bài làm của học sinh
         /// </summary>
@@ -588,31 +585,31 @@ namespace TracNghiemHocSinh.Controllers
         [ActionName("ChamDiem_bak")]
         public async Task<bool> LuuBaiLam(int[] dsmacauhoi, string[] dsdapanhocsinhchon, int tgconlai, Single diembailam)
         {
-            
-            List<tblChiTietBangDiem> chiTietBangDiem =_uow.Query<tblChiTietBangDiem>()
+
+            List<tblChiTietBangDiem> chiTietBangDiem = _uow.Query<tblChiTietBangDiem>()
                         .Where(x => x.MaBangDiem.MaBangDiem == AuthHelper.GetLoggedInUserInfo().mabangdiem).ToList();
-            
+
             if (chiTietBangDiem == null) return false;
-                int i = 0;
-                chiTietBangDiem.ForEach(x =>
-                {
-                    //x.HoanThanh = true;
-                    x.DapAnHocSinhChon = dsdapanhocsinhchon[i++];
-                }
-                );
-            tblKyKT KyKT = await _uow.GetObjectByKeyAsync<tblKyKT>(AuthHelper.GetLoggedInUserInfo().makykt);
-            if(KyKT.HeSo>=2) 
-                diembailam=(Single) Decimal.Round((decimal)diembailam,1, MidpointRounding.AwayFromZero);
-            if (KyKT.HeSo == 1) 
-                diembailam = (Single)Decimal.Round((decimal)diembailam, 0,MidpointRounding.AwayFromZero);
-            tblBangDiem bangDiem =await _uow.GetObjectByKeyAsync<tblBangDiem>(AuthHelper.GetLoggedInUserInfo().mabangdiem);
+            int i = 0;
+            chiTietBangDiem.ForEach(x =>
+            {
+                //x.HoanThanh = true;
+                x.DapAnHocSinhChon = dsdapanhocsinhchon[i++];
+            }
+            );
+            tblKyKT KyKT = await _uow.GetObjectByKeyAsync<tblKyKT>(AuthHelper.GetLoggedInUserInfo().makykt).ConfigureAwait(true);
+            if (KyKT.HeSo >= 2)
+                diembailam = (Single)Decimal.Round((decimal)diembailam, 1, MidpointRounding.AwayFromZero);
+            if (KyKT.HeSo == 1)
+                diembailam = (Single)Decimal.Round((decimal)diembailam, 0, MidpointRounding.AwayFromZero);
+            tblBangDiem bangDiem = await _uow.GetObjectByKeyAsync<tblBangDiem>(AuthHelper.GetLoggedInUserInfo().mabangdiem).ConfigureAwait(true);
             bangDiem.ThoiGianConLai = tgconlai;
             bangDiem.DaHoanThanh = true;
             bangDiem.SoLanLamBai += 1;
             bangDiem.Diem = diembailam;
             try
             {
-                await _uow.CommitChangesAsync();
+                await _uow.CommitChangesAsync().ConfigureAwait(true);
                 SetLockLamBai(true);
                 return true;
             }
@@ -633,9 +630,9 @@ namespace TracNghiemHocSinh.Controllers
             for (int idx = 0; idx < dsdapanhocsinhchon.Count(); idx++)
             {
                 if (dsdapanhocsinhchon[idx][0] == '╥') dsdapanhocsinhchon[idx].Remove(0, 1);
-                strSQL.Append("Update tblChiTietBangDiem set DapAnHocSinhChon=N'" + dsdapanhocsinhchon[idx].Replace("'","''") + "' where id=" + dsmaChiTietBangDiem[idx] + "; ");
+                strSQL.Append("Update tblChiTietBangDiem set DapAnHocSinhChon=N'" + dsdapanhocsinhchon[idx].Replace("'", "''") + "' where id=" + dsmaChiTietBangDiem[idx] + "; ");
             }
-            await _uow.ExecuteNonQueryAsync(strSQL.ToString());
+            await _uow.ExecuteNonQueryAsync(strSQL.ToString()).ConfigureAwait(true);
 
 
             List<tblChiTietBangDiem> chiTietBangDiem = _uow.Query<tblChiTietBangDiem>()
@@ -682,7 +679,7 @@ namespace TracNghiemHocSinh.Controllers
                     {
                         string[] hocsinhchon = XuLy.getColumnName(x.MaCauHoi, x.DapAnHocSinhChon).Split('╥');
                         string[] dapAnBAK = x.DapAnTrongCauHoi_bak.Split('╥');
-                        if (dapAnBAK.Except(hocsinhchon).Count() == 0 && hocsinhchon.Except(dapAnBAK).Count()==0)
+                        if (dapAnBAK.Except(hocsinhchon).Count() == 0 && hocsinhchon.Except(dapAnBAK).Count() == 0)
                         {
                             chamDiem.noidung.Add(new NoiDungChamDiem
                             {
@@ -721,7 +718,7 @@ namespace TracNghiemHocSinh.Controllers
                                     QuizType = x.quizType
                                 });
                                 j++;
-                                
+
                             }
                             else
                             {
@@ -740,7 +737,7 @@ namespace TracNghiemHocSinh.Controllers
                             d = true;
                         }
                     }
-                    else if(x.quizType ==(short)QuizType.SapXep)
+                    else if (x.quizType == (short)QuizType.SapXep)
                     {
                         if (XuLy.getColumnName(x.MaCauHoi, x.DapAnHocSinhChon) == x.DapAnTrongCauHoi_bak)
                         {
@@ -764,8 +761,8 @@ namespace TracNghiemHocSinh.Controllers
                                 QuizType = x.quizType
                             });
                         }
-                    }  
-                    else if(x.quizType==(short)QuizType.DragWord)
+                    }
+                    else if (x.quizType == (short)QuizType.DragWord)
                     {
                         if (XuLy.getColumnName(x.MaCauHoi, x.DapAnHocSinhChon) == x.DapAnTrongCauHoi_bak)
                         {
@@ -798,17 +795,17 @@ namespace TracNghiemHocSinh.Controllers
                 //tblKyKT KyKT = _uow.GetObjectByKey<tblKyKT>(AuthHelper.GetLoggedInUserInfo().makykt);
                 //int heso = _uow.ExecuteScalar($"select Distinct HeSo from tblkykt k where k.MaKyKT = {AuthHelper.GetLoggedInUserInfo().makykt}").ToInt32();
                 int heso = _uow.ExecuteScalar($"select Distinct HeSo from tblkykt k, tblBangDiem bd where k.MaKyKT = bd.MaKyKT and bd.MaBangDiem={mabangdiem}").ToInt32();
-                diembailam = XuLy.LamTronDiem((decimal)diembailam,heso);
+                diembailam = XuLy.LamTronDiem((decimal)diembailam, heso);
                 tblBangDiem bangDiem = _uow.GetObjectByKey<tblBangDiem>(mabangdiem);
                 bangDiem.ThoiGianConLai = tgconlai;
-                bangDiem.TenMayTinh= TimeZoneInfo.ConvertTime(DateTime.Now, TimeZoneInfo.FindSystemTimeZoneById("SE Asia Standard Time")).ToString();
+                bangDiem.TenMayTinh = TimeZoneInfo.ConvertTime(DateTime.Now, TimeZoneInfo.FindSystemTimeZoneById("SE Asia Standard Time")).ToString();
                 bangDiem.DaHoanThanh = true;
                 bangDiem.SoLanLamBai = bangDiem.MaKyKT.HeSo > 0 ? 1 : bangDiem.SoLanLamBai + 1;
                 bangDiem.Diem = diembailam;
 
                 try
                 {
-                    await _uow.CommitChangesAsync();
+                    await _uow.CommitChangesAsync().ConfigureAwait(true);
                     SetLockLamBai(true);
                     chamDiem.diem = diembailam;
                     chamDiem.HienThiDiem = bangDiem.MaKyKT.HienThiDiem;
@@ -842,7 +839,7 @@ namespace TracNghiemHocSinh.Controllers
                                             {
                                                 Dung_Sai = x.HoanThanh,
                                                 QuizType = x.quizType
-                                            }).ToListAsync();
+                                            }).ToListAsync().ConfigureAwait(true);
             return Json(data, JsonRequestBehavior.AllowGet);
         }
         [AllowAnonymous, HttpGet]
@@ -904,7 +901,7 @@ namespace TracNghiemHocSinh
         public static string getColumnName(tblCauHoi cauHoi, string traloiHS)
         {
             string result = "";
-            if (cauHoi.quizType == (int)QuizType.GhepNoi || cauHoi.quizType == (short)QuizType.SapXep || cauHoi.quizType== (short)QuizType.DragWord)
+            if (cauHoi.quizType == (int)QuizType.GhepNoi || cauHoi.quizType == (short)QuizType.SapXep || cauHoi.quizType == (short)QuizType.DragWord)
             {
                 if (traloiHS == "@@Chưa trả lời") return traloiHS;
                 string[] groups = traloiHS.Split('ß');
@@ -919,7 +916,7 @@ namespace TracNghiemHocSinh
                             if (!string.IsNullOrEmpty(v))
                             {
                                 foreach (System.Reflection.PropertyInfo pro in cauHoi.GetType().GetProperties()
-                                        .Where(x => x.Name.Contains("TraLoi") && x.Name.Contains("Pic")==false))
+                                        .Where(x => x.Name.Contains("TraLoi") && x.Name.Contains("Pic") == false))
                                 {
                                     if (pro.Name.Contains("Pic")) continue;
                                     if (pro.GetValue(cauHoi) == null) continue;
@@ -935,7 +932,7 @@ namespace TracNghiemHocSinh
                     result += rvGroup;
                 }
                 return result.TrimEnd('ß');
-            } 
+            }
             else
             {
                 string[] vs = traloiHS.Split('╥');
@@ -977,7 +974,7 @@ namespace TracNghiemHocSinh
                 r = r.TrimEnd('╥');
                 return r;
             }
-            else if (cH.quizType == (short)QuizType.GhepNoi || cH.quizType==(short)QuizType.SapXep || cH.quizType == (short)QuizType.DragWord)
+            else if (cH.quizType == (short)QuizType.GhepNoi || cH.quizType == (short)QuizType.SapXep || cH.quizType == (short)QuizType.DragWord)
             {
                 string[] s = colName.Split('ß');
                 string r = "";
@@ -995,30 +992,75 @@ namespace TracNghiemHocSinh
                 r = r.TrimEnd('ß');
                 return r;
             }
+            else if (cH.quizType == (int)QuizType.TuLuan)
+            {
+                return "Bài làm tự luận";
+            }
+            else if (cH.quizType == (int)QuizType.TrueFalse)
+            {
+                string[] s = colName.Split('╥');
+                string r = "";
+                r = s[1].Replace("1", "Đúng").Replace("0", "Sai");
+
+                return r;
+            }
             return "@@Chưa trả lời";
         }
-        public static string ngatDong(tblCauHoi ch,string s)
+        public static string ngatDong(tblCauHoi ch, string s)
         {
             s = s.Trim();
             s = s.TrimStart('╥');
             s = s.TrimEnd('╥');
-            if(ch.quizType == (short)QuizType.NhieuLuaChon)
+            if (ch.quizType == (short)QuizType.NhieuLuaChon)
             {
                 return s.Replace("╥", "<br/>");
             }
-            else if(ch.quizType == (short)QuizType.GhepNoi)
+            else if (ch.quizType == (short)QuizType.GhepNoi)
             {
                 s = s.Replace("╥", "-->");
                 return s.Replace("ß", "<br/>");
             }
+            else if (ch.quizType == (short)QuizType.DragWord)
+            {
+                s = "- " + s;
+                return s.Replace("ß", "<br/>- ");
+            }
+            else if (ch.quizType == (short)QuizType.SapXep)
+            {
+                return s.Replace("ß", "<br/>");
+            }
+            else if (ch.quizType == (short)QuizType.TrueFalse)
+            {
+                s = s.Split('╥')[1];
+                s = s.Replace("-1", "Chưa trả lời").Replace("1", "Đúng").Replace("0", "Sai").Replace("ß", "<br/>");
+                return s;
+            }
+            else if(ch.quizType ==(short)QuizType.TuLuan)
+            {
+                try
+                {
+                    ResultFile result = JsonConvert.DeserializeObject<ResultFile>(s);
+                    ResultFile newR = new ResultFile()
+                    {
+                        fileId = result.fileId,
+                        fileName = result.fileName,
+                        timeUpload = result.timeUpload
+                    };
+                    return JsonConvert.SerializeObject(newR);
+                }
+                catch
+                {
+                    return s;
+                }
+            }    
             return s;
         }
         public static double LamTronDiem(string diem, int heso)
         {
             double r = 0;
-            string s = diem.Substring(0,diem.Length<4?diem.Length:4);
+            string s = diem.Substring(0, diem.Length < 4 ? diem.Length : 4);
             if (heso >= 2)
-                r =(double) decimal.Round(decimal.Parse(s), 1);
+                r = (double)decimal.Round(decimal.Parse(s), 1);
             if (heso == 1)
                 r = (double)decimal.Round(decimal.Parse(s), 0);
             return r;

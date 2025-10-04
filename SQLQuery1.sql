@@ -1,0 +1,1 @@
+﻿Select top 3 Row_Number() Over (order by NewID()) as OrderNo, CD_tblCauHoi.* From CD_tblCauHoi

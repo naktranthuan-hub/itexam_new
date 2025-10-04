@@ -1,11 +1,10 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
-namespace TracNghiemHocSinh.Models {
-    static class SampleData {
+namespace TracNghiemHocSinh.Models
+{
+    static class SampleData
+    {
         public static List<SampleOrder> Orders = new List<SampleOrder>() {
             new SampleOrder {
                 OrderID = 10248,

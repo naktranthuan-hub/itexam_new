@@ -12,7 +12,7 @@ namespace VFCode
     {
         public static IHtmlString GoogleCaptcha(this HtmlHelper helper)
         {
-            const string publicSiteKey =  Setting.GoogleRecaptchaSiteKey;
+            const string publicSiteKey = Setting.GoogleRecaptchaSiteKey;
 
             var mvcHtmlString = new TagBuilder("div")
             {
@@ -81,15 +81,15 @@ namespace VFCode
             var validateResult = ValidateFromGoogle(urlToPost, secretKey, captchaResponse);
             if (!validateResult.Success) AddErrorAndRedirectToGetAction(filterContext);
             else AddSuccess(filterContext);
-            foreach(var param in filterContext.ActionParameters)
+            foreach (var param in filterContext.ActionParameters)
             {
                 object ob = new object();
                 filterContext.ActionParameters.TryGetValue(param.Key, out ob);
 
-                if (filterContext.Controller.TempData[param.Key]==null)
+                if (filterContext.Controller.TempData[param.Key] == null)
                     filterContext.Controller.TempData.Add(param.Key, param.Value);
             }
-            
+
 
             base.OnActionExecuting(filterContext);
         }

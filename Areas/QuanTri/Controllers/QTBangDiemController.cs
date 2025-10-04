@@ -1,19 +1,19 @@
 ﻿using DevExpress.Xpo;
 using DevExpress.Xpo.DB;
+using Microsoft.Owin.Security.Provider;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using System.Threading.Tasks;
-using System.Web;
 using System.Web.Mvc;
-using System.Xml.Linq;
 using TracNghiemHocSinh.Controllers;
 using TracNghiemHocSinh.dbTracNghiem;
+using TracNghiemHocSinh.Models;
 
 namespace TracNghiemHocSinh.Areas.QuanTri.Controllers
 {
-    [CustomAuth("gv","totruong")]
+    [CustomAuth("gv", "totruong", "bgh")]
     public class QTBangDiemController : Controller
     {
         private UnitOfWork unit = new UnitOfWork();
@@ -38,7 +38,7 @@ namespace TracNghiemHocSinh.Areas.QuanTri.Controllers
         /// <param name="tenTaiKhoan"></param>
         /// <returns></returns>
         [HttpGet]
-        public ActionResult GetBangDiem(string maKyKT, string tenLop,string tenTaiKhoan)
+        public ActionResult GetBangDiem(string maKyKT, string tenLop, string tenTaiKhoan)
         {
             if (maKyKT == null && tenLop == null) return PartialView();
             if (maKyKT == "" && tenLop == "")
@@ -47,8 +47,9 @@ namespace TracNghiemHocSinh.Areas.QuanTri.Controllers
                 return Content("Kỳ kiểm tra vẫn chưa được chọn!");
             }
             string strSQL = $"GetBangDiemByLop_MaKyKT_pro '{tenLop}', '{maKyKT}'";
-            if(maKyKT != null && tenLop=="")
-                strSQL= $"GetBangDiemByGV_MaKyKT_pro '{tenTaiKhoan}','{maKyKT}'";
+            if (AuthHelper.GetLoggedInUserInfo().RoleType == "bgh" && tenLop == "") strSQL = $"[GetBangDiemBy_MaKyKT__BGH_pro] '{AuthHelper.GetLoggedInUserInfo().MaTruong}', '{maKyKT}'";
+            else if (maKyKT != null && tenLop == "")
+                strSQL = $"GetBangDiemByGV_MaKyKT_pro '{tenTaiKhoan}','{maKyKT}'";
             SelectedData data = new SelectedData();
             data = unit.ExecuteQueryWithMetadata(strSQL);
             List<TracNghiemHocSinh.Controllers.BangDiemWithFilterViewModel> bangdiem = data.CastTo<TracNghiemHocSinh.Controllers.BangDiemWithFilterViewModel>();
@@ -61,10 +62,10 @@ namespace TracNghiemHocSinh.Areas.QuanTri.Controllers
         /// <param name="tenTaiKhoan"></param>
         /// <param name="maTruong"></param>
         /// <returns></returns>
-        public ActionResult GetAllBangDiem(string tenLop, string tenTaiKhoan,string maTruong)
+        public ActionResult GetAllBangDiem(string tenLop, string tenTaiKhoan, string maTruong)
         {
-            if(tenLop == null && tenTaiKhoan == null) return PartialView();
-            string strSQL =$"GetDataBangDiem '{maTruong}','{tenTaiKhoan}', '{tenLop}'";
+            if (tenLop == null && tenTaiKhoan == null) return PartialView();
+            string strSQL = $"GetDataBangDiem '{maTruong}','{tenTaiKhoan}', '{tenLop}'";
             if (string.IsNullOrEmpty(tenLop))
             {
                 strSQL = $"GetDataBangDiem '{maTruong}','{tenTaiKhoan}'";
@@ -72,7 +73,7 @@ namespace TracNghiemHocSinh.Areas.QuanTri.Controllers
             SelectedData data = new SelectedData();
             data = unit.ExecuteQueryWithMetadata(strSQL);
 
-            return Json(new { data = data.SelectDataToString(), columnHeader =data.SelectDataToString(true)},JsonRequestBehavior.AllowGet);
+            return Json(new { data = data.SelectDataToString(), columnHeader = data.SelectDataToString(true) }, JsonRequestBehavior.AllowGet);
         }
         //columnHeader= data.ResultSet[0].Rows.Select(x => x.Values) 
         public JsonResult GetColumnHeader(string tenLop, string tenTaiKhoan, string maTruong)
@@ -93,15 +94,15 @@ namespace TracNghiemHocSinh.Areas.QuanTri.Controllers
             //string strSQL = $"GetChiTietBangDiemByHS_TenKyKT {maHocSinh},N'{tenKyKT}'";
             //SelectedData data = unit.ExecuteQueryWithMetadata(strSQL);
             int maKyKT = unit.ExecuteScalar($"Select MaKyKT From tblKyKT where TenKyKT like N'{tenKyKT}'").ToInt32();
-            List<ChiTietBangDiemModel> chiTietBangDiems = unit.Query<tblChiTietBangDiem>().Where(x=>x.MaBangDiem.HocSinh.ToString()==maHocSinh && x.MaKyKT==maKyKT)
-                .Select(x=> new ChiTietBangDiemModel
+            List<ChiTietBangDiemModel> chiTietBangDiems = unit.Query<tblChiTietBangDiem>().Where(x => x.MaBangDiem.HocSinh.ToString() == maHocSinh && x.MaKyKT == maKyKT)
+                .Select(x => new ChiTietBangDiemModel
                 {
-                    NoiDung=x.MaCauHoi.NoiDung,
-                    DapAnHocSinhChon=XuLy.ngatDong(x.MaCauHoi, x.DapAnHocSinhChon),
-                    DapAn=XuLy.ngatDong(x.MaCauHoi, XuLy.getTextFromColumnName(x.MaCauHoi, x.DapAnTrongCauHoi_bak)),
+                    NoiDung = x.MaCauHoi.quizType==(int)QuizType.TrueFalse?x.MaCauHoi.getTextFromDapAn():x.MaCauHoi.NoiDung,
+                    DapAnHocSinhChon = XuLy.ngatDong(x.MaCauHoi, x.DapAnHocSinhChon),
+                    DapAn = XuLy.ngatDong(x.MaCauHoi, XuLy.getTextFromColumnName(x.MaCauHoi, x.DapAnTrongCauHoi_bak)),
                     Dung_Sai = x.HoanThanh,
-                    HoTen=x.MaBangDiem.HocSinh.HoTen,
-                    MaBangDiem=x.MaBangDiem.MaBangDiem,
+                    HoTen = x.MaBangDiem.HocSinh.HoTen,
+                    MaBangDiem = x.MaBangDiem.MaBangDiem,
                     ThoiGianNopBai = x.MaBangDiem.TenMayTinh,
                 }).ToList();
             //var dt =data.CastTo<ChiTietBangDiemModel>();
@@ -112,30 +113,30 @@ namespace TracNghiemHocSinh.Areas.QuanTri.Controllers
         {
             //string strSQL = $"GetChiTietBangDiemByHS_TenKyKT {maHocSinh},N'{tenKyKT}'";
             //SelectedData data = unit.ExecuteQueryWithMetadata(strSQL);
-            List<ChiTietBangDiemModel> chiTietBangDiems = unit.Query<tblChiTietBangDiem>().Where(x => x.MaBangDiem.MaBangDiem==maBangDiem)
-                .Select(x => new ChiTietBangDiemModel
+            List<ChiTietBangDiemModelEx> chiTietBangDiems = unit.Query<tblChiTietBangDiem>().Where(x => x.MaBangDiem.MaBangDiem == maBangDiem)
+                .Select(x => new ChiTietBangDiemModelEx
                 {
-                    NoiDung = x.MaCauHoi.NoiDung,
+                    NoiDung = x.MaCauHoi.quizType == (int)QuizType.TrueFalse ? x.MaCauHoi.getTextFromDapAn() : x.MaCauHoi.NoiDung,
                     DapAnHocSinhChon = XuLy.ngatDong(x.MaCauHoi, x.DapAnHocSinhChon),
                     DapAn = XuLy.ngatDong(x.MaCauHoi, XuLy.getTextFromColumnName(x.MaCauHoi, x.DapAnTrongCauHoi_bak)),
                     Dung_Sai = x.HoanThanh,
                     HoTen = x.MaBangDiem.HocSinh.HoTen,
                     MaBangDiem = x.MaBangDiem.MaBangDiem,
-                    ThoiGianNopBai = x.MaBangDiem.TenMayTinh,
-                    
+                    ThoiGianNopBai = x.MaBangDiem.TenMayTinh,                    
+                    Image = x.MaCauHoi.NoiDungPicPath
                 }).ToList();
             //var dt =data.CastTo<ChiTietBangDiemModel>();
             return PartialView(chiTietBangDiems);
         }
         [HttpGet]
-        public async Task<JsonResult> LamBaiLai(int maBangDiem)
+        public JsonResult LamBaiLai(int maBangDiem)
         {
-            string strSQL = $"update tblbangdiem set dahoanthanh=0, Diem=-1, ThoiGianConLai=900,SoLanLamBai=0 where mabangdiem={maBangDiem}";
-            try { await unit.ExecuteNonQueryAsync(strSQL); return Json(true,JsonRequestBehavior.AllowGet); }
+
+            try { SprocHelper.ExecLamBaiLai(unit, maBangDiem); return Json(true, JsonRequestBehavior.AllowGet); }
             catch (Exception ex)
             {
 
-                return Json(ex,JsonRequestBehavior.AllowGet);
+                return Json(ex, JsonRequestBehavior.AllowGet);
             }
         }
         [HttpGet]
@@ -146,110 +147,23 @@ namespace TracNghiemHocSinh.Areas.QuanTri.Controllers
                         .Where(x => x.MaBangDiem.MaBangDiem == maBangDiem).ToList();
 
             if (chiTietBangDiem == null) return Json(new ChiTietChamDiem());
-            ChiTietChamDiem chamDiem = new ChiTietChamDiem();
-            double i = 0;
+            List<noiDungDaChamDiem> noiDungDaChamDiems = new List<noiDungDaChamDiem>();
+            double diem1Cau = (double)decimal.Round((decimal)10 / chiTietBangDiem.Count(), 2, MidpointRounding.AwayFromZero);
             try
             {
-                ///Biến để lưu câu hỏi ấy đúng hay sai! Dùng để gán giá trị vào HoanThanh
-                ///Hoàn thành được xem như đúng hoặc sai
-                bool d = false;
-                chiTietBangDiem.ForEach(x =>
-                {
-                    d = false;
-                    if (x.quizType == (short)QuizType.MotLuaChon)
-                    {
-                        if (XuLy.getColumnName(x.MaCauHoi, x.DapAnHocSinhChon) == x.DapAnTrongCauHoi_bak)
-                        {
-                            chamDiem.noidung.Add(new NoiDungChamDiem
-                            {
-                                dapan = XuLy.getTextFromColumnName(x.MaCauHoi, x.DapAnTrongCauHoi_bak),
-                                dung_sai = true,
-                                MaCauHoi = x.MaCauHoi.Id,
-                                QuizType = x.quizType
-                            });
-                            i++;
-                            d = true;
-                        }
-                        else
-                        {
-                            chamDiem.noidung.Add(new NoiDungChamDiem
-                            {
-                                dapan = XuLy.getTextFromColumnName(x.MaCauHoi, x.DapAnTrongCauHoi_bak),
-                                dung_sai = false,
-                                MaCauHoi = x.MaCauHoi.Id,
-                                QuizType = x.quizType
-                            });
-                        }
-                    }
-                    else if (x.quizType == (short)QuizType.NhieuLuaChon)
-                    {
-                        string[] hocsinhchon = XuLy.getColumnName(x.MaCauHoi, x.DapAnHocSinhChon).Split('╥');
-                        string[] dapAnBAK = x.DapAnTrongCauHoi_bak.Split('╥');
-                        if (dapAnBAK.Except(hocsinhchon).Count() == 0 && hocsinhchon.Except(dapAnBAK).Count() == 0)
-                        {
-                            chamDiem.noidung.Add(new NoiDungChamDiem
-                            {
-                                dapan = XuLy.getTextFromColumnName(x.MaCauHoi, x.DapAnTrongCauHoi_bak),
-                                dung_sai = true,
-                                MaCauHoi = x.MaCauHoi.Id,
-                                QuizType = x.quizType
-                            });
-                            i++;
-                            d = true;
-                        }
-                        else
-                        {
-                            chamDiem.noidung.Add(new NoiDungChamDiem
-                            {
-                                dapan = XuLy.getTextFromColumnName(x.MaCauHoi, x.DapAnTrongCauHoi_bak),
-                                dung_sai = false,
-                                MaCauHoi = x.MaCauHoi.Id,
-                                QuizType = x.quizType
-                            });
-                        }
-                    }
-                    else if (x.quizType == (short)QuizType.GhepNoi)
-                    {
-                        string[] groups = XuLy.getColumnName(x.MaCauHoi, x.DapAnHocSinhChon).Split('ß');
-                        int j = 0;
-                        foreach (string group in groups)
-                        {
-                            if (x.DapAnTrongCauHoi_bak.Split('ß').Contains(group))
-                            {
-                                chamDiem.noidung.Add(new NoiDungChamDiem
-                                {
-                                    dapan = XuLy.getTextFromColumnName(x.MaCauHoi, group.Split('╥')[1]),
-                                    dung_sai = true,
-                                    MaCauHoi = x.MaCauHoi.Id,
-                                    QuizType = x.quizType
-                                });
-                                j++;
-                                
-                            }
-                            else
-                            {
-                                chamDiem.noidung.Add(new NoiDungChamDiem
-                                {
-                                    dapan = XuLy.getTextFromColumnName(x.MaCauHoi, group == "@@Chưa trả lời" ? "@@Chưa trả lời" : group.Split('╥')[1]),
-                                    dung_sai = false,
-                                    MaCauHoi = x.MaCauHoi.Id,
-                                    QuizType = x.quizType
-                                });
-                            }
-                        }
-                        if (j == x.DapAnTrongCauHoi_bak.Split('ß').Length)
-                        {
-                            i++;
-                            d = true;
-                        }
-                    }
-                    x.HoanThanh = d;
-                });
-                
-                diembailam = i / chiTietBangDiem.Count() * 10;
+                foreach (tblChiTietBangDiem chiTiet in chiTietBangDiem)
+                {//tiến hành kiểm tra đáp án của tất cả các câu hỏi được trả lời
+                    noiDungDaChamDiem noiDungChamDien = chiTiet.KiemTraDapAn(1);
+                    chiTiet.HoanThanh = noiDungChamDien.dung_sai;
+                    chiTiet.DiemChiTiet = noiDungChamDien.dung_sai == true ? diem1Cau : 0;
+
+                    noiDungDaChamDiems.Add(chiTiet.KiemTraDapAn(1));
+                }
+                double soLuongCauDung = noiDungDaChamDiems.Where(x => x.dung_sai == true).Count();
+                diembailam = soLuongCauDung * diem1Cau;
                 int heso = unit.ExecuteScalar($"select Distinct HeSo from tblkykt k,tblChiTietBangDiem c where k.MaKyKT = c.MaKyKT and c.MaBangDiem={maBangDiem}").ToInt32();
-                
-                diembailam = XuLy.LamTronDiem((decimal)diembailam,heso);
+
+                diembailam = XuLy.LamTronDiem((decimal)diembailam, heso);
                 tblBangDiem bangDiem = unit.GetObjectByKey<tblBangDiem>(maBangDiem);
                 bangDiem.DaHoanThanh = true;
                 bangDiem.SoLanLamBai = bangDiem.MaKyKT.HeSo > 0 ? 1 : bangDiem.SoLanLamBai + 1;
@@ -284,4 +198,9 @@ public class ChiTietBangDiemModel
     public int MaBangDiem { get; set; }
     [Display(Name = "Thời gian nộp bài")]
     public string ThoiGianNopBai { get; set; }
+}
+public class ChiTietBangDiemModelEx : ChiTietBangDiemModel
+{
+    public string Image { get; set; }
+    public double Diem { get; set; }
 }
