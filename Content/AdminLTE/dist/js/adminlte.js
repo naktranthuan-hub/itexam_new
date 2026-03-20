@@ -1620,7 +1620,7 @@
       if (tabEmpty === void 0) {
         tabEmpty = false;
       }
-
+      
       if ($__default["default"]('body').hasClass(CLASS_NAME_FULLSCREEN_MODE)) {
         var windowHeight = $__default["default"](window).height();
         var navbarHeight = $__default["default"](SELECTOR_TAB_NAV).outerHeight();
@@ -1630,13 +1630,13 @@
         var contentWrapperHeight = parseFloat($__default["default"](SELECTOR_CONTENT_WRAPPER).css('height'));
 
         var _navbarHeight = $__default["default"](SELECTOR_TAB_NAV).outerHeight();
-
+          const paddingBotton = 4;
         if (tabEmpty == true) {
           setTimeout(function () {
-            $__default["default"](SELECTOR_TAB_EMPTY + ", " + SELECTOR_TAB_LOADING).height(contentWrapperHeight - _navbarHeight);
+              $__default["default"](SELECTOR_TAB_EMPTY + ", " + SELECTOR_TAB_LOADING).height(contentWrapperHeight - _navbarHeight - paddingBotton);
           }, 50);
         } else {
-          $__default["default"](SELECTOR_CONTENT_IFRAME).height(contentWrapperHeight - _navbarHeight);
+            $__default["default"](SELECTOR_CONTENT_IFRAME).height(contentWrapperHeight - _navbarHeight - paddingBotton);
         }
       }
     } // Static

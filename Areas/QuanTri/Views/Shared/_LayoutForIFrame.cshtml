@@ -1,16 +1,11 @@
 ﻿<!DOCTYPE html>
-<html lang="vi">
+<html lang="vi" class="thuận">
 <head>
     <meta charset="utf-8" />
     <link href="~/Content/bootstrap.min.css" rel="stylesheet" />
     <link href="~/Areas/QuanTri/Css/adminPage.css" rel="stylesheet" />
     @Styles.Render("~/Content/DevExtremeBundle")
     @RenderSection("head_css", false)
-    <style>
-        #frameGridContent {
-            /*min-height: 840px !important;*/
-        }
-    </style>
 </head>
 <body class="hold-transition sidebar-mini layout-navbar-fixed layout-footer-fixed">
     <script src="~/Content/AdminLTE/plugins/jquery/jquery.min.js"></script>
@@ -19,11 +14,10 @@
     @RenderSection("head_scripts", required: false)
     <script src="~/Scripts/dx-quill.min.js"></script>
     <script src="~/Scripts/dx.web.js"></script>
-    @*<script src="~/Scripts/dx.custom_all.js"></script> Thuận*@
     @Scripts.Render("~/Scripts/DevExtremeBundle")
     <div class="wrapper">
-        <!-- Content Wrapper. Contains page content Thuận -->
-        <div class="content-wrapper" id="frameGridContent">
+        <!-- Content Wrapper. Contains page content -->
+        <div class="content-wrapper">
             <!-- Main content -->
             <div class="content">
                 <div class="container-fluid">
